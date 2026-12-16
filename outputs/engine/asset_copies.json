@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "assets": {
+    "openvla-7b-finetuned-libero-10": {
+      "files": 17,
+      "bytes": 15085055109,
+      "links": 0,
+      "unresolved": []
+    },
+    "openvla-7b-finetuned-libero-goal": {
+      "files": 17,
+      "bytes": 15085054961,
+      "links": 0,
+      "unresolved": []
+    },
+    "openvla-7b-finetuned-libero-object": {
+      "files": 17,
+      "bytes": 15085055141,
+      "links": 0,
+      "unresolved": []
+    },
+    "openvla-7b-finetuned-libero-spatial": {
+      "files": 16,
+      "bytes": 15085053284,
+      "links": 0,
+      "unresolved": []
+    },
+    "cuda121": {
+      "files": 5542,
+      "bytes": 1079887337,
+      "links": 101,
+      "unresolved": [
+        "x86_64-conda-linux-gnu/lib/libgfortran.so",
+        "x86_64-conda-linux-gnu/lib/libgfortran.so.5",
+        "x86_64-conda-linux-gnu/lib/libgfortran.so.5.0.0"
+      ]
+    },
+    "environment.tar.gz": {
+      "bytes": 4268248532,
+      "files": 1,
+      "sha256": "8308cf9ce0f024931f61f332080f0c2b4cb906c6e4c4316046e999aed9b4d44a"
+    }
+  }
+}

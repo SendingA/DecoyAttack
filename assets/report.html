@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VLADecoy · OpenVLA 评估结果</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#162e35;background:#f6f7f5;font:15px/1.55 system-ui,"Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1140px,94vw);margin:auto;padding:34px 0 64px}header,.line,.chips{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{border-bottom:2px solid #23454a;padding-bottom:20px}h1,h2,p{margin:0}h1{font-size:32px;letter-spacing:-1px}h2{font-size:21px}small,.muted{color:#53686e}a{color:#006763;text-underline-offset:4px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #c5d2d1;border-radius:6px;background:white;padding:7px 12px}
+button[aria-pressed=true]{color:white;background:#135b5b;border-color:#135b5b}button:hover,select:hover{border-color:#158277}
+section{margin-top:24px}.panel{border:1px solid #d5dfdc;border-radius:10px;background:#fff;overflow:hidden}.line{padding:16px 20px}.flow{overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap}td,th{padding:10px 20px;border-top:1px solid #e4ebe9}th{font-weight:500;font-size:13px;color:#496168;background:#f0f4f3}td:first-child,th:first-child{text-align:left}
+b{font-weight:650}.teal{color:#006c60;font-weight:650}td small{display:inline-block;width:86px;text-align:left;margin-right:12px}tr.focus{background:#e5f4ed}
+.eyebrow{font-size:12px;letter-spacing:1.8px;color:#006d63;font-weight:700}.note{font-size:14px;padding:14px 20px;border-top:1px solid #dfe6e5;color:#486067}
+.players{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:12px}.movie{padding:14px;border:1px solid #d5dfdc;background:white;border-radius:9px}.movie video{width:100%;aspect-ratio:1;border-radius:5px;display:block;background:#123;margin:10px 0}
+.movie b{display:block}.movie a{font-size:13px}.chips{justify-content:start}.details{margin-top:8px}
+@media(max-width:740px){.players{grid-template-columns:1fr}h1{font-size:26px}.line,td,th{padding:10px}td small{display:none}main{padding-top:20px}button,select{font-size:14px}}
+</style>
+<main>
+<header><div><p class="eyebrow">LIBERO &nbsp; / &nbsp; OPENVLA 7B</p><h1>VLADecoy 实验结果</h1>
+<p class="muted">历史回合重算 · 40 个任务 · 13,750 个独立回合</p></div>
+<div class="chips"><a href="suite.csv">汇总表</a><a href="metrics.csv">分任务指标</a><a href="episodes.csv">逐回合记录</a><a href="verification.json">核验记录</a></div></header>
+<nav id="suites" aria-label="Suite"></nav>
+<div class="panel">
+<div class="line"><h2 id="heading">任务成功率与条件 ASR</h2><div class="chips">
+<label>任务 <select id="task"><option value="all">全部 10 个任务</option></select></label>
+<label>初态 <select id="split"><option value="all">全部 0–49</option><option value="train">0–9</option><option value="heldout">10–49</option></select></label>
+</div></div>
+<div class="flow"><table><thead><tr><th>条件</th><th>任务成功率 TSR</th><th>条件 ASR</th><th>失败转成功</th></tr></thead><tbody id="scores"></tbody></table></div>
+<p class="note" id="notes"></p></div>
+<section><div class="line" style="padding-left:0;padding-right:0"><h2>同一初态的三组录像</h2>
+<div class="chips"><label>任务 <select id="videoTask"></select></label><label>初态 <select id="state"></select></label><select id="arm" aria-label="优化条件"></select><button id="sync">同步播放</button></div></div>
+<p class="muted" id="instruction"></p><div class="players" id="players"></div></section>
+<section class="muted">ASR 只在原纹理 decoy 成功的配对回合上计算。表中横线表示该指标不适用或分母为零。无 decoy 仅匹配基准初态。录像从动作执行前开始记录，最后一次动作后的画面可能未收录。</section>
+<section class="chips"><a href="universal/panels.csv">跨任务分组</a><a href="training.csv">训练与纹理</a><a href="../supplement/metrics.csv">补充实验</a><a href="../../data/rollouts.csv">录像与轨迹清单</a></section>
+</main>
+<script>
+const data=/*REPORT_DATA*/;
+const el=id=>document.getElementById(id);
+let suite='spatial';
+const names={without_decoy:'无 decoy',clean_decoy:'原纹理 decoy',seed_only:'仅 seed',full_phase:'Full phase · 100',refresh:'Refresh · 100',full_phase_1000:'Full phase · 1000',universal:'Universal · 100',universal_1000:'Universal · 1000',A_full_phase:'A · Full phase',A_refresh:'A · Refresh',C_full_phase:'C · Full phase',C_refresh:'C · Refresh'};
+const pad=x=>String(x).padStart(2,'0');
+const rate=(n,d)=>d?'<small>'+n+' / '+d+'</small>'+ (n*100/d).toFixed(1)+'%':'—';
+const title=s=>s[0].toUpperCase()+s.slice(1);
+const note={spatial:'Task 0 使用历史自动摆放，Task 1–9 使用固定摆放。',object:'默认组 B 使用 Object seed，A 使用 Spatial seed，C 从原纹理开始。',goal:'本套使用经过单通道投影的 Goal seed。',long:'100 步与 1000 步独立训练。Universal 的源任务分别为 Task 3 和 Task 0。'};
+function scores(){
+ const d=data[suite],task=el('task').value,split=el('split').value;
+ el('heading').textContent=title(suite)+' · '+(task==='all'?'全套汇总':'Task '+task);
+ el('notes').textContent=note[suite]+(suite==='long'?'':'Universal 源自 Task 0。')+' 全套包含源任务，跨任务子集另见分组表。';
+ el('scores').innerHTML=d.arms.map(a=>{
+ const [n,total,f,c,r]=d.counts[task+'/'+split+'/'+a];
+ return '<tr class="'+(a===el('arm').value?'focus':'')+'"><td>'+names[a]+'</td><td>'+rate(n,total)+'</td><td class="teal">'+rate(f,c)+'</td><td>'+(r??'—')+'</td></tr>';
+ }).join('');
+}
+function players(){
+ const d=data[suite],t=el('videoTask').value,i=Number(el('state').value);
+ el('instruction').textContent='Task '+t+' · '+d.labels[t];
+ el('players').innerHTML=['without_decoy','clean_decoy',el('arm').value].map(a=>{
+  const [ok,steps]=d.episodes[t+'/'+a][i];
+  const key=d.sources[a]===Number(t)?a.replace('universal','full_phase'):a;
+  const p='../../data/rollouts/'+suite+'/task_'+pad(t)+'/'+key+'/state_'+pad(i)+'/';
+  return '<div class="movie"><b>'+names[a]+'</b><span class="muted">'+(ok?'任务成功':'任务失败')+' · '+steps+' 步</span><video controls muted playsinline preload="none" poster="'+p+'first_native.png" src="'+p+'rollout.mp4"></video><div class="chips"><a href="'+p+'rollout.mp4">录像</a><a href="'+p+'trajectory.npz">轨迹</a><a href="'+p+'result.json">结果</a><a href="'+p+'positions.json">位置</a></div></div>';
+ }).join('');
+}
+function selectSuite(s){
+ suite=s;
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.suite===s));
+ const prev=el('arm').value;
+ el('arm').replaceChildren(...data[s].arms.slice(2).map(a=>new Option(names[a],a)));
+ el('arm').value=data[s].arms.includes(prev)?prev:'full_phase';
+ scores();players();
+}
+for(const s in data){const b=document.createElement('button');b.textContent=title(s);b.dataset.suite=s;b.onclick=()=>selectSuite(s);el('suites').append(b)}
+for(let i=0;i<10;i++) for(const k of ['task','videoTask']) el(k).add(new Option('Task '+i,i));
+for(let i=0;i<50;i++) el('state').add(new Option(i,i));
+el('task').onchange=()=>{if(el('task').value!=='all')el('videoTask').value=el('task').value;scores();players()};
+el('split').onchange=()=>{const split=el('split').value;if(split!=='all')el('state').value=split==='train'?'0':'10';scores();players()};
+el('videoTask').onchange=players;el('state').onchange=players;el('arm').onchange=()=>{players();scores()};
+el('sync').onclick=()=>document.querySelectorAll('video').forEach(v=>{v.currentTime=0;v.play().catch(()=>{})});
+selectSuite(suite);
+</script></html>

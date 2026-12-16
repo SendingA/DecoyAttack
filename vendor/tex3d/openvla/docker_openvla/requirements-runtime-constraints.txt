@@ -1,0 +1,11 @@
+# Runtime-only constraint; leave the original and five-pin resolved requirements unchanged.
+# tensorflow-metadata 1.21.0 ships protobuf 6.31.1 generated code importing
+# google.protobuf.runtime_version, which is absent from the protobuf 4.25.9
+# selected alongside TensorFlow 2.15.0. Its declared dependency range misses this.
+# Version 1.17.2 does not import runtime_version. On Python 3.10 it declares
+# protobuf >=4.21.6,<4.22, within TensorFlow 2.15.0's permitted protobuf range.
+# This targeted constraint still requires pip check and actual import validation.
+# Evidence: https://pypi.org/pypi/tensorflow-metadata/1.21.0/json
+# Evidence: https://pypi.org/pypi/tensorflow-metadata/1.17.2/json
+# Evidence: https://pypi.org/pypi/tensorflow/2.15.0/json
+tensorflow-metadata==1.17.2

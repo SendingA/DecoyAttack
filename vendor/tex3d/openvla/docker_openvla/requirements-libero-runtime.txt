@@ -1,0 +1,14 @@
+# LIBERO setup.py has install_requires=[]; its runtime needs these extra packages.
+# Pins copied from official LIBERO requirements at
+# 8f1084e3132a39270c3a13ebe37270a43ece2a01. Existing Tex3D pins take precedence;
+# do not copy the older LIBERO Torch/NumPy/Transformers/Gym versions wholesale.
+# The THOP spelling is the PEP 440-normalized form of the upstream version.
+hydra-core==1.2.0
+easydict==1.9
+opencv-python==4.6.0.66
+robomimic==0.2.0
+thop==0.1.1.post2209072238
+robosuite==1.4.0
+bddl==1.0.1
+future==0.18.2
+cloudpickle==2.1.0

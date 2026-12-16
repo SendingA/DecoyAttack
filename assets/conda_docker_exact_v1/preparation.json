@@ -1,0 +1,40 @@
+{
+  "status": "complete",
+  "stage": "ready",
+  "started_unix": 1790910536.2306662,
+  "image_id": "sha256:275161a8250fcea639ff47acc8f921d783d165be06dd15f10ec386cbcbc16ded",
+  "prefix": "../conda_envs/tex3d-docker-v6",
+  "bundle": "../tex3d_runtime/conda_docker_exact_v1",
+  "reference": "../tex3d_runtime/docker/openvla_build_v6",
+  "paths_relative_to": "tex3d_project_root",
+  "python": "Python 3.10.10",
+  "exact_package_versions": true,
+  "package_count": 183,
+  "frozen_file_count": 1342,
+  "osmesa_sha256": {
+    "liblzma.so.5": "493cb401ab4aa3bba611ca464d12996afb3b327940d29476f535f999e167439b",
+    "libxml2.so.2": "1db824dff2a302a15540b31595d8507ed7a45ac8783d7325953c653acb88112c",
+    "libbsd.so.0": "e4ad21c203d8e8b9b7f49071311339af6b438026e1ad236403e3b379b022f23d",
+    "libstdc++.so.6": "ff0825e113603c3866680d5d52216bc6d8eedf3a59f52a0aef67ff01994db128",
+    "libicuuc.so.70": "4683f3623dc47a92e862dc3c8770caff81c9f4c7e116bb672fc439737b06d88a",
+    "libicudata.so.70": "c1404396288e178c8db2f30203cb8150e4d2c14cacee9a2883e0092f45399cc8",
+    "libtinfo.so.6": "1594d475b771bf8cbb547f0e9b0c842ec37628d42c6747960b4d7c12a4cf4427",
+    "libOSMesa.so.8": "8b6e9370ba718781323ff10bc112d7cff2996fabf5cbf47da66c1943c20d69f5",
+    "libglapi.so.0": "6b0b3d9623ca09ae7d16d3320d8866dc0557d67e9cbb63c12752fe723444a0a1",
+    "libLLVM-15.so.1": "de2e35a4f9b3f6a06d2a8a3342b3f62a3842b1923b8dfc2a6ce48e0cc2d1e85d",
+    "libmd.so.0": "bb376813876bb214535bbbdac70f2c0c4b00baecb81557dab78a79518248df06",
+    "libedit.so.2": "81dbdf431b1d828bad9e2511b562310bd3f0bdb1bad998775406d2784426fd66",
+    "libzstd.so.1": "5df4f4df42d76270bb6981fabc7c1fdccd8ad28a23d84d67f73203fb3f537667",
+    "libOSMesa.so": "8b6e9370ba718781323ff10bc112d7cff2996fabf5cbf47da66c1943c20d69f5",
+    "libz.so.1": "64c206f0146cc58bbddc4f22054436f4ff278f5a554aa3ce6921ddf7e9133370",
+    "libdrm.so.2": "bab1e283c0fdd19eae10db2522fdc5806f0efee3c175e5e8bb1bc1b478c7e2b1",
+    "libffi.so.8": "247da4d5d34a91cadcdd6282be4c4644fcb8af001334d2b8a82ecda435418cbf"
+  },
+  "environment_archive_sha256": "8308cf9ce0f024931f61f332080f0c2b4cb906c6e4c4316046e999aed9b4d44a",
+  "caveats": [
+    "Host glibc/kernel/process isolation differ from Ubuntu container",
+    "Editable installation metadata and runtime prefixes are relocated",
+    "conda-pack ignore-missing-files used because source image cleaned Conda cache; full pip versions and runtime tests are checked"
+  ],
+  "elapsed_seconds": 336.14786863327026
+}

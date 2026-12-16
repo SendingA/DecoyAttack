@@ -1,0 +1,19 @@
+{
+  "purpose": "Original package metadata only; restored paths are rewritten inside the new prefix",
+  "original_vendor_prefix": "/egr/research-seit/liushe10/tex3d_runtime/conda_docker_exact_v1/vendor",
+  "files_sha256": {
+    "nvdiffrast.egg-link": "b09804d1ba6e9e4a50da0446f32b03fbbcec850d61699d564f90aa5849cd6a97",
+    "__editable___openvla_0_0_3_finder.py": "0d98ce4280c488612df5ef431d739260f4bd56e602d8db511c81b109cd53f2d1",
+    "libero.egg-link": "bf666e76ad6bd83c6d34c62254eac3ec8546c4a960648640279c265461c238e2",
+    "easy-install.pth": "71cd1f64299a401fc3c4c666955867c74ac9e2a3158946fdc9008c716c805b12",
+    "__editable__.openvla-0.0.3.pth": "583dd921740cd7a6f48351809be57ab6abad559aadd3a72d26eb50d09a89e2aa",
+    "openvla-0.0.3.dist-info/INSTALLER": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508",
+    "openvla-0.0.3.dist-info/LICENSE": "c4ee2ba5958af03d74b1d3dfa174e3749171d689fb4c23cc170749c05ae3eeb5",
+    "openvla-0.0.3.dist-info/METADATA": "88b11d739c8d642d8773fc11bc8ac188b8ecfc42295a521b2dcf00d6be1f6918",
+    "openvla-0.0.3.dist-info/top_level.txt": "60f6d39179ffdae47c799a447e4968e42571472846698591e2b70c55f536233f",
+    "openvla-0.0.3.dist-info/REQUESTED": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "openvla-0.0.3.dist-info/WHEEL": "db07a93359e4e034b8785a58ad6d534ea3dca0635f1e184efe2e66e1c3a299ba",
+    "openvla-0.0.3.dist-info/RECORD": "ead63ee4b7ccbab35ffe8849a81401bde9cba296191d6ca73377dc60f125c9f7",
+    "openvla-0.0.3.dist-info/direct_url.json": "4af667e89dab363676a2222856c9216a078e891948e28355a72a09c82d884902"
+  }
+}

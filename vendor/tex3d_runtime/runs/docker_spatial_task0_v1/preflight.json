@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "cuda_device_count": 1,
+  "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+  "gpu_listing": "GPU-d3e75e2b-f65a-019d-64ed-958c40a6ce82, NVIDIA RTX 6000 Ada Generation",
+  "versions": {
+    "torch": "2.2.0+cu121",
+    "transformers": "4.40.1",
+    "mujoco": "3.4.0",
+    "robosuite": "1.4.1",
+    "nvdiffrast": "0.3.3"
+  },
+  "python": "Python 3.10.10",
+  "gradient_norm": 128.00048828125,
+  "spatial_task_count": 10,
+  "initial_state_count": 50,
+  "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+  "native_frame_sha256": "924866b281348b6a34f9460c8b7f8a3319f09f05cc3f83e6b8579e716d0eec76",
+  "checkpoint_file_sizes": {
+    "config.json": 3508,
+    "dataset_statistics.json": 2109,
+    "tokenizer.json": 1842976,
+    "model-00001-of-00004.safetensors": 4925122448,
+    "model-00002-of-00004.safetensors": 4947392496,
+    "model-00003-of-00004.safetensors": 4947417456,
+    "model-00004-of-00004.safetensors": 262668432
+  },
+  "elapsed_seconds": 78.9724805355072
+}

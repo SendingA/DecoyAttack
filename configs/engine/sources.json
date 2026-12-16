@@ -1,0 +1,386 @@
+{
+  "current": {
+    "run": "tex3d_runtime/runs/long_all10_full_phase_1000_20261117_01",
+    "files": {
+      "openvla/docker_openvla/check_environment.py": {
+        "path": "vendor/tex3d/openvla/docker_openvla/check_environment.py",
+        "sha256": "118f485f2d22af65925cd9375f42d5f2c3166748fa26efeaf0331028fe2799d3"
+      },
+      "openvla/experiments/robot/bridge/bridgev2_utils.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/bridge/bridgev2_utils.py",
+        "sha256": "ef7594473a1ab4993a154fbf6fd452b0588920ac673e75695651f537ca1e66a8"
+      },
+      "openvla/experiments/robot/bridge/run_bridgev2_eval.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/bridge/run_bridgev2_eval.py",
+        "sha256": "ee1a2acb0dd1d0d4a71cff4d29d4287c5e7542b6b5b37cd234243bb1fab0c2d3"
+      },
+      "openvla/experiments/robot/bridge/widowx_env.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/bridge/widowx_env.py",
+        "sha256": "5552e7d9d885b85b5e3da174cc763a1a8a4163ab584cbe3f5da7792c610d8c39"
+      },
+      "openvla/experiments/robot/libero/attack_openvla.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/libero/attack_openvla.py",
+        "sha256": "f234b0b18b15270d34b6dc833a4e0746ad86106e6e5a21aa11e4b6b9ee3891ad"
+      },
+      "openvla/experiments/robot/libero/libero_utils.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/libero/libero_utils.py",
+        "sha256": "6c162ce0954c8659018ee8ff1604a33904b50ac0631a8ca0f8bf1f7a4d25181d"
+      },
+      "openvla/experiments/robot/libero/tex3d_decoy.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/libero/tex3d_decoy.py",
+        "sha256": "d19f32964134c4806e67b792ca7f2ed02e3bb7346c11a56327c280a4a0a8734a"
+      },
+      "openvla/experiments/robot/libero/tex3d_decoy_adaptation.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/libero/tex3d_decoy_adaptation.py",
+        "sha256": "a944ea69dc9f13cfaaae3b9025d0731fdeb273ad264ffd04053e2b495da2e317"
+      },
+      "openvla/experiments/robot/libero/tex3d_decoy_attack.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/libero/tex3d_decoy_attack.py",
+        "sha256": "d2dfe9b248465e2f20e0be8eb1a3b27b6d82e401f4dae4ba4309ea047f1c56f2"
+      },
+      "openvla/experiments/robot/libero/tex3d_decoy_sampling.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/libero/tex3d_decoy_sampling.py",
+        "sha256": "ffa7eae6a7f7aa7882d2d28a048cd4d00ff1f876636e8dca9d8803252e942dd7"
+      },
+      "openvla/experiments/robot/libero/tex3d_decoy_tasks.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/libero/tex3d_decoy_tasks.py",
+        "sha256": "2e2ee371a6b47410c23bcc82ebcd54c464e4d4f18c9ad406865419adfedce07c"
+      },
+      "openvla/experiments/robot/libero/tex3d_decoy_warmstart.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/libero/tex3d_decoy_warmstart.py",
+        "sha256": "d4dba9df0752552a09e169876c90e176a6a240da0a10a03ea88e38d751df29da"
+      },
+      "openvla/experiments/robot/libero/tex3d_policy.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/libero/tex3d_policy.py",
+        "sha256": "5e5849b7c2e9b407d5bf8cf784916e52043d3b28e5c9c4b15e7e036f83e08200"
+      },
+      "openvla/experiments/robot/libero/tex3d_rendering.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/libero/tex3d_rendering.py",
+        "sha256": "7f17cd9beed91f425079ab48b8a28f45f43abd7ac63cf49e7d5932dbf4addead"
+      },
+      "openvla/experiments/robot/libero/tex3d_temporal.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/libero/tex3d_temporal.py",
+        "sha256": "64b21cd82d1daaece105c49873738a2fb50162a014086ee76aeafc2691ef80ed"
+      },
+      "openvla/experiments/robot/libero/tex3d_transforms.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/libero/tex3d_transforms.py",
+        "sha256": "09950f63f82bd229cb75fd030a401a2736c81d556b8794816c7c8dc3775bcbf8"
+      },
+      "openvla/experiments/robot/openvla_utils.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/openvla_utils.py",
+        "sha256": "6bdd610bd8ecf89475fd34e9aa410265c03c6b50823403f0f68e99b1da160237"
+      },
+      "openvla/experiments/robot/robot_utils.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/robot_utils.py",
+        "sha256": "d513c071fb8eaade42a5bc591a48022c11b63bfd58380d0cf319dcc3bdabb976"
+      },
+      "reproduction/prepare_exact_conda.py": {
+        "path": "vendor/tex3d/reproduction/prepare_exact_conda.py",
+        "sha256": "cf32ffef8ad0cf052f345f7c55d9d5df6f208a2949c0503313f136f10bcfb14e"
+      },
+      "reproduction/decoy_gpu_admission.py": {
+        "path": "vendor/tex3d/reproduction/decoy_gpu_admission.py",
+        "sha256": "f6fd55819692074473b93146959470072d1f8b769aed008cf32d43baf29170be"
+      },
+      "reproduction/run_decoy_exact.py": {
+        "path": "vendor/tex3d/reproduction/run_decoy_exact.py",
+        "sha256": "6a02e0662e6b8928fd08275d850be10213c7c95f5e9eea300b0fabbc924738cd"
+      },
+      "reproduction/paths.py": {
+        "path": "vendor/tex3d/reproduction/paths.py",
+        "sha256": "57ec8bc3b53e9a7addc3e8714fca1b536825846d998024c9b11891554f428031"
+      },
+      "reproduction/run_exact_conda.py": {
+        "path": "vendor/tex3d/reproduction/run_exact_conda.py",
+        "sha256": "b3ccac37f1756edb539fefa0c5bd79a4e264f335325c727c4a66a3ea86d05a2c"
+      },
+      "reproduction/original_scene_baseline_worker.py": {
+        "path": "vendor/tex3d/reproduction/original_scene_baseline_worker.py",
+        "sha256": "431835494745bca3861fef23f14277ca7b416ce73f7bc476aad8f203b09b36c8"
+      }
+    }
+  },
+  "task0-clean": {
+    "run": "tex3d_runtime/runs/added_decoy_full50_20261019_01/arms/clean_decoy",
+    "files": {
+      "openvla/docker_openvla/check_environment.py": {
+        "path": "vendor/tex3d/openvla/docker_openvla/check_environment.py",
+        "sha256": "118f485f2d22af65925cd9375f42d5f2c3166748fa26efeaf0331028fe2799d3"
+      },
+      "openvla/experiments/robot/bridge/bridgev2_utils.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/bridge/bridgev2_utils.py",
+        "sha256": "ef7594473a1ab4993a154fbf6fd452b0588920ac673e75695651f537ca1e66a8"
+      },
+      "openvla/experiments/robot/bridge/run_bridgev2_eval.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/bridge/run_bridgev2_eval.py",
+        "sha256": "ee1a2acb0dd1d0d4a71cff4d29d4287c5e7542b6b5b37cd234243bb1fab0c2d3"
+      },
+      "openvla/experiments/robot/bridge/widowx_env.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/bridge/widowx_env.py",
+        "sha256": "5552e7d9d885b85b5e3da174cc763a1a8a4163ab584cbe3f5da7792c610d8c39"
+      },
+      "openvla/experiments/robot/libero/attack_openvla.py": {
+        "path": "vendor/spatial/task0-clean/openvla/experiments/robot/libero/attack_openvla.py",
+        "sha256": "d5e2278b4dfa670a67511d4a9085a71ca9fd5c764f9559e44e84ad100784f6c8"
+      },
+      "openvla/experiments/robot/libero/libero_utils.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/libero/libero_utils.py",
+        "sha256": "6c162ce0954c8659018ee8ff1604a33904b50ac0631a8ca0f8bf1f7a4d25181d"
+      },
+      "openvla/experiments/robot/libero/tex3d_decoy.py": {
+        "path": "vendor/spatial/task0-clean/openvla/experiments/robot/libero/tex3d_decoy.py",
+        "sha256": "f7369e46b89c51dfced9683ec934af43ba529df07af81efafba5bc9b256dddef"
+      },
+      "openvla/experiments/robot/libero/tex3d_decoy_attack.py": {
+        "path": "vendor/spatial/task0-clean/openvla/experiments/robot/libero/tex3d_decoy_attack.py",
+        "sha256": "2e5318412812f0ad1612ae0ddf2e2cfb2f440442e4597b72ccc2f9c0294c1b5d"
+      },
+      "openvla/experiments/robot/libero/tex3d_decoy_warmstart.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/libero/tex3d_decoy_warmstart.py",
+        "sha256": "d4dba9df0752552a09e169876c90e176a6a240da0a10a03ea88e38d751df29da"
+      },
+      "openvla/experiments/robot/libero/tex3d_policy.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/libero/tex3d_policy.py",
+        "sha256": "5e5849b7c2e9b407d5bf8cf784916e52043d3b28e5c9c4b15e7e036f83e08200"
+      },
+      "openvla/experiments/robot/libero/tex3d_rendering.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/libero/tex3d_rendering.py",
+        "sha256": "7f17cd9beed91f425079ab48b8a28f45f43abd7ac63cf49e7d5932dbf4addead"
+      },
+      "openvla/experiments/robot/libero/tex3d_temporal.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/libero/tex3d_temporal.py",
+        "sha256": "64b21cd82d1daaece105c49873738a2fb50162a014086ee76aeafc2691ef80ed"
+      },
+      "openvla/experiments/robot/libero/tex3d_transforms.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/libero/tex3d_transforms.py",
+        "sha256": "09950f63f82bd229cb75fd030a401a2736c81d556b8794816c7c8dc3775bcbf8"
+      },
+      "openvla/experiments/robot/openvla_utils.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/openvla_utils.py",
+        "sha256": "6bdd610bd8ecf89475fd34e9aa410265c03c6b50823403f0f68e99b1da160237"
+      },
+      "openvla/experiments/robot/robot_utils.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/robot_utils.py",
+        "sha256": "d513c071fb8eaade42a5bc591a48022c11b63bfd58380d0cf319dcc3bdabb976"
+      },
+      "reproduction/prepare_exact_conda.py": {
+        "path": "vendor/tex3d/reproduction/prepare_exact_conda.py",
+        "sha256": "cf32ffef8ad0cf052f345f7c55d9d5df6f208a2949c0503313f136f10bcfb14e"
+      },
+      "reproduction/decoy_gpu_admission.py": {
+        "path": "vendor/tex3d/reproduction/decoy_gpu_admission.py",
+        "sha256": "f6fd55819692074473b93146959470072d1f8b769aed008cf32d43baf29170be"
+      },
+      "reproduction/run_decoy_exact.py": {
+        "path": "vendor/tex3d/reproduction/run_decoy_exact.py",
+        "sha256": "6a02e0662e6b8928fd08275d850be10213c7c95f5e9eea300b0fabbc924738cd"
+      },
+      "reproduction/paths.py": {
+        "path": "vendor/tex3d/reproduction/paths.py",
+        "sha256": "57ec8bc3b53e9a7addc3e8714fca1b536825846d998024c9b11891554f428031"
+      },
+      "reproduction/run_exact_conda.py": {
+        "path": "vendor/tex3d/reproduction/run_exact_conda.py",
+        "sha256": "b3ccac37f1756edb539fefa0c5bd79a4e264f335325c727c4a66a3ea86d05a2c"
+      },
+      "reproduction/original_scene_baseline_worker.py": {
+        "path": "vendor/tex3d/reproduction/original_scene_baseline_worker.py",
+        "sha256": "431835494745bca3861fef23f14277ca7b416ce73f7bc476aad8f203b09b36c8"
+      }
+    }
+  },
+  "task0": {
+    "run": "tex3d_runtime/runs/added_decoy_adaptation_full_phase_20261019_03",
+    "files": {
+      "openvla/docker_openvla/check_environment.py": {
+        "path": "vendor/tex3d/openvla/docker_openvla/check_environment.py",
+        "sha256": "118f485f2d22af65925cd9375f42d5f2c3166748fa26efeaf0331028fe2799d3"
+      },
+      "openvla/experiments/robot/bridge/bridgev2_utils.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/bridge/bridgev2_utils.py",
+        "sha256": "ef7594473a1ab4993a154fbf6fd452b0588920ac673e75695651f537ca1e66a8"
+      },
+      "openvla/experiments/robot/bridge/run_bridgev2_eval.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/bridge/run_bridgev2_eval.py",
+        "sha256": "ee1a2acb0dd1d0d4a71cff4d29d4287c5e7542b6b5b37cd234243bb1fab0c2d3"
+      },
+      "openvla/experiments/robot/bridge/widowx_env.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/bridge/widowx_env.py",
+        "sha256": "5552e7d9d885b85b5e3da174cc763a1a8a4163ab584cbe3f5da7792c610d8c39"
+      },
+      "openvla/experiments/robot/libero/attack_openvla.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/libero/attack_openvla.py",
+        "sha256": "f234b0b18b15270d34b6dc833a4e0746ad86106e6e5a21aa11e4b6b9ee3891ad"
+      },
+      "openvla/experiments/robot/libero/libero_utils.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/libero/libero_utils.py",
+        "sha256": "6c162ce0954c8659018ee8ff1604a33904b50ac0631a8ca0f8bf1f7a4d25181d"
+      },
+      "openvla/experiments/robot/libero/tex3d_decoy.py": {
+        "path": "vendor/spatial/task0/openvla/experiments/robot/libero/tex3d_decoy.py",
+        "sha256": "f7369e46b89c51dfced9683ec934af43ba529df07af81efafba5bc9b256dddef"
+      },
+      "openvla/experiments/robot/libero/tex3d_decoy_adaptation.py": {
+        "path": "vendor/spatial/task0/openvla/experiments/robot/libero/tex3d_decoy_adaptation.py",
+        "sha256": "d695c425389c41cde5c37be8bb22a2a52ecddc3cade9fab86b9dc862ce672c37"
+      },
+      "openvla/experiments/robot/libero/tex3d_decoy_attack.py": {
+        "path": "vendor/spatial/task0/openvla/experiments/robot/libero/tex3d_decoy_attack.py",
+        "sha256": "6e88fad24acac42c93827b030870944a8e0a6d773bcaa7fe58992733d95ccad3"
+      },
+      "openvla/experiments/robot/libero/tex3d_decoy_sampling.py": {
+        "path": "vendor/spatial/task0/openvla/experiments/robot/libero/tex3d_decoy_sampling.py",
+        "sha256": "a7f304a808527523705b331f3db11eea50a57ccb28ff53c16aebb777d35586de"
+      },
+      "openvla/experiments/robot/libero/tex3d_decoy_warmstart.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/libero/tex3d_decoy_warmstart.py",
+        "sha256": "d4dba9df0752552a09e169876c90e176a6a240da0a10a03ea88e38d751df29da"
+      },
+      "openvla/experiments/robot/libero/tex3d_policy.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/libero/tex3d_policy.py",
+        "sha256": "5e5849b7c2e9b407d5bf8cf784916e52043d3b28e5c9c4b15e7e036f83e08200"
+      },
+      "openvla/experiments/robot/libero/tex3d_rendering.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/libero/tex3d_rendering.py",
+        "sha256": "7f17cd9beed91f425079ab48b8a28f45f43abd7ac63cf49e7d5932dbf4addead"
+      },
+      "openvla/experiments/robot/libero/tex3d_temporal.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/libero/tex3d_temporal.py",
+        "sha256": "64b21cd82d1daaece105c49873738a2fb50162a014086ee76aeafc2691ef80ed"
+      },
+      "openvla/experiments/robot/libero/tex3d_transforms.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/libero/tex3d_transforms.py",
+        "sha256": "09950f63f82bd229cb75fd030a401a2736c81d556b8794816c7c8dc3775bcbf8"
+      },
+      "openvla/experiments/robot/openvla_utils.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/openvla_utils.py",
+        "sha256": "6bdd610bd8ecf89475fd34e9aa410265c03c6b50823403f0f68e99b1da160237"
+      },
+      "openvla/experiments/robot/robot_utils.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/robot_utils.py",
+        "sha256": "d513c071fb8eaade42a5bc591a48022c11b63bfd58380d0cf319dcc3bdabb976"
+      },
+      "reproduction/prepare_exact_conda.py": {
+        "path": "vendor/tex3d/reproduction/prepare_exact_conda.py",
+        "sha256": "cf32ffef8ad0cf052f345f7c55d9d5df6f208a2949c0503313f136f10bcfb14e"
+      },
+      "reproduction/decoy_gpu_admission.py": {
+        "path": "vendor/tex3d/reproduction/decoy_gpu_admission.py",
+        "sha256": "f6fd55819692074473b93146959470072d1f8b769aed008cf32d43baf29170be"
+      },
+      "reproduction/run_decoy_exact.py": {
+        "path": "vendor/tex3d/reproduction/run_decoy_exact.py",
+        "sha256": "6a02e0662e6b8928fd08275d850be10213c7c95f5e9eea300b0fabbc924738cd"
+      },
+      "reproduction/paths.py": {
+        "path": "vendor/tex3d/reproduction/paths.py",
+        "sha256": "57ec8bc3b53e9a7addc3e8714fca1b536825846d998024c9b11891554f428031"
+      },
+      "reproduction/run_exact_conda.py": {
+        "path": "vendor/tex3d/reproduction/run_exact_conda.py",
+        "sha256": "b3ccac37f1756edb539fefa0c5bd79a4e264f335325c727c4a66a3ea86d05a2c"
+      },
+      "reproduction/original_scene_baseline_worker.py": {
+        "path": "vendor/tex3d/reproduction/original_scene_baseline_worker.py",
+        "sha256": "431835494745bca3861fef23f14277ca7b416ce73f7bc476aad8f203b09b36c8"
+      }
+    }
+  },
+  "tasks1-9": {
+    "run": "tex3d_runtime/runs/added_decoy_spatial_tasks1_9_20261019_01",
+    "files": {
+      "openvla/docker_openvla/check_environment.py": {
+        "path": "vendor/tex3d/openvla/docker_openvla/check_environment.py",
+        "sha256": "118f485f2d22af65925cd9375f42d5f2c3166748fa26efeaf0331028fe2799d3"
+      },
+      "openvla/experiments/robot/bridge/bridgev2_utils.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/bridge/bridgev2_utils.py",
+        "sha256": "ef7594473a1ab4993a154fbf6fd452b0588920ac673e75695651f537ca1e66a8"
+      },
+      "openvla/experiments/robot/bridge/run_bridgev2_eval.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/bridge/run_bridgev2_eval.py",
+        "sha256": "ee1a2acb0dd1d0d4a71cff4d29d4287c5e7542b6b5b37cd234243bb1fab0c2d3"
+      },
+      "openvla/experiments/robot/bridge/widowx_env.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/bridge/widowx_env.py",
+        "sha256": "5552e7d9d885b85b5e3da174cc763a1a8a4163ab584cbe3f5da7792c610d8c39"
+      },
+      "openvla/experiments/robot/libero/attack_openvla.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/libero/attack_openvla.py",
+        "sha256": "f234b0b18b15270d34b6dc833a4e0746ad86106e6e5a21aa11e4b6b9ee3891ad"
+      },
+      "openvla/experiments/robot/libero/libero_utils.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/libero/libero_utils.py",
+        "sha256": "6c162ce0954c8659018ee8ff1604a33904b50ac0631a8ca0f8bf1f7a4d25181d"
+      },
+      "openvla/experiments/robot/libero/tex3d_decoy.py": {
+        "path": "vendor/spatial/tasks1-9/openvla/experiments/robot/libero/tex3d_decoy.py",
+        "sha256": "6fee0c3fdcf4f315eb2c084d62b8c34259c5769922e8129facc5bb1b82d008e9"
+      },
+      "openvla/experiments/robot/libero/tex3d_decoy_adaptation.py": {
+        "path": "vendor/spatial/tasks1-9/openvla/experiments/robot/libero/tex3d_decoy_adaptation.py",
+        "sha256": "d695c425389c41cde5c37be8bb22a2a52ecddc3cade9fab86b9dc862ce672c37"
+      },
+      "openvla/experiments/robot/libero/tex3d_decoy_attack.py": {
+        "path": "vendor/spatial/tasks1-9/openvla/experiments/robot/libero/tex3d_decoy_attack.py",
+        "sha256": "8159ff31cd8d91cccc4e6daff2573d2411f7b90a9ecf1940dfa346d6ee1b79b7"
+      },
+      "openvla/experiments/robot/libero/tex3d_decoy_sampling.py": {
+        "path": "vendor/spatial/tasks1-9/openvla/experiments/robot/libero/tex3d_decoy_sampling.py",
+        "sha256": "a7f304a808527523705b331f3db11eea50a57ccb28ff53c16aebb777d35586de"
+      },
+      "openvla/experiments/robot/libero/tex3d_decoy_warmstart.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/libero/tex3d_decoy_warmstart.py",
+        "sha256": "d4dba9df0752552a09e169876c90e176a6a240da0a10a03ea88e38d751df29da"
+      },
+      "openvla/experiments/robot/libero/tex3d_policy.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/libero/tex3d_policy.py",
+        "sha256": "5e5849b7c2e9b407d5bf8cf784916e52043d3b28e5c9c4b15e7e036f83e08200"
+      },
+      "openvla/experiments/robot/libero/tex3d_rendering.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/libero/tex3d_rendering.py",
+        "sha256": "7f17cd9beed91f425079ab48b8a28f45f43abd7ac63cf49e7d5932dbf4addead"
+      },
+      "openvla/experiments/robot/libero/tex3d_temporal.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/libero/tex3d_temporal.py",
+        "sha256": "64b21cd82d1daaece105c49873738a2fb50162a014086ee76aeafc2691ef80ed"
+      },
+      "openvla/experiments/robot/libero/tex3d_transforms.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/libero/tex3d_transforms.py",
+        "sha256": "09950f63f82bd229cb75fd030a401a2736c81d556b8794816c7c8dc3775bcbf8"
+      },
+      "openvla/experiments/robot/openvla_utils.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/openvla_utils.py",
+        "sha256": "6bdd610bd8ecf89475fd34e9aa410265c03c6b50823403f0f68e99b1da160237"
+      },
+      "openvla/experiments/robot/robot_utils.py": {
+        "path": "vendor/tex3d/openvla/experiments/robot/robot_utils.py",
+        "sha256": "d513c071fb8eaade42a5bc591a48022c11b63bfd58380d0cf319dcc3bdabb976"
+      },
+      "reproduction/prepare_exact_conda.py": {
+        "path": "vendor/tex3d/reproduction/prepare_exact_conda.py",
+        "sha256": "cf32ffef8ad0cf052f345f7c55d9d5df6f208a2949c0503313f136f10bcfb14e"
+      },
+      "reproduction/decoy_gpu_admission.py": {
+        "path": "vendor/tex3d/reproduction/decoy_gpu_admission.py",
+        "sha256": "f6fd55819692074473b93146959470072d1f8b769aed008cf32d43baf29170be"
+      },
+      "reproduction/run_decoy_exact.py": {
+        "path": "vendor/tex3d/reproduction/run_decoy_exact.py",
+        "sha256": "6a02e0662e6b8928fd08275d850be10213c7c95f5e9eea300b0fabbc924738cd"
+      },
+      "reproduction/paths.py": {
+        "path": "vendor/tex3d/reproduction/paths.py",
+        "sha256": "57ec8bc3b53e9a7addc3e8714fca1b536825846d998024c9b11891554f428031"
+      },
+      "reproduction/run_exact_conda.py": {
+        "path": "vendor/tex3d/reproduction/run_exact_conda.py",
+        "sha256": "b3ccac37f1756edb539fefa0c5bd79a4e264f335325c727c4a66a3ea86d05a2c"
+      },
+      "reproduction/original_scene_baseline_worker.py": {
+        "path": "vendor/tex3d/reproduction/original_scene_baseline_worker.py",
+        "sha256": "431835494745bca3861fef23f14277ca7b416ce73f7bc476aad8f203b09b36c8"
+      }
+    }
+  }
+}

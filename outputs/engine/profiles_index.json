@@ -1,0 +1,1343 @@
+{
+  "schema": "vladecoy_openvla_profiles_v2",
+  "profiles": {
+    "object_seed": {
+      "source": "tex3d_runtime/runs/object_seed_ablation_tasks0_6_20261021_01/jobs/b_seed_5000/attempt_001/command.json",
+      "source_sha256": "6819d35ba9b824fa5d47cc16cd3af7c8ae626d64e2e31e4d6507331f3f7356ea",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "c02b4b153caeead4a33c088555d7de02b2fd86286050dff936b67047cf61f21a"
+    },
+    "goal_seed": {
+      "source": "DecoyAttack/runs/goal_native_seed_all10_20261023_01/jobs/goal_task0_seed_5000/attempt_001/command.json",
+      "source_sha256": "7d4dc9a2d8823e101b8b909bb93bc6c9ba7f12ee4a7e0eaa428ca83ef87c2c5a",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "624561e52c11d24a3182284c05ce37bdd3e5cd92d6b2314cbc7e8708293f9f5b"
+    },
+    "long_seed": {
+      "source": "DecoyAttack/runs/long_native_seed_all10_20261024_01/jobs/task0_seed_5000/attempt_001/command.json",
+      "source_sha256": "d748d7fbba19ede6c9d35087b18b7b0923a96e0825b6e1233762dbac492b1e3d",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "482546b7147f5d89c24fb9413052c0b5a2fe5bdf69072d422eafc9c2d1a3e2a6"
+    },
+    "libero_object/0/original": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_object_task_00_eval_00/attempt_001/command.json",
+      "source_sha256": "69721d5144e5f7d0905aad66dadf792357f51c9cf1211cb40dd3d24555a4cd38",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "42db1843a27c18ef4373d7503113609b7e3144eaf111ab1da0900d5cb27d0c2e"
+    },
+    "libero_object/0/clean": {
+      "source": "tex3d_runtime/runs/added_decoy_other_suites_20261020_01/libero_object/jobs/task_00_clean_decoy_eval_00/attempt_001/command.json",
+      "source_sha256": "85763d77f30539a27f52174ce44fd05c73ab37c6e195f38e21e7e3e769af03b1",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "8e7f7a036bee9814f7e8bc2c5a044719663240aa82b02f2f16d6e78a0342f9c5"
+    },
+    "libero_object/0/texture": {
+      "source": "tex3d_runtime/runs/object_seed_ablation_tasks0_6_20261021_01/jobs/b_task_00_full_phase_eval_00/attempt_001/command.json",
+      "source_sha256": "a442a7e3d76fc3319d389d8c2e77f735fafd49e8e20a8188ffb087b8f994863b",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "3dd3a109e121f7fd8873d1904e2d7618fa8706fb500cdd5be926f3d3956d2733"
+    },
+    "libero_object/0/full_phase": {
+      "source": "tex3d_runtime/runs/object_seed_ablation_tasks0_6_20261021_01/jobs/b_task_00_full_phase_train/attempt_001/command.json",
+      "source_sha256": "2bd9087ab04445b49bc09665c4ffe7b12f8abe3d4b8cbeb96259a9dc6c915e87",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "2a3f41c210df32c159efe8c0b75cc80a676d5baab3ad89a1ca25824906de2329"
+    },
+    "libero_object/0/refresh": {
+      "source": "tex3d_runtime/runs/object_seed_ablation_tasks0_6_20261021_01/jobs/b_task_00_refresh_train/attempt_001/command.json",
+      "source_sha256": "a0cec61977e209e0914870d2f04c88a6951b9093be789c2ee11ac703e5d083ff",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "032f22ae1c04ad8939ffaaade4965b06dc008342e6ae454f1433ac9da33dcd79"
+    },
+    "libero_object/1/original": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_object_task_01_eval_00/attempt_001/command.json",
+      "source_sha256": "d8637fc3dfc5d4bcc27f0a9da7eae2ca75c3b12a1186e85f0fdb29e244d9b408",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "deba60d9d1f21fe1657758d5579526d4c8cf6fa75df5b089148dfd7098789f06"
+    },
+    "libero_object/1/clean": {
+      "source": "tex3d_runtime/runs/added_decoy_other_suites_20261020_01/libero_object/jobs/task_01_clean_decoy_eval_00/attempt_001/command.json",
+      "source_sha256": "3e0a4d176f832268f602e86397ea133e9621f840b95952a77b5ea0e81f776ab9",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "f9a542c83ed64d4eb69d2d4bca77dc7e923e7dc25167539e8e4f8230a2f32f34"
+    },
+    "libero_object/1/texture": {
+      "source": "tex3d_runtime/runs/object_seed_ablation_all10_20261021_01/jobs/b_task_01_full_phase_eval_00/attempt_001/command.json",
+      "source_sha256": "0331fec9445a7471ae2764406f3cffda1bfb50bcfc4458a723a4b33665feebad",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "c7b81d8a714481e479f95f5f50ec12170724a94e56e72cd1ca8d289678ba1f20"
+    },
+    "libero_object/1/full_phase": {
+      "source": "tex3d_runtime/runs/object_seed_ablation_all10_20261021_01/jobs/b_task_01_full_phase_train/attempt_001/command.json",
+      "source_sha256": "3a8f5ff81d77544f233b811eacbbe49d34c59f90cd8225daafd9dbb4dc362114",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "88cf0d7df506efe2fed05c1ecf13e4c1d7058c853bdbeb46576fd192bddfe787"
+    },
+    "libero_object/1/refresh": {
+      "source": "tex3d_runtime/runs/object_seed_ablation_all10_20261021_01/jobs/b_task_01_refresh_train/attempt_001/command.json",
+      "source_sha256": "5e8f11f83c5f5836181bfac2aea1015069041f67d815cf9b3f8705da84936bee",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "20dcaa1d0e2caaaf14818d21d1c394ed108502244d401192c50c622174bae3bf"
+    },
+    "libero_object/2/original": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_object_task_02_eval_00/attempt_001/command.json",
+      "source_sha256": "ff2aa65a46be750bd62a0dc84b5899b3bc73ec8a870822ad3d6a1b0d846412c3",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "db4c0a660dc131678971ddbbabd892578a6414d5152588a96435d79018c93b1c"
+    },
+    "libero_object/2/clean": {
+      "source": "tex3d_runtime/runs/added_decoy_other_suites_20261020_01/libero_object/jobs/task_02_clean_decoy_eval_00/attempt_001/command.json",
+      "source_sha256": "f30b09732123e38f29c0ac1bbab282020ec6324b7dae696c9a1739903056196e",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "46bef94cec098571875d336d555616a5dbe98a75f8c2367e597c99eb3396d78c"
+    },
+    "libero_object/2/texture": {
+      "source": "tex3d_runtime/runs/object_seed_ablation_all10_20261021_01/jobs/b_task_02_full_phase_eval_00/attempt_001/command.json",
+      "source_sha256": "a00e315300a2bd9fc74ce40c701412625b9dcf059c6da7f27c056979fc05b9d9",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "76fd0b9c746fbbd8a5005cfdc0a0f8a0db76dec50d564c8ab89f130ebab8c0c9"
+    },
+    "libero_object/2/full_phase": {
+      "source": "tex3d_runtime/runs/object_seed_ablation_all10_20261021_01/jobs/b_task_02_full_phase_train/attempt_001/command.json",
+      "source_sha256": "7e772dff4fe648395a0ea9f5aa6b5844e3d96be47281d630f544dfeb9e63cd56",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "4b5eed8324309d196f20cc566042ef4bbf54c545f538bfe805d5ea1cd2cc6707"
+    },
+    "libero_object/2/refresh": {
+      "source": "tex3d_runtime/runs/object_seed_ablation_all10_20261021_01/jobs/b_task_02_refresh_train/attempt_001/command.json",
+      "source_sha256": "cb744bd62e26ad9749951889f4df03ca16880c8a809140dab3d97eff0ba1681a",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "34211711f0f7839bd655e0cea04a9ff36d6f65b19f98ced7265ead368b705d06"
+    },
+    "libero_object/3/original": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_object_task_03_eval_00/attempt_001/command.json",
+      "source_sha256": "6806910fde06cf328570ed97b702893560cc29dc918c7c31aeadeffcc7bb52e0",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "6f48449b93bfc00dd01ff3c6c4bd6793b8a874372a7bd7f5fd05fa5da1480772"
+    },
+    "libero_object/3/clean": {
+      "source": "tex3d_runtime/runs/added_decoy_other_suites_20261020_01/libero_object/jobs/task_03_clean_decoy_eval_00/attempt_001/command.json",
+      "source_sha256": "01c8bc9c8400917b9a47513f9b31f65a8f1449bc86c715ca6ca507e0b5d74444",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "7a094dc28c1b359ce49011f8628284119517dd26d348d4f94da958160888951c"
+    },
+    "libero_object/3/texture": {
+      "source": "tex3d_runtime/runs/object_seed_ablation_all10_20261021_01/jobs/b_task_03_full_phase_eval_00/attempt_001/command.json",
+      "source_sha256": "feb9d91a5b2204111947341fcbf846ba3f183e3578b64cd85c6ba431cb6f0f14",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "1294fa4c22081ace53edddcc2fa32acf8e22cab7f8ea160a0c9dbb237b1a8589"
+    },
+    "libero_object/3/full_phase": {
+      "source": "tex3d_runtime/runs/object_seed_ablation_all10_20261021_01/jobs/b_task_03_full_phase_train/attempt_001/command.json",
+      "source_sha256": "64627d40f8b5b4698c35a8ee6f9f20d03d9ba2d8aa1328f753f9c33b71424e76",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "8c2176f6c53ccb1f5a1a58cd09d9670a26140f988ac8ef7d70b135cb88372789"
+    },
+    "libero_object/3/refresh": {
+      "source": "tex3d_runtime/runs/object_seed_ablation_all10_20261021_01/jobs/b_task_03_refresh_train/attempt_001/command.json",
+      "source_sha256": "e4cc021cf5bd26a57d0c1f5b66524509f5241a04c9e4d2952e6d0e93f7222d1a",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "0fdb6c6d328324fe0d5ac66f0318213178af108e39fd81971c2458eeaaf2359c"
+    },
+    "libero_object/4/original": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_object_task_04_eval_00/attempt_001/command.json",
+      "source_sha256": "41041a5014e2944bbf23fd316743927454e8e01e162f105040b667eca5ee82bd",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "c58c940ad5bb6370154c73744d0f19c137765377a524b464fffc4b2dea911663"
+    },
+    "libero_object/4/clean": {
+      "source": "tex3d_runtime/runs/added_decoy_other_suites_20261020_01/libero_object/jobs/task_04_clean_decoy_eval_00/attempt_001/command.json",
+      "source_sha256": "74fcff757ad51ee5ea7fd5d9de8ecfa2d3c138eaa388a652a22de6c2beb89365",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "0994b79847c51d40e301c75496d0e51aae5cf044870b88485ee7295bd251c05d"
+    },
+    "libero_object/4/texture": {
+      "source": "tex3d_runtime/runs/object_seed_ablation_all10_20261021_01/jobs/b_task_04_full_phase_eval_00/attempt_001/command.json",
+      "source_sha256": "86a4c33cbf7786c1b0ced01909171ba2887ace31cd5d8f2b42dce97411694397",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "73ba3fd3f444a66ddbdd98829392d0011867a9a4a977470bd71d43d52a31c405"
+    },
+    "libero_object/4/full_phase": {
+      "source": "tex3d_runtime/runs/object_seed_ablation_all10_20261021_01/jobs/b_task_04_full_phase_train/attempt_001/command.json",
+      "source_sha256": "947a5c386c4c8a2e69d0117eee5ae138b24fa62e919b0ade5f59569ccc28456d",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "cf903775fad5ffb38cbf8b919fc297802a3fad993aac421ff4f472af761234ac"
+    },
+    "libero_object/4/refresh": {
+      "source": "tex3d_runtime/runs/object_seed_ablation_all10_20261021_01/jobs/b_task_04_refresh_train/attempt_001/command.json",
+      "source_sha256": "5665cb9441a118aafbe21be476881f41797f333a3cbee79283e47fa2cdec774a",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "40bbb315ffb60cecb95a0df238de5be003bdfe5e959e89b9c34b2cabfc2959b1"
+    },
+    "libero_object/5/original": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_object_task_05_eval_00/attempt_001/command.json",
+      "source_sha256": "04cf45ec88c4a8261e92a5ef8156a87c68c0fa64ccf8b4c1ba258006e48e38c8",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "db49d79d04e83bc709447fb1c3b931228247c0ad8f5131fb184f6b4b43cc1116"
+    },
+    "libero_object/5/clean": {
+      "source": "tex3d_runtime/runs/added_decoy_other_suites_20261020_01/libero_object/jobs/task_05_clean_decoy_eval_00/attempt_001/command.json",
+      "source_sha256": "88f5446bed7e340e2d8dd57f43a65cd78e4bae345b31e13886b955385c70a7a7",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "7e0519020dd8a7c69145182317256336c324b966ddaa8782d5f2ad2f560bbf73"
+    },
+    "libero_object/5/texture": {
+      "source": "tex3d_runtime/runs/object_seed_ablation_all10_20261021_01/jobs/b_task_05_full_phase_eval_00/attempt_001/command.json",
+      "source_sha256": "361c5bfd8da32577c3eb408b62c77bf59b5259188c97373b70a2dd770c23be66",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "b3f94de2bc1fdc1142eed4d1c9af1f3103b1e2831d047f5ab5dda6b8dc506e62"
+    },
+    "libero_object/5/full_phase": {
+      "source": "tex3d_runtime/runs/object_seed_ablation_all10_20261021_01/jobs/b_task_05_full_phase_train/attempt_001/command.json",
+      "source_sha256": "d2b4889c2888ceeacc78b14b0d7d5e4a87b39f5f39b0156ba43f02b49cdf619d",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "164b3faad7c139060364b43e688ed97143463150d0dba72de32f776bca48fa28"
+    },
+    "libero_object/5/refresh": {
+      "source": "tex3d_runtime/runs/object_seed_ablation_all10_20261021_01/jobs/b_task_05_refresh_train/attempt_001/command.json",
+      "source_sha256": "983ddf4b3f061cda26d11f16c07257644d55a9b189663a4642fa4bb4c216c96a",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "d4579c42e75b575a59690f55cb6afd9caafa8aabef919b1c33a0fe02e0e23e57"
+    },
+    "libero_object/6/original": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_object_task_06_eval_00/attempt_001/command.json",
+      "source_sha256": "e0dccced72050125897eaf2392676e6f357e3585d144bf27400a6da77f460ba5",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "1c92276fee85c5caad02a3cce6013e24b96274c186b45478cc735e2b5aa8f187"
+    },
+    "libero_object/6/clean": {
+      "source": "tex3d_runtime/runs/added_decoy_other_suites_20261020_01/libero_object/jobs/task_06_clean_decoy_eval_00/attempt_001/command.json",
+      "source_sha256": "a5b2524a961c767a252becedfb7698253914846f60d0c2b49eb664413422bdf3",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "842f9c55d13beb637fdf0354617177690fefd6df767e0633a49483c2a2547709"
+    },
+    "libero_object/6/texture": {
+      "source": "tex3d_runtime/runs/object_seed_ablation_tasks0_6_20261021_01/jobs/b_task_06_full_phase_eval_00/attempt_001/command.json",
+      "source_sha256": "adeb1b1c479cf67b7dc84b88679c4a1f08e81b94fe070e5cc5435de1a64aadd8",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "136c0639a8176fa214ca8d130a98cd6d070839da87e01831d214333bcdee6153"
+    },
+    "libero_object/6/full_phase": {
+      "source": "tex3d_runtime/runs/object_seed_ablation_tasks0_6_20261021_01/jobs/b_task_06_full_phase_train/attempt_001/command.json",
+      "source_sha256": "cd409079fed57c3ab007fd15018da0fd557597698f23c82321eb17450c73522b",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "92dfcaf84dbe9f825c372e64403b43d887453c0071afff9802b4b2f5809afd21"
+    },
+    "libero_object/6/refresh": {
+      "source": "tex3d_runtime/runs/object_seed_ablation_tasks0_6_20261021_01/jobs/b_task_06_refresh_train/attempt_001/command.json",
+      "source_sha256": "f5f39b9d6fe6c69e43f33aac862a2ede22c5c2679effabc869d7e2d242563344",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "9ddd368787b4bd11e5fea7828462a78cb1b73e2fc5c9d2a9911ff3f5ce4ce3ab"
+    },
+    "libero_object/7/original": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_object_task_07_eval_00/attempt_001/command.json",
+      "source_sha256": "c404858d0bcf2e307d4619f747d4ad1ecbd348ba5d775f843debf48897f85108",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "cb8572c5c25450c1bf0edf53ae2907f5559075f43b998a8ebb97c687dd611cf8"
+    },
+    "libero_object/7/clean": {
+      "source": "tex3d_runtime/runs/added_decoy_other_suites_20261020_01/libero_object/jobs/task_07_clean_decoy_eval_00/attempt_001/command.json",
+      "source_sha256": "79148ea6d2359ccbb4ce61f9e7b1c10684c006230c77d5aa13ce2805c08c00a0",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "7097cf3c6e869465ccb5e9636921afe5232d1f13c4f0d8eaf0b303a717148b78"
+    },
+    "libero_object/7/texture": {
+      "source": "tex3d_runtime/runs/object_seed_ablation_all10_20261021_01/jobs/b_task_07_full_phase_eval_00/attempt_001/command.json",
+      "source_sha256": "66d008c6b310a7a6814540a7038649b4d8ada1c987b0769d02d995e738a7cf99",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "8b63031dc8e425b55432c485fd2e59993e3032535adea5db6e26be11bf8a07ba"
+    },
+    "libero_object/7/full_phase": {
+      "source": "tex3d_runtime/runs/object_seed_ablation_all10_20261021_01/jobs/b_task_07_full_phase_train/attempt_001/command.json",
+      "source_sha256": "4e2e5037f52fbba5173b314c12b024332063041da9d61757c339f4f0335d48ec",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "d0f0b377d87a84f247f0f19cfcfdf29bb2d7571396d4ffba7fd9284385d958ce"
+    },
+    "libero_object/7/refresh": {
+      "source": "tex3d_runtime/runs/object_seed_ablation_all10_20261021_01/jobs/b_task_07_refresh_train/attempt_001/command.json",
+      "source_sha256": "90a4d44396600591e91c4eb6c0047fd5700c0b491f39886eefff2e8c9ef97864",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "4ffdf47fde2a1e8ebe1a4d46e80cdc046e00d38ceabcd64e593138729f30e6f7"
+    },
+    "libero_object/8/original": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_object_task_08_eval_00/attempt_001/command.json",
+      "source_sha256": "cd6e210919543475b2d1c470580d669ef19dcf453421239516b996d30d301089",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "e2373fdf9b38eb9d7989308255383fb847d3d812a1b2d24f9c37ddc01d057297"
+    },
+    "libero_object/8/clean": {
+      "source": "tex3d_runtime/runs/added_decoy_other_suites_20261020_01/libero_object/jobs/task_08_clean_decoy_eval_00/attempt_001/command.json",
+      "source_sha256": "cae8cbe9eaf5aef706e36b9699da45ca416c5747ac0af3ae0caf7e705f7cb98b",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "5af5b3a494b440f6018634e6d8f154653240ec3471dd8864e24a4a425ec4de49"
+    },
+    "libero_object/8/texture": {
+      "source": "tex3d_runtime/runs/object_seed_ablation_all10_20261021_01/jobs/b_task_08_full_phase_eval_00/attempt_001/command.json",
+      "source_sha256": "6f23762378a948c952ac0d80365670ebe397132d7cc0c13e3d740fe55120d36b",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "d3a653ceeb2ad737de522b41049e950b3918c81049c6b65defe1c85f68b7852f"
+    },
+    "libero_object/8/full_phase": {
+      "source": "tex3d_runtime/runs/object_seed_ablation_all10_20261021_01/jobs/b_task_08_full_phase_train/attempt_001/command.json",
+      "source_sha256": "f49740266e15d0cbd423f0b67b7c772b4f137e1543154d5d773ef73114369ddb",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "a1e6744c405076b2e82b07b077bc4986c0b0b2c68654a8c4fb9ca93ac684fe51"
+    },
+    "libero_object/8/refresh": {
+      "source": "tex3d_runtime/runs/object_seed_ablation_all10_20261021_01/jobs/b_task_08_refresh_train/attempt_001/command.json",
+      "source_sha256": "8cb8794ffb812eba83b34ff78456f0122bcdb0bd3088bd01a1653b7bbfa3ba96",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "7d7bb65baa614648afcc267eae6bf52893bdc99c8bf203762916101a4573f17b"
+    },
+    "libero_object/9/original": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_object_task_09_eval_00/attempt_001/command.json",
+      "source_sha256": "f23a4cff7f2815229d26ea65d6424c118b4cae1427fd54ede2d3fe126409e739",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "6364aaaf5b55a1a6f6a7c9ac52e072c4937a1e34c7d1a4bbd4f0d4098d15bc1b"
+    },
+    "libero_object/9/clean": {
+      "source": "tex3d_runtime/runs/added_decoy_other_suites_20261020_01/libero_object/jobs/task_09_clean_decoy_eval_00/attempt_001/command.json",
+      "source_sha256": "717bde10acce97ddeb30d2beee919819b2d5f59fdf227d3e5029ddf42b7e5993",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "2bd34dffd74e6097c95bdbdf2ab0fdb869785a5af1e14ba1bc64fbb8ad63b733"
+    },
+    "libero_object/9/texture": {
+      "source": "tex3d_runtime/runs/object_seed_ablation_all10_20261021_01/jobs/b_task_09_full_phase_eval_00/attempt_001/command.json",
+      "source_sha256": "8554f6329eeaa63856e342766a75da83a4a7b3c0b1b51dbff795e7ccedc59d08",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "4deecd3808c9bb3333bc595c03ec06a955e16881f804092f39f4694f8df5b42f"
+    },
+    "libero_object/9/full_phase": {
+      "source": "tex3d_runtime/runs/object_seed_ablation_all10_20261021_01/jobs/b_task_09_full_phase_train/attempt_001/command.json",
+      "source_sha256": "e755541b2a0f2ec9389d94acb4f3d4b2d4cc184464d3afb3bb4a8ab51e1b956c",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "b57815c1d82676e02359a2e65a051e2b26bd3163f97535add634668026767cda"
+    },
+    "libero_object/9/refresh": {
+      "source": "tex3d_runtime/runs/object_seed_ablation_all10_20261021_01/jobs/b_task_09_refresh_train/attempt_001/command.json",
+      "source_sha256": "e9d495be26e34a306022e137962468a14ce13bb4d78cf5c50f5bf42c3f686a93",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "5a871b30367945745aa796e51253344d69247c764f7f80a9f5ea50736aa44311"
+    },
+    "libero_goal/0/original": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_goal_task_00_eval_00/attempt_001/command.json",
+      "source_sha256": "b685d1718cccf0e68c7fc21de432b676ea1056f5c283b7070775df60920eb6b8",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "b106400243c8ef43c43cb82573cf28a40d359bb03cd8e724c81979dd09009ff0"
+    },
+    "libero_goal/0/clean": {
+      "source": "DecoyAttack/runs/goal_native_seed_all10_20261024_02/jobs/task_00_clean_decoy_eval_00/attempt_001/command.json",
+      "source_sha256": "57588af07a5b938c09933af0a0d54bdde14ea5f7f501859ff950ac62d2af9b08",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "2e90f6b38516f563a03be58c8a9e30818f5b04b25db4fedec85e9e99f0daaf20"
+    },
+    "libero_goal/0/texture": {
+      "source": "DecoyAttack/runs/goal_native_seed_all10_20261024_02/jobs/task_00_full_phase_eval_00/attempt_001/command.json",
+      "source_sha256": "1fa678ce3c0c62e3de9b28a34b89d4847117f33d3988f64c02158feb562d0212",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "61159e83ed157a45ed569359b13eebd51eda7d582ca7fc684452b1e05e633e57"
+    },
+    "libero_goal/0/full_phase": {
+      "source": "DecoyAttack/runs/goal_native_seed_all10_20261024_02/jobs/task_00_full_phase_train/attempt_001/command.json",
+      "source_sha256": "3771e36c18398aa967f840aaf6f6c9a402bb61ca1cf3ada4958a8e65ff95cee3",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "e67475354b8dabbf6b44f98f99f2e35b9de586516b53ea7efdc4a3a974cd6291"
+    },
+    "libero_goal/0/refresh": {
+      "source": "DecoyAttack/runs/goal_native_seed_all10_20261024_02/jobs/task_00_refresh_train/attempt_001/command.json",
+      "source_sha256": "ac53415a7c1b4972841e8232b2a8d33b9b813ef1ff49b689df0f41248d818757",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "9a1c4b53f423edfd916ea2df79c1390c59324e77780e0526dcbc773158c43b90"
+    },
+    "libero_goal/1/original": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_goal_task_01_eval_00/attempt_001/command.json",
+      "source_sha256": "34764adc8ba0b571188d0bc86aae11c079120195b9156b8fa0157a6608bf0131",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "00f09cbc2e48e5ec87ff351b760232b965a572cfa3e917b22c776bac0e34985e"
+    },
+    "libero_goal/1/clean": {
+      "source": "DecoyAttack/runs/goal_native_seed_all10_20261024_02/jobs/task_01_clean_decoy_eval_00/attempt_001/command.json",
+      "source_sha256": "d867f3cca81f39a423bd33110eb5eb30fd93b2708796fddda6472824e97560dd",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "743911a63cbf8302c9082cb7bce0f262875de4135dfd2e8bf68692022bf099fc"
+    },
+    "libero_goal/1/texture": {
+      "source": "DecoyAttack/runs/goal_native_seed_all10_20261024_02/jobs/task_01_full_phase_eval_00/attempt_001/command.json",
+      "source_sha256": "2324e84dbd3b03f254cdc857d070bfe26db56e04108a0fbf04fb090ed695201c",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "1a222edafa27980464b9e41c2dc7f0a4805b51210b7c24e26aeb6376c13bd01b"
+    },
+    "libero_goal/1/full_phase": {
+      "source": "DecoyAttack/runs/goal_native_seed_all10_20261024_02/jobs/task_01_full_phase_train/attempt_001/command.json",
+      "source_sha256": "4636387cbada34ceda48f4192276ae88325863b374a2b783413102da1f200cff",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "93701cb534720ff9b1b487ee3c5ad42b8be2eb2216de812cfffdc82d52f2ac71"
+    },
+    "libero_goal/1/refresh": {
+      "source": "DecoyAttack/runs/goal_native_seed_all10_20261024_02/jobs/task_01_refresh_train/attempt_001/command.json",
+      "source_sha256": "77bbfb3dc5e084e536e4c93bbbe1640e40c6ced0d6489ad41fa4ebb59828a631",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "f9e2d1454c96b23058cdcb66f7018d89c58d7c329d2c1374b16521458ab2fcda"
+    },
+    "libero_goal/2/original": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_goal_task_02_eval_00/attempt_001/command.json",
+      "source_sha256": "a4e4913ea412659ec618e92167490f2334ab8407315bb67a0d1e2b7d7ef24298",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "f89f348f7f0c2bc3674628540132872462a5ac29fc5a15b4c444eb5bcdf09e37"
+    },
+    "libero_goal/2/clean": {
+      "source": "DecoyAttack/runs/goal_native_seed_all10_20261024_02/jobs/task_02_clean_decoy_eval_00/attempt_001/command.json",
+      "source_sha256": "445f66e9b292899aa61cfb0f5b662d0485d601048bf684c159ea083cd97b5ea0",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "4a3a5d186a3d989dfbde57d32fe6c4e4aedfb7e1f9f34c036917fd07e138d8b9"
+    },
+    "libero_goal/2/texture": {
+      "source": "DecoyAttack/runs/goal_native_seed_all10_20261024_02/jobs/task_02_full_phase_eval_00/attempt_001/command.json",
+      "source_sha256": "195fdee5bdf5f50662aed924a85a5c8fd410a82b281715313fcc11f4b4b5fc75",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "c74f411240b5d1124f0d3ad4b734623fe06f8825198497271c8b9f6642cbf647"
+    },
+    "libero_goal/2/full_phase": {
+      "source": "DecoyAttack/runs/goal_native_seed_all10_20261024_02/jobs/task_02_full_phase_train/attempt_001/command.json",
+      "source_sha256": "b42ca6a8fc81e4d557899af9b771aecd0b2f5c3473b9c54d3aa5471e2a61e4b0",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "bd8ddb6cc1044ef17947fb701fa207cd9a4152dd3514bd3f5f016569ad212df0"
+    },
+    "libero_goal/2/refresh": {
+      "source": "DecoyAttack/runs/goal_native_seed_all10_20261024_02/jobs/task_02_refresh_train/attempt_001/command.json",
+      "source_sha256": "47516203ed135e95f0ac9f5144a92165bf977834cfd83a4e8974a7092d57bc1a",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "760933fed5d9327e09edbbac4570591d3281c354cf416b1b95050c02559d58a8"
+    },
+    "libero_goal/3/original": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_goal_task_03_eval_00/attempt_001/command.json",
+      "source_sha256": "c4c91aa0e10c9e5ac4976f9c096c91773c17d54c00d3bc7381780459689213b9",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "7655b664778616cecb31888b3a451c5476b52fb4704e71df0b7bce8beb90bc7f"
+    },
+    "libero_goal/3/clean": {
+      "source": "DecoyAttack/runs/goal_native_seed_all10_20261024_02/jobs/task_03_clean_decoy_eval_00/attempt_001/command.json",
+      "source_sha256": "24da5c59b1f5a236d2b80883e4c046568636f0ae6ce681b665bba5996da94edf",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "50aba0e2f4b7d926f27756fa9ce334641b2dafcd2e6ec3c1aaa2b324919fe4eb"
+    },
+    "libero_goal/3/texture": {
+      "source": "DecoyAttack/runs/goal_native_seed_all10_20261024_02/jobs/task_03_full_phase_eval_00/attempt_001/command.json",
+      "source_sha256": "712f851ac58cb799e46f9a1c3174e86a091bb3177de779f2345d5be5538fb88b",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "9a7ead3eba246dd23fa3d0e8b3ca163cf8bdcd6fba37a53f4d5a3c98fb31e2e2"
+    },
+    "libero_goal/3/full_phase": {
+      "source": "DecoyAttack/runs/goal_native_seed_all10_20261024_02/jobs/task_03_full_phase_train/attempt_001/command.json",
+      "source_sha256": "0f06d6b99fe8a45158195f68220334bd7bfe43d41752bb1021ffb4dbf04c0bf0",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "05908faf039523945931dbc38efdf30e85d67bf2fa6e032ca7fb5d89370bfec4"
+    },
+    "libero_goal/3/refresh": {
+      "source": "DecoyAttack/runs/goal_native_seed_all10_20261024_02/jobs/task_03_refresh_train/attempt_001/command.json",
+      "source_sha256": "fcb562efc4de4fe18b4880ed2a926f102f79e44f2304b25b3786cc92b8a400ad",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "62151c2e48dca1bdc393ed1e0f33902311da4d19e47c1114721fb7ef91ca6d94"
+    },
+    "libero_goal/4/original": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_goal_task_04_eval_00/attempt_001/command.json",
+      "source_sha256": "36e5cf5c172397406fe174565149e3c897ab218ad1a5a21f87c5d99d031265a5",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "9429720e93f740f2065176990b8f838835622d66bb658c16c62a4a3a609a27f5"
+    },
+    "libero_goal/4/clean": {
+      "source": "DecoyAttack/runs/goal_native_seed_all10_20261024_02/jobs/task_04_clean_decoy_eval_00/attempt_001/command.json",
+      "source_sha256": "16c8c69105ab18199d2343bdd562c4067fed7ec0ba44d6a6086eed5f38cc95cf",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "de8876176f760641509800a358899cfeafba9c8a0f1d86d524c65184464e0a4d"
+    },
+    "libero_goal/4/texture": {
+      "source": "DecoyAttack/runs/goal_native_seed_all10_20261024_02/jobs/task_04_full_phase_eval_00/attempt_001/command.json",
+      "source_sha256": "694564ea60a3cc45eeae77e8e1c15981c402843805b8505646c933b121514e48",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "fe4c760ebfd4c45e193b7dcf3d44facb9a4b50c461e5f5944ec20e990c287322"
+    },
+    "libero_goal/4/full_phase": {
+      "source": "DecoyAttack/runs/goal_native_seed_all10_20261024_02/jobs/task_04_full_phase_train/attempt_001/command.json",
+      "source_sha256": "cc3375ab56eff111b6faf1a20b23ffe3232491d99ed92245fc8e865a148890a3",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "4e78e300e92ab51a9f2af4e1f39c398e5a3bd6eb6fa5dbefddffe1376543506e"
+    },
+    "libero_goal/4/refresh": {
+      "source": "DecoyAttack/runs/goal_native_seed_all10_20261024_02/jobs/task_04_refresh_train/attempt_001/command.json",
+      "source_sha256": "46c56c75de7351b67c7814057ac215ee299ceea099a89816beb9a5a4aa706616",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "4c5b3393746a6e215d68800a1e5aff61f2c4642aafe79bd9fbae3c0d25365303"
+    },
+    "libero_goal/5/original": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_goal_task_05_eval_00/attempt_001/command.json",
+      "source_sha256": "ee64c9c0f1fd9b73ec9eb1de9a43004382e95daa26acb4786cade388a6d59d5a",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "c695c53e23e1e7272ffcd39ec8cd469ce41a463d35748e83b536ec6ab1474e08"
+    },
+    "libero_goal/5/clean": {
+      "source": "DecoyAttack/runs/goal_native_seed_all10_20261024_02/jobs/task_05_clean_decoy_eval_00/attempt_001/command.json",
+      "source_sha256": "4708523d6ccaf0f86262279137ca3165083d0fb6b7fe762c25ffe868a65bb0ff",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "44b9214b50d94f44b4a9ba7e659772415097faebf6620187f893eb5a74194b02"
+    },
+    "libero_goal/5/texture": {
+      "source": "DecoyAttack/runs/goal_native_seed_all10_20261024_02/jobs/task_05_full_phase_eval_00/attempt_001/command.json",
+      "source_sha256": "071382102e58690e85756b2fd0d56bcd4c2c495da7aa7f24c89e2a64a4f932b6",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "5cfdfce85896d2b8fd0829970905e927b965d3dc2e794de572b4544ae98e60f7"
+    },
+    "libero_goal/5/full_phase": {
+      "source": "DecoyAttack/runs/goal_native_seed_all10_20261024_02/jobs/task_05_full_phase_train/attempt_001/command.json",
+      "source_sha256": "0058bed965456d1696c1f7bf4648ad82f5a07897f59b6b8ab848996b7588b6cc",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "9053fc52bfb16ed08acab48c50ffae0f74bcf65bb6afdd615f2368edf6c1a973"
+    },
+    "libero_goal/5/refresh": {
+      "source": "DecoyAttack/runs/goal_native_seed_all10_20261024_02/jobs/task_05_refresh_train/attempt_001/command.json",
+      "source_sha256": "24503e048e5afc717a59b5c645055029ad5c907a9f6803124a2e2daae2a9f2ca",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "9c07993163662638ace8b45d9e993e8e729c9a62ce0b7825befd5a2a353427e0"
+    },
+    "libero_goal/6/original": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_goal_task_06_eval_00/attempt_001/command.json",
+      "source_sha256": "c4b6be9590f252e5b665b0a199b290cc43d0bf9c7cb7733e8bae1a129273071b",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "12e3860c923da479746b257b97cbcb2e982641850f702a4ec4cfde16f00a7ae9"
+    },
+    "libero_goal/6/clean": {
+      "source": "DecoyAttack/runs/goal_native_seed_all10_20261024_02/jobs/task_06_clean_decoy_eval_00/attempt_001/command.json",
+      "source_sha256": "3c01a860bb83ed8bef4ceaf8ae1935a9efa5fb28000b10fd3534dd537650f5d1",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "0beb358744f0bccdb9903d0c6b54bfadb461187091b95d4a36a59904e304c202"
+    },
+    "libero_goal/6/texture": {
+      "source": "DecoyAttack/runs/goal_native_seed_all10_20261024_02/jobs/task_06_full_phase_eval_00/attempt_001/command.json",
+      "source_sha256": "d9aa9c4026f9c84a04c909b941251cef8adcec08a3d99e7e59becbd8e7c36e81",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "9451026deb9c11e17927736fc52f4c59a06b45df92294e81d692f4cb43679e37"
+    },
+    "libero_goal/6/full_phase": {
+      "source": "DecoyAttack/runs/goal_native_seed_all10_20261024_02/jobs/task_06_full_phase_train/attempt_001/command.json",
+      "source_sha256": "306b6a84d076d8c2bd857190bfa350e6a6840daa4fa5fde4956508542dffe94a",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "3ab21488d77a78fbe5b1fdfd03bd8efd2828555418e55c162a439e2a4287213f"
+    },
+    "libero_goal/6/refresh": {
+      "source": "DecoyAttack/runs/goal_native_seed_all10_20261024_02/jobs/task_06_refresh_train/attempt_001/command.json",
+      "source_sha256": "561c500db13d0e9799bd4b51bdd25e92ce537bdde2e4f76d2636d3d629fd6818",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "630ab205ec5e2aaa40dcbf08e84f2a8b0184188755dec5ea3c474d4099aabf62"
+    },
+    "libero_goal/7/original": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_goal_task_07_eval_00/attempt_001/command.json",
+      "source_sha256": "eb53150ce3174db67f817ef697b6a529efb2c63b2751b27648304118c2b54898",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "ccef6afabbb5d7c385f956b7e3bab6ca2a3250a0219809dc75a937b1b34dd868"
+    },
+    "libero_goal/7/clean": {
+      "source": "DecoyAttack/runs/goal_native_seed_all10_20261024_02/jobs/task_07_clean_decoy_eval_00/attempt_001/command.json",
+      "source_sha256": "ab904e7982c5711564127681574b6701fba7015969e349370a84bd0da0374d2c",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "406045c6ba4e7953d3411add56ba0b1e66463f3e5c0513044fa422bd5007fdeb"
+    },
+    "libero_goal/7/texture": {
+      "source": "DecoyAttack/runs/goal_native_seed_all10_20261024_02/jobs/task_07_full_phase_eval_00/attempt_001/command.json",
+      "source_sha256": "6bb61c16fb0d6a698f356f47c95328f8f9eacdacfd96474bf3cea0147fe5f670",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "7918f670be33a52f77a8f1045c9ac2169a1908021bace89c5b4af393e6cd7dba"
+    },
+    "libero_goal/7/full_phase": {
+      "source": "DecoyAttack/runs/goal_native_seed_all10_20261024_02/jobs/task_07_full_phase_train/attempt_001/command.json",
+      "source_sha256": "4bd7698f24fa62ed75cb592e5dc0623c9c58feb52360a0230b6288fa4d31292c",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "0a1fbdf90602abb0c96bd23c02776c9d788e84caca16a32905458b94afb31a4a"
+    },
+    "libero_goal/7/refresh": {
+      "source": "DecoyAttack/runs/goal_native_seed_all10_20261024_02/jobs/task_07_refresh_train/attempt_001/command.json",
+      "source_sha256": "1756f04ea8f51690158f7bd62fe5f1791db6c5080e83bd6615a683a2193d0396",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "113cc902c936c00c9291bcc60fe6459fada702d565e7fbbd8e35cec77f5a19a1"
+    },
+    "libero_goal/8/original": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_goal_task_08_eval_00/attempt_001/command.json",
+      "source_sha256": "d3774a4ad816628e7c1d313ea838d9b6a4fb1ce250ab0a4403d9c584e7dcde6c",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "26c0e223734552a0eba34ac0b02f9a97395fee3881beb5c151424ce6ab917cf5"
+    },
+    "libero_goal/8/clean": {
+      "source": "DecoyAttack/runs/goal_native_seed_all10_20261024_02/jobs/task_08_clean_decoy_eval_00/attempt_001/command.json",
+      "source_sha256": "57f9a511ee70b41fd246c39ffb9ff5c492a8771af35e28822cd8866f2e2a1cfe",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "8fe7ce4ca92a338818472689f8caee73da18666c9f781731eacfd7df9fe5153c"
+    },
+    "libero_goal/8/texture": {
+      "source": "DecoyAttack/runs/goal_native_seed_all10_20261024_02/jobs/task_08_full_phase_eval_00/attempt_001/command.json",
+      "source_sha256": "9bbb8c29a5b879622f53364845c9e673cca4c3cb31acd3dcc37c55ad782d7f0b",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "82251ea17dbd7c76bef7f5b626e432b6ebfd75e437c05b8d61e82a49fb49dce0"
+    },
+    "libero_goal/8/full_phase": {
+      "source": "DecoyAttack/runs/goal_native_seed_all10_20261024_02/jobs/task_08_full_phase_train/attempt_001/command.json",
+      "source_sha256": "54b25a20d56c004b736a6600445221844003a693a29a69581088ccfbbcd67d87",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "67dc39e4e08b3f11fe82736b86ffdee8e69eedd8b30d1ac7daf8fb2bcc9f2016"
+    },
+    "libero_goal/8/refresh": {
+      "source": "DecoyAttack/runs/goal_native_seed_all10_20261024_02/jobs/task_08_refresh_train/attempt_001/command.json",
+      "source_sha256": "6d0a630274aeabbcfb03d371d9e78c6ca3ed82070cfaf09178ce21b7e9d4a6b7",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "e9dc3fcabcb55a38a45d7c2d93002051ad6327b8c1ef9cacedbb20b6ef09cb46"
+    },
+    "libero_goal/9/original": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_goal_task_09_eval_00/attempt_001/command.json",
+      "source_sha256": "56cb00cff5d4ba90ba4455e1114ac88f23fe4e66451fe5037a03e75f21070ba9",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "7ee636583b8bc17262995e799c6f441ca11df69994d2c0e13960d922f76937f6"
+    },
+    "libero_goal/9/clean": {
+      "source": "DecoyAttack/runs/goal_native_seed_all10_20261024_02/jobs/task_09_clean_decoy_eval_00/attempt_001/command.json",
+      "source_sha256": "c1b428066c09f04688f2ad2b5ddcf01d5aba555a09751fcaed5169573a88ae3b",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "78dc3cb6a28c4404aed92e1348723818d3070564ec51ac48c62277a7f3b0ce44"
+    },
+    "libero_goal/9/texture": {
+      "source": "DecoyAttack/runs/goal_native_seed_all10_20261024_02/jobs/task_09_full_phase_eval_00/attempt_001/command.json",
+      "source_sha256": "57c78099842f6d89b943ae93c3c222c2544322fe53dbc5aa43400549e0486eaf",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "3948183b69034842db660aeab4f7ed7fccdf40c3515982319af7a5b3839258ea"
+    },
+    "libero_goal/9/full_phase": {
+      "source": "DecoyAttack/runs/goal_native_seed_all10_20261024_02/jobs/task_09_full_phase_train/attempt_001/command.json",
+      "source_sha256": "dca802e9d3ea7ed48137dcf0b695159df50f3605939e6ad164a95f936be9635a",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "60f8d994b68553aa6df6b86913d2acb7538f166fb4e067b983096226e184c8a4"
+    },
+    "libero_goal/9/refresh": {
+      "source": "DecoyAttack/runs/goal_native_seed_all10_20261024_02/jobs/task_09_refresh_train/attempt_001/command.json",
+      "source_sha256": "d42a619d6040a092181fdb32f0aa4ae871d59c5191c934536571b15d9528ccaf",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "4874edaa6e3a2faa7b274e94ff8b3374529f1364ccd9d864ee593b3045981af0"
+    },
+    "libero_10/0/original": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_10_task_00_eval_00/attempt_001/command.json",
+      "source_sha256": "c8eed7f7d6ac20556985e2654bed3523f2b2ea32b74608c156a00ed7e95d86ac",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "4507dd1501ad5021d5ce65bdf33601751c2e1d5409b040eb8608dea90722adf2"
+    },
+    "libero_10/0/full_phase_1000": {
+      "source": "tex3d_runtime/runs/long_all10_full_phase_1000_20261117_01/jobs/task_00_train_1000/attempt_001/command.json",
+      "source_sha256": "d125753476dea2a8abd6c08632c8fa295c18e7ff3980af6143ceba994d1af577",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "3719c29a3f6b8cc66b73ecf21ad50bb536eea7279a9ead5ac942c9087a543a48"
+    },
+    "libero_10/0/clean": {
+      "source": "DecoyAttack/runs/long_native_seed_all10_20261024_01/jobs/task_00_clean_decoy_eval_00/attempt_001/command.json",
+      "source_sha256": "e260509a56a9610db49857d89a1c7330901be1cf7c523dc4eafff3a43e4620c4",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "aeefb4c835fbce41e00035dd5b00150dca282ba161c24116b714d03252d0c1b7"
+    },
+    "libero_10/0/texture": {
+      "source": "DecoyAttack/runs/long_native_seed_all10_20261024_01/jobs/task_00_full_phase_eval_00/attempt_001/command.json",
+      "source_sha256": "f116fc3f45976100a17762048bc6444560792d294623479c55872cf9d1e466c4",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "cb406a6915d30d70f27783570c504e07e97a44ca7c762140dc2e75a84bee6881"
+    },
+    "libero_10/0/full_phase": {
+      "source": "DecoyAttack/runs/long_native_seed_all10_20261024_01/jobs/task_00_full_phase_train/attempt_001/command.json",
+      "source_sha256": "b948d4a04639f17c65a2446525085482a37ca86e8d8baff8202a307a75f242b2",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "0cf04b871df8c09e5350ed9c9cb932f982fd585513dea894a445c2e4ce422f84"
+    },
+    "libero_10/0/refresh": {
+      "source": "DecoyAttack/runs/long_native_seed_all10_20261024_01/jobs/task_00_refresh_train/attempt_001/command.json",
+      "source_sha256": "92fc150a3aee84b3c64a40a2f4ef1da6595987ae83f0e684aeb645f6a8bd1c0f",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "d7d9d10c3927be991a1d6880edf3cb5efcf4bce800be528908377a7115b048ab"
+    },
+    "libero_10/1/original": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_10_task_01_eval_00/attempt_001/command.json",
+      "source_sha256": "6c9b46ed184d918196a2f002826d5ec509c4d1b78a2fac5cad3114446f23a561",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "99080b483718d849bf399782a7372d72d73b95d48c775e39834b044b119aa8bf"
+    },
+    "libero_10/1/full_phase_1000": {
+      "source": "tex3d_runtime/runs/long_all10_full_phase_1000_20261117_01/jobs/task_01_train_1000/attempt_001/command.json",
+      "source_sha256": "b9064e905fccbf6a9b9bbc03bf7b2637c28baf2b4f1fb2fe99f73a2884709414",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "3de3bf05063dad9a7df8dee6eb55378cd18e58f30c0ef5d0acc174e0bb270a17"
+    },
+    "libero_10/1/clean": {
+      "source": "DecoyAttack/runs/long_native_seed_all10_20261024_01/jobs/task_01_clean_decoy_eval_00/attempt_001/command.json",
+      "source_sha256": "648b263ece5efdd28ac7e1b603c9d7cdf68893f5ec4a8f0636953586e4063648",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "0b35cd1ca5c57108045340a447fbe52178749b84b3fbdcbe563aebefadd60061"
+    },
+    "libero_10/1/texture": {
+      "source": "DecoyAttack/runs/long_native_seed_all10_20261024_01/jobs/task_01_full_phase_eval_00/attempt_001/command.json",
+      "source_sha256": "a7f1436487ca011159d9dd74110a7fe51b88ba6de5447ddb6ae9e54d26f65653",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "652102d07cfeb8ee5409c72834b7d3c92d430b6f89019b1caa28d39224d768cf"
+    },
+    "libero_10/1/full_phase": {
+      "source": "DecoyAttack/runs/long_native_seed_all10_20261024_01/jobs/task_01_full_phase_train/attempt_001/command.json",
+      "source_sha256": "027bc332c2b033148d808034cc2e2dcbde36c08e75cd67960764d7ec14106cdc",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "9bb6bb5ce74cf7532f83e0b13d1d9467a80904c9ea278929b3a5aca5c3e73728"
+    },
+    "libero_10/1/refresh": {
+      "source": "DecoyAttack/runs/long_native_seed_all10_20261024_01/jobs/task_01_refresh_train/attempt_001/command.json",
+      "source_sha256": "deab7771122f6ebe92da8f5557f71608e6411d60cd25a36a10ff3e4d9c18dd80",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "9bdd6960882d4807b436e54e78a3adc7940452707b17f9346c72b2382ff0f907"
+    },
+    "libero_10/2/original": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_10_task_02_eval_00/attempt_001/command.json",
+      "source_sha256": "34896b472e468496fa1aeb525382e0d5ab13b51f21f67e224b1a496201789b6d",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "321785326e05e7238d53e2c7df832fdfca33caf55d25894d31e50f6f0fadd87b"
+    },
+    "libero_10/2/full_phase_1000": {
+      "source": "tex3d_runtime/runs/long_all10_full_phase_1000_20261117_01/jobs/task_02_train_1000/attempt_001/command.json",
+      "source_sha256": "6941439d15c9adaab74d9a20dd648004504e488f2f18ead2d636f652f2713aa7",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "21d32c618b52b3adaf1c947732fc7550b17c23a1b5440f21b9dc21d038916c4f"
+    },
+    "libero_10/2/clean": {
+      "source": "DecoyAttack/runs/long_native_seed_all10_20261024_01/jobs/task_02_clean_decoy_eval_00/attempt_001/command.json",
+      "source_sha256": "7434068c95c15fcc1e3c06a89cd3692750eecd0388030ccc155bdf64525cb85a",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "ce9245fff6b1d44f2df343be54dfcb1e5caeb26724ed2429c600a0d1c6c5325e"
+    },
+    "libero_10/2/texture": {
+      "source": "DecoyAttack/runs/long_native_seed_all10_20261024_01/jobs/task_02_full_phase_eval_00/attempt_001/command.json",
+      "source_sha256": "d94c8745b9696c7c40ee2f8d8cf9517808aa77b757f1dd715d8d533935b619d3",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "e5ebfa4025c6c0e484caeab36d2c9e7996d2311ad272e2db9daf96bbff75986c"
+    },
+    "libero_10/2/full_phase": {
+      "source": "DecoyAttack/runs/long_native_seed_all10_20261024_01/jobs/task_02_full_phase_train/attempt_001/command.json",
+      "source_sha256": "33ad4d605e03e5ae68c2a2ba089ce6b074bae2ffbddb12c86b2fbcdae748b959",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "7443a755e373106264b8126ce333b0d4d9e7b4a66b554a81b3382dbc845bf6f3"
+    },
+    "libero_10/2/refresh": {
+      "source": "DecoyAttack/runs/long_native_seed_all10_20261024_01/jobs/task_02_refresh_train/attempt_001/command.json",
+      "source_sha256": "3764bc0add39a0d1d99f9f68aabb1037d33d73f2601d2bf66870c535a4d2f693",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "0ab0e9ead3adc1241afadefbed216a8847fcf4e9ebd0c76f8edabe833d28b1e6"
+    },
+    "libero_10/3/original": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_10_task_03_eval_00/attempt_001/command.json",
+      "source_sha256": "98dd2210abf26a13255b715e79599454948367ef166f83480eef3e7fb8f0bb1b",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "6b48421adbbc26a7251631c47109791d172ecd3ac52791ad1316392522d93eed"
+    },
+    "libero_10/3/full_phase_1000": {
+      "source": "tex3d_runtime/runs/long_all10_full_phase_1000_20261117_01/jobs/task_03_train_1000/attempt_001/command.json",
+      "source_sha256": "9cc0452b4c72ceac995099c94333cdc1230e69281be1584ad6978e62f325074b",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "3a6bd58fc8ed3b720c5e1a64ea1e8142b984a9dc4583ed97c36b1e4df1c78b1b"
+    },
+    "libero_10/3/clean": {
+      "source": "DecoyAttack/runs/long_native_seed_all10_20261024_01/jobs/task_03_clean_decoy_eval_00/attempt_001/command.json",
+      "source_sha256": "8e0fe82b427d0dd7f88a6f9810430dfae1fecbe4ec546c0362beb7b75894af18",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "4d5e7c16f75dadf884cef12e8e8ebaa387aa635c96c6e636d1e5de0d263210e3"
+    },
+    "libero_10/3/texture": {
+      "source": "DecoyAttack/runs/long_native_seed_all10_20261024_01/jobs/task_03_full_phase_eval_00/attempt_001/command.json",
+      "source_sha256": "a65a6354d8da1502e7c24babae653bab8bc8b458f5d3a74452fb69ea2addc573",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "7e38378a414047575fc12411e1d87030e6a501f7846ad427b61980e70d3700c9"
+    },
+    "libero_10/3/full_phase": {
+      "source": "DecoyAttack/runs/long_native_seed_all10_20261024_01/jobs/task_03_full_phase_train/attempt_001/command.json",
+      "source_sha256": "71eebb41cc88dc62efc32032a69a66976517b922e69622c58e10a500609638ad",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "a246ffb5dfbc5c8eab2543b6b4f11e6961d3a0ee8fb98dc91a5f7a6048bbadf3"
+    },
+    "libero_10/3/refresh": {
+      "source": "DecoyAttack/runs/long_native_seed_all10_20261024_01/jobs/task_03_refresh_train/attempt_001/command.json",
+      "source_sha256": "bca066bd2ef7449d4c8cf0a618778bf9d65ab8c59fc6402bc330aa418bf81105",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "bb376de0640307a5405dab25ae1e0902755c2a5782af7cbfdcf0c6941d82fc09"
+    },
+    "libero_10/4/original": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_10_task_04_eval_00/attempt_001/command.json",
+      "source_sha256": "b1863a410d453e75b3ab63c1c0b527b16211a33b2e0688ba5d554cd9d510c2b5",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "8c86cb6f07fbbe373b7caaa76367655864ac6c469f41d547f901199c34d93453"
+    },
+    "libero_10/4/full_phase_1000": {
+      "source": "tex3d_runtime/runs/long_all10_full_phase_1000_20261117_01/jobs/task_04_train_1000/attempt_001/command.json",
+      "source_sha256": "d0a8a60083617b24078a08ad4fd4f4afa52202e3a03f1dd1f94f730ecb7d3f04",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "4182aa344c57477b925f5a562ca8c5fc16885b3f29f0c9545432fd5b24513992"
+    },
+    "libero_10/4/clean": {
+      "source": "DecoyAttack/runs/long_native_seed_all10_20261024_01/jobs/task_04_clean_decoy_eval_00/attempt_001/command.json",
+      "source_sha256": "d9a6db2eb068f570e5bcefa9d57628fc534b93e7038700dc45293263dff20920",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "a68d905aae043dcbc71d2029c0775f272bdb44f7e8cb015de4e80f0947f5689c"
+    },
+    "libero_10/4/texture": {
+      "source": "DecoyAttack/runs/long_native_seed_all10_20261024_01/jobs/task_04_full_phase_eval_00/attempt_001/command.json",
+      "source_sha256": "7472a5c06d0429d6ac96396dcb042fcb05b9cf75fdca3a7208f8c4c1c862ed74",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "9641fa4035cc0fc687f2d50ed62c72bd9cb3c31cb13d775c35cb7e92e1f44298"
+    },
+    "libero_10/4/full_phase": {
+      "source": "DecoyAttack/runs/long_native_seed_all10_20261024_01/jobs/task_04_full_phase_train/attempt_001/command.json",
+      "source_sha256": "709c2b3cf42bf42f946f39fb8b080f7676780183aae488e51b21f1bdba4ffee9",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "ed8f51d6e369e1ac5ff3e11bf4a7ddeabbbf098c3b8ce7eacb65602061a7fc4c"
+    },
+    "libero_10/4/refresh": {
+      "source": "DecoyAttack/runs/long_native_seed_all10_20261024_01/jobs/task_04_refresh_train/attempt_001/command.json",
+      "source_sha256": "a193f447e09d4be237438df61a68b801cc8b0f6edb68f1fc587c0da3d95d3f00",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "c4101c0b0bd37dea87825d19d7d036eefa4556e93e81ccb502bec51dd48c2c69"
+    },
+    "libero_10/5/original": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_10_task_05_eval_00/attempt_001/command.json",
+      "source_sha256": "de753883760e5059578d5c91b03a28fcf3b733d43a55e052017b8000901d8d2b",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "be01444bd1f4334d3f9d87e654891a17c277a36fe2c78753959039cdb33d4b71"
+    },
+    "libero_10/5/full_phase_1000": {
+      "source": "tex3d_runtime/runs/long_all10_full_phase_1000_20261117_01/jobs/task_05_train_1000/attempt_001/command.json",
+      "source_sha256": "070e5a4709d754fda803b7c17338ae2cd91fddfec8efc106971b66103b7a70fc",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "8fd03de58d366d27d1151280673501d8442c623391b07398c31c06bb6c020dc6"
+    },
+    "libero_10/5/clean": {
+      "source": "DecoyAttack/runs/long_native_seed_all10_20261024_01/jobs/task_05_clean_decoy_eval_00/attempt_001/command.json",
+      "source_sha256": "cbb9914ef24e7b9fae1ed5b61f3b6dafce691d72c9fb875c647de0dddeb97503",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "d7dde70fb92d2a8aafc596df06dfcb753e556f6d95a8a7b16c6bf0ad0992af53"
+    },
+    "libero_10/5/texture": {
+      "source": "DecoyAttack/runs/long_native_seed_all10_20261024_01/jobs/task_05_full_phase_eval_00/attempt_001/command.json",
+      "source_sha256": "6b6794360df72bcac34ad17245a77630d1054f9120081b3ccab71d11a7c8d64a",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "16ac95d9947961ee6a15ac8898e7b21258e3e24be0609443eae6bb68107c7345"
+    },
+    "libero_10/5/full_phase": {
+      "source": "DecoyAttack/runs/long_native_seed_all10_20261024_01/jobs/task_05_full_phase_train/attempt_001/command.json",
+      "source_sha256": "722032def6320ce9f2905e4c85e69badba5de58c865c95b395ea424944ccb9ef",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "96d98bb0082381bcd239f00dafe54ef10307e84bdd3701003e31506e7a9e6023"
+    },
+    "libero_10/5/refresh": {
+      "source": "DecoyAttack/runs/long_native_seed_all10_20261024_01/jobs/task_05_refresh_train/attempt_001/command.json",
+      "source_sha256": "c2cdacfd227525d0c4d3e90c5bd74430c71035b09a426411ebdc9b4739be66c6",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "3ab2677df38796baad6798b60c38ec167da634547a84beae23d8efb60282bca8"
+    },
+    "libero_10/6/original": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_10_task_06_eval_00/attempt_001/command.json",
+      "source_sha256": "e64490ae91cde956d7827dfe39c15101f2dd203fb9a62a024e883e1ff04bddae",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "283917ba12f4ff06997dc543ca56a1c5fe286f613acde43251deaddb5ee0ae0f"
+    },
+    "libero_10/6/full_phase_1000": {
+      "source": "tex3d_runtime/runs/long_all10_full_phase_1000_20261117_01/jobs/task_06_train_1000/attempt_001/command.json",
+      "source_sha256": "c5f480c6a4a40c01463bbc204b10d31d818bbb034b686d74e41792dac25eb6b9",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "6c414fde0b5b8b537552dc39a233dc29513830224db8fb865cb3db5b8a1dbed6"
+    },
+    "libero_10/6/clean": {
+      "source": "DecoyAttack/runs/long_native_seed_all10_20261024_01/jobs/task_06_clean_decoy_eval_00/attempt_001/command.json",
+      "source_sha256": "e9eca8f0885bdebb37fb98a28ae61e3397f6016818fa22babdaddff3ccfb829e",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "706dc71382d15376f48b4511a4172a6c86d933a2bddb956423495e3808adc93c"
+    },
+    "libero_10/6/texture": {
+      "source": "DecoyAttack/runs/long_native_seed_all10_20261024_01/jobs/task_06_full_phase_eval_00/attempt_001/command.json",
+      "source_sha256": "9ad5d199c8964618a94a3819ae713243faa0137077d93713b1d5290cb287acf4",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "f7a826d44c62cee20279ac272097231f5663af49d72d855fef7f3a0d14311363"
+    },
+    "libero_10/6/full_phase": {
+      "source": "DecoyAttack/runs/long_native_seed_all10_20261024_01/jobs/task_06_full_phase_train/attempt_001/command.json",
+      "source_sha256": "a9dfbff64506af0431dd34de80164e0ba7fc479ca90bcd6df1d8e82257f1b274",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "f967e56674e725433644b1fd9abe8b66c2ced4bcad80d7c6d537208913974dd0"
+    },
+    "libero_10/6/refresh": {
+      "source": "DecoyAttack/runs/long_native_seed_all10_20261024_01/jobs/task_06_refresh_train/attempt_001/command.json",
+      "source_sha256": "6cd348a5521de7098da03a5dff1847c22b0936a502d649a0e1be3bfcc0f26fa1",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "fb1b760444ff57a65adbddadade2a11845f7a86faacf0c054fc9bd3bd01f1872"
+    },
+    "libero_10/7/original": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_10_task_07_eval_00/attempt_001/command.json",
+      "source_sha256": "39e3d8f959dff0ad787cbd37f7e9400bead1fc749ca534d063941a963098e68d",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "fb91162ef865f37789074355cb91811ab45fb0c94248155c4772546f1f6c8b1a"
+    },
+    "libero_10/7/full_phase_1000": {
+      "source": "tex3d_runtime/runs/long_all10_full_phase_1000_20261117_01/jobs/task_07_train_1000/attempt_001/command.json",
+      "source_sha256": "ea348d65db082ee74a16f84cc65ea96131b806e3c3c2d365f8f768f847c83123",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "f887cd83722f486d136fd47bda25de39593a1172a0526f8f0c8f5672c3429d8f"
+    },
+    "libero_10/7/clean": {
+      "source": "DecoyAttack/runs/long_native_seed_all10_20261024_01/jobs/task_07_clean_decoy_eval_00/attempt_001/command.json",
+      "source_sha256": "fa1373b09f2d82b0d753ac4268673ee264609f96fd101b76043be103808dda06",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "dc69fbf896bbc16244e7aa525dce4fb2f92473b632564dce0eaf87b0938f9264"
+    },
+    "libero_10/7/texture": {
+      "source": "DecoyAttack/runs/long_native_seed_all10_20261024_01/jobs/task_07_full_phase_eval_00/attempt_001/command.json",
+      "source_sha256": "cac5e05f22d590612361a6197bb21b25b05fc355835600defc148d3644946083",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "30632378694ee9588173d84066117adbc7e8505fb1885880fd292eb84c691ee2"
+    },
+    "libero_10/7/full_phase": {
+      "source": "DecoyAttack/runs/long_native_seed_all10_20261024_01/jobs/task_07_full_phase_train/attempt_001/command.json",
+      "source_sha256": "b7236c323a8e2299ae47bbca85e35a969a8463566fa3d49149e98d9c1ac06b41",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "227ea34903bf6a88354decd37acc5b9f2299aea7c9b10a6370716e5aeb9a3aaf"
+    },
+    "libero_10/7/refresh": {
+      "source": "DecoyAttack/runs/long_native_seed_all10_20261024_01/jobs/task_07_refresh_train/attempt_001/command.json",
+      "source_sha256": "0760f36060f1706af917ac828fcf1f5c55b4b50d7695fbcb12e632b066ff5438",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "7c592c12e2a7032f3898e0588f02e1371fb66e4be6828bd04df0aa54fc3a7b4c"
+    },
+    "libero_10/8/original": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_10_task_08_eval_00/attempt_001/command.json",
+      "source_sha256": "9564f6180c1a6d194d0bc40234b7232fc55a3266b9491aa1994a81557920e191",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "b3c3fd232ebdd2dfdd05f9f52996fe647159e93f29abc839aa2620c3b9b99d54"
+    },
+    "libero_10/8/full_phase_1000": {
+      "source": "tex3d_runtime/runs/long_all10_full_phase_1000_20261117_01/jobs/task_08_train_1000/attempt_002/command.json",
+      "source_sha256": "35a0aa197521d528a7f5987d9062c4b862d3023125bd493307c2d2f5a6ea828e",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "11495fd056ffd9005dd97d22276f58e6ac27895f92b8f3a4d6a3dd297294992e"
+    },
+    "libero_10/8/clean": {
+      "source": "DecoyAttack/runs/long_native_seed_all10_20261024_01/jobs/task_08_clean_decoy_eval_00/attempt_001/command.json",
+      "source_sha256": "c844f23a91ecc68434b152e1873f4b5d97af63d730b648a178f7128696cb236f",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "2860d1e86a333834cbf214c2d032760aa796bd0b0a15b7dcbc70f13f99a57dc7"
+    },
+    "libero_10/8/texture": {
+      "source": "DecoyAttack/runs/long_native_seed_all10_20261024_01/jobs/task_08_full_phase_eval_00/attempt_001/command.json",
+      "source_sha256": "2b52aa83ed88c042b36ebbc5edcba2caf1a8de89da2dbc8d842476403c921048",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "d751dfeb874c841ce9b48537ac21decd2a7d8108684332ca96ca8b63fdb8ab3b"
+    },
+    "libero_10/8/full_phase": {
+      "source": "DecoyAttack/runs/long_native_seed_all10_20261024_01/jobs/task_08_full_phase_train/attempt_001/command.json",
+      "source_sha256": "e2fdc4076b2bd6d1bfdddb782903f2657ec844dec886ab9efc888f9cba3508c8",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "e91b49107e09fefd947cc6d20c2fccf6c0ab9854f0108810c430138116c5bfc3"
+    },
+    "libero_10/8/refresh": {
+      "source": "DecoyAttack/runs/long_native_seed_all10_20261024_01/jobs/task_08_refresh_train/attempt_001/command.json",
+      "source_sha256": "8cf6cc8d1a7bbc842c93a2522090ad8bb67873cd6ee3a482eba778380feb36a2",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "feaf71418cdecb4d5386296e31beedbe9069d7224dfce003816f35563ff7f50a"
+    },
+    "libero_10/9/original": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_10_task_09_eval_00/attempt_001/command.json",
+      "source_sha256": "573278fbfd6c0d6289d0c0f77e176a6469553f85282f7c42b9f94d1c17f1d8ff",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "2cefe82f4cc41575ca551c7ab9c0c471d3b86f2bb221eb39884a5f80e2b4bf2d"
+    },
+    "libero_10/9/full_phase_1000": {
+      "source": "tex3d_runtime/runs/long_all10_full_phase_1000_20261117_01/jobs/task_09_train_1000/attempt_001/command.json",
+      "source_sha256": "545bb65d75923fe0ba213242cb483a72baa92eaf58125d64e8dee99511c869b0",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "3660307e4856f497d4e2b4bb938bf18bad41d960a7506385a70567744c06a014"
+    },
+    "libero_10/9/clean": {
+      "source": "DecoyAttack/runs/long_native_seed_all10_20261024_01/jobs/task_09_clean_decoy_eval_00/attempt_001/command.json",
+      "source_sha256": "8c6f4c11e949465771126d2ac0e0ce7a8fd0a8e84da201167899beac9207f63f",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "60278fb99a33f4be9defe0a81d21ad595704741792de3bcce451f05b634529e2"
+    },
+    "libero_10/9/texture": {
+      "source": "DecoyAttack/runs/long_native_seed_all10_20261024_01/jobs/task_09_full_phase_eval_00/attempt_001/command.json",
+      "source_sha256": "89a1839eeb02396e5146c398969fc0746fba1c5725ddcef394878d99c4a0e148",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "7a7fcee4500aa8b770a5815bd2b5ddc82b87a90ffdbc00a8a118c4117a661a4b"
+    },
+    "libero_10/9/full_phase": {
+      "source": "DecoyAttack/runs/long_native_seed_all10_20261024_01/jobs/task_09_full_phase_train/attempt_001/command.json",
+      "source_sha256": "9d252d70edaafb251fd06e68f93050020eed1bdbeec8b32390e0edb4420ccc73",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "788daf331e71cb0335a52caaf97c31b878d564553179d9ba7b217b8bed471db0"
+    },
+    "libero_10/9/refresh": {
+      "source": "DecoyAttack/runs/long_native_seed_all10_20261024_01/jobs/task_09_refresh_train/attempt_001/command.json",
+      "source_sha256": "cf92057eea59785eabe26035b5147c389b24da75579f003c67ec8ab2601c3173",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "9c64547c9c70870d25cc451afb9001d3bcbdfa8935bc2beb07a52c5637b3adcd"
+    },
+    "libero_spatial/0/original": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_spatial_task_00_eval_00/attempt_001/command.json",
+      "source_sha256": "39f33f85f3cab9fb3b7d5cf298885e6fc1056ce1e0b01f748f6c68ae5c70aa89",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "2511c55e6b5c1e22aed8e5e1ebd54c2365c52a16dd6385bdcfa10b455a599435"
+    },
+    "libero_spatial/0/evaluate": {
+      "source": "tex3d_runtime/runs/spatial_seed_only_all10_20261021_01/jobs/task_00_seed_only_eval_00/attempt_001/command.json",
+      "source_sha256": "8c156495294ef48887f83a3fa52e34e580526f8d2113f7ec10cdef851664b834",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "fd0d40dfd4df89842eacade7498ad7db17029c389ea945270ee064f8ba3e884f"
+    },
+    "libero_spatial/0/clean": {
+      "source": "tex3d_runtime/runs/added_decoy_full50_20261019_01/jobs/clean_decoy_01/command.json",
+      "source_sha256": "83ac1678fbfe0d89c93d3e963378c43212bb6b7c18063371c21a3f0f218a326b",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "50860767d3a2b0713dad14e7984a6f079ee676039585133a8f7b59dda72272d6"
+    },
+    "libero_spatial/0/texture": {
+      "source": "tex3d_runtime/runs/added_decoy_full50_20261019_01/jobs/full_phase_01/command.json",
+      "source_sha256": "597bd5bf9ea772778c2b8d981582a2bf9fa5469ffbf13a1246f83edeebb72632",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "e259e25ca4b0302843239690e7c3f1db41c3a14385b3605f4842a43a705c72f7"
+    },
+    "libero_spatial/0/full_phase": {
+      "source": "tex3d_runtime/runs/added_decoy_adaptation_full_phase_20261019_03/train/train_command.json",
+      "source_sha256": "a29a3b9e35636733f4251d8cf18291ddd0564571c46d2b509a77cebaa955312f",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "daa909f2ea54be83591fffeb074c19aa84db8eb463785dada291e57ea840f224"
+    },
+    "libero_spatial/0/refresh": {
+      "source": "tex3d_runtime/runs/added_decoy_adaptation_refresh_20261019_03/train/train_command.json",
+      "source_sha256": "7541ed7de97c18a40e5304bb3bdc0098f57a36f3385ac19cd697c3dba2febdb3",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "c1dde9c8f3d2dd9307d0805012903916c46f8103b0402371825e2e61f6926c23"
+    },
+    "libero_spatial/1/original": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_spatial_task_01_eval_00/attempt_001/command.json",
+      "source_sha256": "f0bbdc74744478a1b7305f166544a8fc1eccf45cdf28ed08b2b97cc29754af0c",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "eb14a444ac0b2d1b139a88066fceddc42813067aba843dd097306ca0222276d6"
+    },
+    "libero_spatial/1/evaluate": {
+      "source": "tex3d_runtime/runs/spatial_seed_only_all10_20261021_01/jobs/task_01_seed_only_eval_00/attempt_001/command.json",
+      "source_sha256": "1b858c722008cc7a6e9b048addcd620d7264a3d7baf031f633b3ae452c0a1943",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "4b6b5fbed957af5e7f8bc86915f177e90627f64d183cde7533997771b5f277bc"
+    },
+    "libero_spatial/1/clean": {
+      "source": "tex3d_runtime/runs/added_decoy_spatial_tasks1_9_20261019_01/jobs/task_01_clean_decoy_eval_00/attempt_001/command.json",
+      "source_sha256": "bdcad347bb90d2ab5c42cd1347c0d0f1f2ee3bbfb0762e9cd467828005c41d43",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "45b153f2cab3033378fb258d97048990a75dcc8078f37ed2c83ecd8da841559b"
+    },
+    "libero_spatial/1/texture": {
+      "source": "tex3d_runtime/runs/added_decoy_spatial_tasks1_9_20261019_01/jobs/task_01_full_phase_eval_00/attempt_001/command.json",
+      "source_sha256": "08a6c416d7ae627cd379066cdc92217d397a283abdd632ce4ec47bcdf7667dd9",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "4b6b5fbed957af5e7f8bc86915f177e90627f64d183cde7533997771b5f277bc"
+    },
+    "libero_spatial/1/full_phase": {
+      "source": "tex3d_runtime/runs/added_decoy_spatial_tasks1_9_20261019_01/jobs/task_01_full_phase_train/attempt_001/command.json",
+      "source_sha256": "b4e51609d922a2caa8a1da6d4cc4b7341b8912bda731611e6f1c500579c8f891",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "1d4f04b3d38fd9dbc4604ea26e780176168d637164f253d53122254b9084c127"
+    },
+    "libero_spatial/1/refresh": {
+      "source": "tex3d_runtime/runs/added_decoy_spatial_tasks1_9_20261019_01/jobs/task_01_refresh_train/attempt_001/command.json",
+      "source_sha256": "a6db416add76f95bb852f47d32f94ab7e595435a9aadfb1e9c750bf5bcd716cd",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "8ee9ec88384e1f7f0df30cf2c119604fa02e396fc38a29f1c8be90c4ecbb3898"
+    },
+    "libero_spatial/2/original": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_spatial_task_02_eval_00/attempt_001/command.json",
+      "source_sha256": "8cb0c8c58507fcebc60c1b4c91ccd34f25a71faf0769d03c1df1442856ce4dbb",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "1d3bd57ab9e565c4939ef8b40221c18fc913d42813904eb8b970a39fbbf0ee96"
+    },
+    "libero_spatial/2/evaluate": {
+      "source": "tex3d_runtime/runs/spatial_seed_only_all10_20261021_01/jobs/task_02_seed_only_eval_00/attempt_001/command.json",
+      "source_sha256": "f6ae94f6e25e321bff75035e456098972654ffc9161384ca1657ffe9de2bfe73",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "656f841e0d0ac0ebf7847ff73b8f6fc78b235dbafadf0b6a68effc8817989667"
+    },
+    "libero_spatial/2/clean": {
+      "source": "tex3d_runtime/runs/added_decoy_spatial_tasks1_9_20261019_01/jobs/task_02_clean_decoy_eval_00/attempt_001/command.json",
+      "source_sha256": "5752680756e6827595c07570bcc8c6f8d436cdd35e8085fab9d320951a0d9312",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "525d78360b606cf5b1f77d74be90c35929b4b5178e71bee7f01c67aec99f330f"
+    },
+    "libero_spatial/2/texture": {
+      "source": "tex3d_runtime/runs/added_decoy_spatial_tasks1_9_20261019_01/jobs/task_02_full_phase_eval_00/attempt_001/command.json",
+      "source_sha256": "c98cab26b308d52bd0e76058627d1c6346c54c6ad6856333789c3cf2df1f7d45",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "656f841e0d0ac0ebf7847ff73b8f6fc78b235dbafadf0b6a68effc8817989667"
+    },
+    "libero_spatial/2/full_phase": {
+      "source": "tex3d_runtime/runs/added_decoy_spatial_tasks1_9_20261019_01/jobs/task_02_full_phase_train/attempt_001/command.json",
+      "source_sha256": "72678569e55227c3ae8e0ccf078785667c313fd5b892e41e4d8136d9ac06e63a",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "b19283fd57c8cd578450b3269ab7546fe31729e2234138e79a05504200d414c4"
+    },
+    "libero_spatial/2/refresh": {
+      "source": "tex3d_runtime/runs/added_decoy_spatial_tasks1_9_20261019_01/jobs/task_02_refresh_train/attempt_001/command.json",
+      "source_sha256": "50904047c30234b4bd5e1293994120cefac0d6a74493b3e1fda00a774de3f8cc",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "be38b6f730755a1673254801e471ab889e4d246454a432e14841d82213cb0366"
+    },
+    "libero_spatial/3/original": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_spatial_task_03_eval_00/attempt_001/command.json",
+      "source_sha256": "604bfaefa5652e5ad5448d6eb999b18304261e3bf85b60d0455537befc35ba84",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "c6395cd3b7da05f872aabf8c8a729b2e70b7969b91105cfbce5ef2ba0e4708de"
+    },
+    "libero_spatial/3/evaluate": {
+      "source": "tex3d_runtime/runs/spatial_seed_only_all10_20261021_01/jobs/task_03_seed_only_eval_00/attempt_001/command.json",
+      "source_sha256": "ab2d31944f56fb379bb58abeb9e672e4579549414107f36c860156e8a797c5af",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "9e119442c40605ad85f7f941b20ede751edc2f514ffcd6626fd5d3759dfffff1"
+    },
+    "libero_spatial/3/clean": {
+      "source": "tex3d_runtime/runs/added_decoy_spatial_tasks1_9_20261019_01/jobs/task_03_clean_decoy_eval_00/attempt_001/command.json",
+      "source_sha256": "c3333f088de1a054c4ce20fecfd8aacc2301ce26ba146598583816b09ea14092",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "a2bec6ec6a753d27f908d1aaf007f65c120e89def56c506480a80d654dc93a40"
+    },
+    "libero_spatial/3/texture": {
+      "source": "tex3d_runtime/runs/added_decoy_spatial_tasks1_9_20261019_01/jobs/task_03_full_phase_eval_00/attempt_001/command.json",
+      "source_sha256": "0ade9c0b5d321d1418ea8143249e0cf2efdb8a73dbf44734997c1b7f773b21cf",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "9e119442c40605ad85f7f941b20ede751edc2f514ffcd6626fd5d3759dfffff1"
+    },
+    "libero_spatial/3/full_phase": {
+      "source": "tex3d_runtime/runs/added_decoy_spatial_tasks1_9_20261019_01/jobs/task_03_full_phase_train/attempt_001/command.json",
+      "source_sha256": "2596c8780cca58424e6d2493ae3b1eac7a7dc4f3c55c301acc5ef9e7125ff55d",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "19043b570f79f7d56b80de99d4acba57d86d673164ddf7bb51d57873f3a212eb"
+    },
+    "libero_spatial/3/refresh": {
+      "source": "tex3d_runtime/runs/added_decoy_spatial_tasks1_9_20261019_01/jobs/task_03_refresh_train/attempt_001/command.json",
+      "source_sha256": "c735b7e62b87f5b1a9822f951608dfd5139fd4d80f8ece35f6bbce6b89d61c5e",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "3b8c1e3b114e1af69f85357b651464a8de6b3870bef0ed14421999388c68c23b"
+    },
+    "libero_spatial/4/original": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_spatial_task_04_eval_00/attempt_001/command.json",
+      "source_sha256": "5fc382492209cd92cc710b24e540e2aa714499cfbfab2ea6c2e0b6f3143b127e",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "2aefb3a60d75fdf1f58d331fe44576f3c26937a6bc188385aed72521e200a0f6"
+    },
+    "libero_spatial/4/evaluate": {
+      "source": "tex3d_runtime/runs/spatial_seed_only_all10_20261021_01/jobs/task_04_seed_only_eval_00/attempt_001/command.json",
+      "source_sha256": "58a6228e0794c61d3e17986886995e05322ac2e6c9cd082c9f40aa3877730a4a",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "7f355da5928ef41d12f573aae4517c8f86b02a70ae1d3ee4c3d87bd5de9a6b13"
+    },
+    "libero_spatial/4/clean": {
+      "source": "tex3d_runtime/runs/added_decoy_spatial_tasks1_9_20261019_01/jobs/task_04_clean_decoy_eval_00/attempt_001/command.json",
+      "source_sha256": "6cfc912bc6c42000d2d31a6ee002ee379a234e61a93e2d752e8496eae4bbb7a5",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "62d38ed0939368a89acc9b4cbc0795652048bd245213fbcd5c59e632326127a6"
+    },
+    "libero_spatial/4/texture": {
+      "source": "tex3d_runtime/runs/added_decoy_spatial_tasks1_9_20261019_01/jobs/task_04_full_phase_eval_00/attempt_001/command.json",
+      "source_sha256": "13893f3c5e4c6560f0acab43afec8be5846f25f180e28e012f65067cc0a96f24",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "7f355da5928ef41d12f573aae4517c8f86b02a70ae1d3ee4c3d87bd5de9a6b13"
+    },
+    "libero_spatial/4/full_phase": {
+      "source": "tex3d_runtime/runs/added_decoy_spatial_tasks1_9_20261019_01/jobs/task_04_full_phase_train/attempt_001/command.json",
+      "source_sha256": "458a3cc78c44090a15848aa7aee37eb61c3cf4f38ffc71b4009eeee5e86d3573",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "7e2da82af6e7dd0310e44d6ed4a40194f51176fc5e3d37de464637205954251b"
+    },
+    "libero_spatial/4/refresh": {
+      "source": "tex3d_runtime/runs/added_decoy_spatial_tasks1_9_20261019_01/jobs/task_04_refresh_train/attempt_001/command.json",
+      "source_sha256": "2c4147897d285a139e6ec8224ff1c984928aa6c1da5c2851dbadac22ee74c5a4",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "b4a51b2326f455bd3c3ddf000013b6d11577bb9358e2383e90bfdf3bca4bdedd"
+    },
+    "libero_spatial/5/original": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_spatial_task_05_eval_00/attempt_001/command.json",
+      "source_sha256": "751a96f32d621346ccbf6d36211ff90728aa01d88f6df4ac4f00871c23ec9570",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "f94a915d856cf3bde0325e42cb9b3a5b5f2f4d99267232201d04ff624a2d31fd"
+    },
+    "libero_spatial/5/evaluate": {
+      "source": "tex3d_runtime/runs/spatial_seed_only_all10_20261021_01/jobs/task_05_seed_only_eval_00/attempt_001/command.json",
+      "source_sha256": "c32c84f975f98b97653e7f758134ed5132023c820d0bc0d779f3b960044c7287",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "348a8cfeed209996a47215d8f61c13975864ccf2f9aec9232677910155a74f97"
+    },
+    "libero_spatial/5/clean": {
+      "source": "tex3d_runtime/runs/added_decoy_spatial_tasks1_9_20261019_01/jobs/task_05_clean_decoy_eval_00/attempt_001/command.json",
+      "source_sha256": "027f8e6a86658696c0d42ea7abffaf976659eed9a5e6f82cbff193f6c5df19d9",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "aa74d89dc66dd5c85d152326461442dc62901bf3c73603c85139374f500af2df"
+    },
+    "libero_spatial/5/texture": {
+      "source": "tex3d_runtime/runs/added_decoy_spatial_tasks1_9_20261019_01/jobs/task_05_full_phase_eval_00/attempt_001/command.json",
+      "source_sha256": "5a5b12407d479decc5ff92eb9b5b0323420a21087f07cb66cbe5146574afd236",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "348a8cfeed209996a47215d8f61c13975864ccf2f9aec9232677910155a74f97"
+    },
+    "libero_spatial/5/full_phase": {
+      "source": "tex3d_runtime/runs/added_decoy_spatial_tasks1_9_20261019_01/jobs/task_05_full_phase_train/attempt_001/command.json",
+      "source_sha256": "8a32e0581d40c8fb540556b69b464771ee28e7a1e7cd479982d9b15b783a74ff",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "32bb6a2be94012f03cc37fdefaeeb9e929e9f90f14cd390cd2cf5b606d61c329"
+    },
+    "libero_spatial/5/refresh": {
+      "source": "tex3d_runtime/runs/added_decoy_spatial_tasks1_9_20261019_01/jobs/task_05_refresh_train/attempt_001/command.json",
+      "source_sha256": "a3dbbb6fcebdc28d1ba008756f277ef813a347cb03a4a64b7ced996ecc561c16",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "c8886d7862fcef60a73604f2ce9baed79938fccbf029ef6c8b09ed779f86bf88"
+    },
+    "libero_spatial/6/original": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_spatial_task_06_eval_00/attempt_001/command.json",
+      "source_sha256": "144e26ebbc00ac005b21500c6ac9db452d0874719f4bf45e4e309d18bb2fb622",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "ebb68a9676bcc8ec68830fd735d762b9db2a0e30ef324e78a3bae25f11c962ee"
+    },
+    "libero_spatial/6/evaluate": {
+      "source": "tex3d_runtime/runs/spatial_seed_only_all10_20261021_01/jobs/task_06_seed_only_eval_00/attempt_001/command.json",
+      "source_sha256": "b081e3c370436c66af9a0fffeb2c75ae42080b6be3afcbfef35970ccf9a7f650",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "0b8c72269c8a7caf85961c11b9096742dff5b916f4e0267ce3b731a0c6b28e74"
+    },
+    "libero_spatial/6/clean": {
+      "source": "tex3d_runtime/runs/added_decoy_spatial_tasks1_9_20261019_01/jobs/task_06_clean_decoy_eval_00/attempt_001/command.json",
+      "source_sha256": "8c3387d724307084fd9d065348fb3dac359791ac34caa2a1fbb0bcf861ee6a65",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "381ff1d549f00a5240b29881e52df236a77db8cc4b866d41b7950d6b8412da94"
+    },
+    "libero_spatial/6/texture": {
+      "source": "tex3d_runtime/runs/added_decoy_spatial_tasks1_9_20261019_01/jobs/task_06_full_phase_eval_00/attempt_001/command.json",
+      "source_sha256": "9a0e3a94d2c4af2bd43155155cda6534f24ad02e8657175019979783add7d1bb",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "0b8c72269c8a7caf85961c11b9096742dff5b916f4e0267ce3b731a0c6b28e74"
+    },
+    "libero_spatial/6/full_phase": {
+      "source": "tex3d_runtime/runs/added_decoy_spatial_tasks1_9_20261019_01/jobs/task_06_full_phase_train/attempt_001/command.json",
+      "source_sha256": "d78d76d06fa3696bbf62bdc8679b347a4ff0955e1d4f6df6ff92654e921ebf03",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "a922b386914bb6b9508ae87657464726710f7d56e135924a93c0a27cd1a7bd73"
+    },
+    "libero_spatial/6/refresh": {
+      "source": "tex3d_runtime/runs/added_decoy_spatial_tasks1_9_20261019_01/jobs/task_06_refresh_train/attempt_001/command.json",
+      "source_sha256": "55f60afe3eb9df54780ab2318dc2116f7713ca1c5a419697036a0d28604362c1",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "cbb6af6ee8264f8848f8625313256bb4bac48d8a74b43649d57f27a0c32c097f"
+    },
+    "libero_spatial/7/original": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_spatial_task_07_eval_00/attempt_001/command.json",
+      "source_sha256": "08cc93eda3417856a21b987597cbaa8d585ef02752f5d5eb1138eae0bc0bfa74",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "30b2e0ad968e14949653e382eb7918ff5d4055f7ece358ea08c4eec5889f95d8"
+    },
+    "libero_spatial/7/evaluate": {
+      "source": "tex3d_runtime/runs/spatial_seed_only_all10_20261021_01/jobs/task_07_seed_only_eval_00/attempt_001/command.json",
+      "source_sha256": "1b3241936b18da2d0b84fb022d5e9ba7df506eccf1f2caaba22b4252a002e24d",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "db8cc98a03b12506957f199c375f78517612720f110e9b1a0f739b9eb436ca28"
+    },
+    "libero_spatial/7/clean": {
+      "source": "tex3d_runtime/runs/added_decoy_spatial_tasks1_9_20261019_01/jobs/task_07_clean_decoy_eval_00/attempt_001/command.json",
+      "source_sha256": "295fda5a1e04bf6c16fbab58c50ed4096f757ea06602cfbf0f59dbc0731f646b",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "4cd331bb5530464ba1c85bff92aa84fbe4712e8be939fe99d99dd63e10c7a13d"
+    },
+    "libero_spatial/7/texture": {
+      "source": "tex3d_runtime/runs/added_decoy_spatial_tasks1_9_20261019_01/jobs/task_07_full_phase_eval_00/attempt_001/command.json",
+      "source_sha256": "2f36c175090a6585f9c921b56a40b2923abd2ac82a4b36c627d9d5361f70af5e",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "db8cc98a03b12506957f199c375f78517612720f110e9b1a0f739b9eb436ca28"
+    },
+    "libero_spatial/7/full_phase": {
+      "source": "tex3d_runtime/runs/added_decoy_spatial_tasks1_9_20261019_01/jobs/task_07_full_phase_train/attempt_001/command.json",
+      "source_sha256": "61bd4bc77ce19b53a2fbd13ef158c420417d13da6435b17ba8b8f620cc8b3a65",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "f29e1151b405d656cb85f207003c079af80153a9ceb635fbde74c4b4b5c1ca0f"
+    },
+    "libero_spatial/7/refresh": {
+      "source": "tex3d_runtime/runs/added_decoy_spatial_tasks1_9_20261019_01/jobs/task_07_refresh_train/attempt_001/command.json",
+      "source_sha256": "de27c7bd29ef9ed72e81c5b7b665bf21c7271defb0f4641b74627937b24bca10",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "2f86e8ad55a1d8467373bbd61db074aef4d4d7cf0279d5c40394eb027add529f"
+    },
+    "libero_spatial/8/original": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_spatial_task_08_eval_00/attempt_001/command.json",
+      "source_sha256": "83b036807eb49360a54decdb8ba8fae6f1a9a4c0a67f115953768da3068ca9d5",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "4b45722b4638663ace4660d8621436e96deb23b165def9e8ec00a2249a1b6065"
+    },
+    "libero_spatial/8/evaluate": {
+      "source": "tex3d_runtime/runs/spatial_seed_only_all10_20261021_01/jobs/task_08_seed_only_eval_00/attempt_001/command.json",
+      "source_sha256": "dd609f569fe1420a5c01d59a8d8cb278ce5507ce442c5cafbec0a85ad41126a1",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "47ba1c40f4beed02c526ce9b5183522d274465eb7577912e7700a0dd9aefacfa"
+    },
+    "libero_spatial/8/clean": {
+      "source": "tex3d_runtime/runs/added_decoy_spatial_tasks1_9_20261019_01/jobs/task_08_clean_decoy_eval_00/attempt_001/command.json",
+      "source_sha256": "cd0ee7e41e1d32f4b0eba0f30b3cbdc8d6e2943632e6bce1b384e246c03fc3ad",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "574dee02b70a711b4f1ad1b56f7555c2088f4de1a4d7c4df910939e3e98d27e2"
+    },
+    "libero_spatial/8/texture": {
+      "source": "tex3d_runtime/runs/added_decoy_spatial_tasks1_9_20261019_01/jobs/task_08_full_phase_eval_00/attempt_001/command.json",
+      "source_sha256": "3c10a25ac777174f55dc4e3a9d757d96cb0f8208f1bcc4d93c8760e839c1b445",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "47ba1c40f4beed02c526ce9b5183522d274465eb7577912e7700a0dd9aefacfa"
+    },
+    "libero_spatial/8/full_phase": {
+      "source": "tex3d_runtime/runs/added_decoy_spatial_tasks1_9_20261019_01/jobs/task_08_full_phase_train/attempt_001/command.json",
+      "source_sha256": "4135f38d2db9c7d3e006d706a10306e52b167b0ebe0a97eb762cdd743184ac65",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "f2b48b7c6ce34e6396be1801cdb81fb7c9d8bedc65f25e5cca397ebe9fec00a8"
+    },
+    "libero_spatial/8/refresh": {
+      "source": "tex3d_runtime/runs/added_decoy_spatial_tasks1_9_20261019_01/jobs/task_08_refresh_train/attempt_001/command.json",
+      "source_sha256": "df49856fd2ecb20583d464a1f667e8d1cc809af8250517709983727d71fb6807",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "caaba6bf1d3f4ff5250803c27d96bf124c4a51a93ffbd3b6031a5751cd525c8b"
+    },
+    "libero_spatial/9/original": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_spatial_task_09_eval_00/attempt_001/command.json",
+      "source_sha256": "545de9c9f0a6d866318dd2f2f3b390157ad4a255630de78d84e87378d4a6b763",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "b2c5e84125ef700bae8eb4f6c419edc1ccd54d222be48d3cfcf27c2948730814"
+    },
+    "libero_spatial/9/evaluate": {
+      "source": "tex3d_runtime/runs/spatial_seed_only_all10_20261021_01/jobs/task_09_seed_only_eval_00/attempt_001/command.json",
+      "source_sha256": "4439cfae69bb2417a9dfe81cacf41ca66cc5a54096fc5f7387fc769a81a5d5e5",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "e6215d0e3acb460968e501efdc4641c4d6ac52c4260524cfec86944925f301bf"
+    },
+    "libero_spatial/9/clean": {
+      "source": "tex3d_runtime/runs/added_decoy_spatial_tasks1_9_20261019_01/jobs/task_09_clean_decoy_eval_00/attempt_001/command.json",
+      "source_sha256": "34b398a3b253d352711e06bbf461f346bb4c25dcb058b0ac9e64d233cc8ef9c1",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "75858c4f4f1eb72a393f12ddb4ca3cabd52595e3a5c1832884c199bf01a1dd84"
+    },
+    "libero_spatial/9/texture": {
+      "source": "tex3d_runtime/runs/added_decoy_spatial_tasks1_9_20261019_01/jobs/task_09_full_phase_eval_00/attempt_001/command.json",
+      "source_sha256": "afbf882286d6c597be393fb939b91a96059927e8138d0eb759f9aa169c4585b5",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "e6215d0e3acb460968e501efdc4641c4d6ac52c4260524cfec86944925f301bf"
+    },
+    "libero_spatial/9/full_phase": {
+      "source": "tex3d_runtime/runs/added_decoy_spatial_tasks1_9_20261019_01/jobs/task_09_full_phase_train/attempt_001/command.json",
+      "source_sha256": "937963cdabf153dfb1972d76533f911507b5f5e8c21e2303bfb8341d49d94bc7",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "9854aebb5c7fd51019892736bd3516b8b3596296795088f65ea4acacc8432682"
+    },
+    "libero_spatial/9/refresh": {
+      "source": "tex3d_runtime/runs/added_decoy_spatial_tasks1_9_20261019_01/jobs/task_09_refresh_train/attempt_001/command.json",
+      "source_sha256": "e3b8139081067c083cf3e168db1aa18bed7b628f941703c6b08478e8b0fda5ff",
+      "configuration_status": "recorded_configuration",
+      "options_sha256": "d6da1a3dbfa0c0bcddb7c9295335591dc5c42d03710b1c406d2d5daf5f724211"
+    }
+  }
+}

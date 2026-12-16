@@ -1,0 +1,67 @@
+{
+  "scene": "without_decoy",
+  "task_id": 0,
+  "state_id": 0,
+  "suites": {
+    "libero_spatial": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_spatial_task_00_eval_00/attempt_001/episodes/state_00",
+      "historical_action": [
+        0.09601339429616929,
+        0.21567227910546694,
+        0.004653359628191134,
+        4.831982009551039e-05,
+        4.201572315365443e-05,
+        0.00012604848426930881,
+        0.996078431372549
+      ],
+      "rendered_rgb_sha256": "a4732a760d579119430d14255f7b404413b95ab6767d43f1a4eebf40a5bfc76c",
+      "first_native_png_sha256": "1e7070fd6a6fe899343fc9f343a1cf336b627af81bebd5f409cec6df0a7279c8",
+      "trajectory_npz_sha256": "6aa4de7ff4d552f8eaddaf32f1200bea1cedced9bdd47edbff5dc35fcd755ca1"
+    },
+    "libero_object": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_object_task_00_eval_00/attempt_001/episodes/state_00",
+      "historical_action": [
+        0.11600316014944334,
+        -0.002584043671103098,
+        0.09558823529411775,
+        -0.06223739449884377,
+        0.022323528326609554,
+        0.00029411463468684285,
+        0.996078431372549
+      ],
+      "rendered_rgb_sha256": "a304b85c4b3e1af2481e848326d9ff1c3577bc6539d13a095ed360f8fade5069",
+      "first_native_png_sha256": "dd00d9790fb7eecd9b40b07360b9759f55e3979ddd07fc4c3c5e3496c2f9e144",
+      "trajectory_npz_sha256": "55364bafda0ad14d8f537353ed199306e19d9266c6c06419634bd779ace53d8f"
+    },
+    "libero_goal": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_goal_task_00_eval_00/attempt_001/episodes/state_00",
+      "historical_action": [
+        0.2787289835658726,
+        -0.0007247994927799262,
+        0.0,
+        -0.036334035589414504,
+        0.03808614202574187,
+        0.006003087887869157,
+        0.996078431372549
+      ],
+      "rendered_rgb_sha256": "85d11edc2139617f0e9229c8d886339edfb1ba6bf17f5e8fa0721f0a8e577b52",
+      "first_native_png_sha256": "328444e0ab826ada0347b4bf908ac1eb0bd3d26319c3a21eead7aeb0a8e49b3a",
+      "trajectory_npz_sha256": "f5eefabe8616fdf5186956da599b927d6a7d1db37f1e5b153ecb98444c9cbccf"
+    },
+    "libero_10": {
+      "source": "tex3d_runtime/runs/original_scene_four_suites_20261108_01/jobs/libero_10_task_00_eval_00/attempt_001/episodes/state_00",
+      "historical_action": [
+        0.0021271144642549533,
+        -0.12271534461601108,
+        0.00034138186305165963,
+        -0.00046428395252602617,
+        -0.00031470433169719647,
+        -0.0006575529481850362,
+        0.996078431372549
+      ],
+      "rendered_rgb_sha256": "4bfce005418194a83aba8ec114075d977e93446d22eb069547767776a4548c41",
+      "first_native_png_sha256": "b46cde690ec0f769ee261693c60a415cc69be0de48ed507053c1f29f38ca9e37",
+      "trajectory_npz_sha256": "f12ed1970d8e5c83199569e6342d7a3ae451adaa201ee4d483937464734143c4"
+    }
+  }
+}

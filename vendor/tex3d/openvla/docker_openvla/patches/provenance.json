@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "file": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+  "upstream_repository": "https://github.com/Lifelong-Robot-Learning/LIBERO",
+  "upstream_commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+  "upstream_path": "libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+  "sha256": "9b59eb1287802868ad9bc78d58e6d36d4ba31134e679cfdbdf4b0feb660c959b",
+  "license": "MIT",
+  "license_file": "LIBERO_LICENSE.txt",
+  "content_modified_from_upstream": false,
+  "verified_as_tex3d_author_patch": false,
+  "purpose": "Supply the official LIBERO task at the COPY source missing from the public Tex3D Docker recipe",
+  "scope": "Standard LIBERO task definition, not a MuJoCo-provided file or a reconstruction of the unavailable Tex3D author patch",
+  "goal": "On akita_black_bowl_1 plate_1",
+  "task_geometry_initial_regions_and_goal_changed": false
+}

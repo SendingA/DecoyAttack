@@ -1,0 +1,64 @@
+{
+  "status": "verified",
+  "rows": 327,
+  "campaigns": {
+    "object_position": {
+      "status": "complete",
+      "new_completed": 800,
+      "new_expected": 800,
+      "historical_P0_reused": 200,
+      "historical_without_decoy_unique": 100,
+      "unique_verified_episodes": 1100,
+      "source": "tex3d_runtime/runs/object_universal_position_screen_20261117_01"
+    },
+    "long_1000": {
+      "status": "complete",
+      "new_episodes": 50,
+      "source": "tex3d_runtime/runs/long_task0_full_phase_1000_20261111_01"
+    },
+    "long_2000": {
+      "status": "complete",
+      "new_episodes": 50,
+      "source": "tex3d_runtime/runs/long_task0_full_phase_2000_continue_20261111_01"
+    },
+    "sampling": {
+      "status": "complete",
+      "new_episodes": 150,
+      "expected": 150,
+      "source": "DecoyAttack/runs/long_task0_sampling_ablation_20261028_01"
+    },
+    "followup": {
+      "status": "stopped",
+      "new_episodes": 150,
+      "expected": 750,
+      "source": "DecoyAttack/runs/long_task0_followup_20261029_01"
+    },
+    "visibility": {
+      "status": "partial",
+      "episodes": 1650,
+      "expected": 2100,
+      "source": "DecoyAttack/runs/visibility_position_ablation_20261026_03"
+    },
+    "earlier_goal": {
+      "status": "incomplete",
+      "recorded_status": "running",
+      "accepted_training_jobs": 2,
+      "accepted_eval_jobs": 0,
+      "source": "tex3d_runtime/runs/added_decoy_other_suites_20261020_01/libero_goal"
+    },
+    "rendering": {
+      "status": "complete",
+      "episodes": 300,
+      "reported_image_rows": 7200,
+      "reported_image_groups": 54,
+      "source": "tex3d_runtime/runs/openvla_object_rendering_fidelity_20261118_01"
+    },
+    "offset": {
+      "status": "complete",
+      "frames": 9,
+      "groups": 12,
+      "new_episodes": 0,
+      "source": "tex3d_runtime/analysis/rendering_fidelity_ssim_20261118"
+    }
+  }
+}

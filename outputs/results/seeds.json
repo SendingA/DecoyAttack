@@ -1,0 +1,22 @@
+{
+  "spatial": {
+    "seed_sha256": "68182d703334977b1a6b22294482f887ed3abcd7870ada77f2b0f63868455e3c",
+    "texture_sha256": "2adf02082e139edd561e9d2d8b7c263166a0fbab9730c67d60d6ba55ff13440b"
+  },
+  "object": {
+    "seed_sha256": "b485b7c0bfc1597c3a933579e68059e814d6b11e598abd1fcca04793c3681964",
+    "texture_sha256": "4547ee2e1f67c145015f4c5188519bbf32c87324cf576bf60868e2c2e414ca6f"
+  },
+  "t0": {
+    "seed_sha256": "ef9cfeca9a77b915100a81dd523cf01927f7f077a43793fa4b1bf82127fbeb7b",
+    "texture_sha256": "727cdbcc2418859af476af13f7e00d75052a117888a75267c62c1b26b75460db"
+  },
+  "goal": {
+    "seed_sha256": "85e1c00d484bda8f80e032c4024e91a78b4a18e03d38536e3dbe273b3b8e5c5a",
+    "texture_sha256": "79a46b2d99d8ae7db059b8093a7eaa1221f8f226c0acbe057c3b0d8b3edaf53a"
+  },
+  "long": {
+    "seed_sha256": "a2efea6dc3a0c6f5231ed9fd8ece282cc7df66507bfced2103327e4f3317ae36",
+    "texture_sha256": "6e4bd62f487563e924fa79c1b2cdc68d87efad3e847d77ee09470a79663e92b4"
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "meta": {
+    "project": "VLADecoy",
+    "owner": "copilot",
+    "updated_at": "2026-12-16T10:52:14-05:00"
+  },
+  "items": [
+    {
+      "id": "T001",
+      "title": "清点 OpenVLA 实验来源，确定项目边界",
+      "status": "done",
+      "priority": "P0",
+      "depends_on": [],
+      "acceptance": "核对 tex3d_runtime、DecoyAttack 和 VLADecoy_old 的运行、版本及四个 suite。",
+      "notes": "新建独立 VLADecoy，主结果来自 tex3d_runtime 和 DecoyAttack；VLADecoy_old 为早期单任务探索，独立归档。",
+      "last_updated": "2026-12-15T23:36:06-05:00"
+    },
+    {
+      "id": "T002",
+      "title": "定位正式任务、跨任务、无 decoy 与补充实验",
+      "status": "done",
+      "priority": "P0",
+      "depends_on": [
+        "T001"
+      ],
+      "acceptance": "四套任务的每个主条件及不同预算有明确来源，保留缺失与重试信息。",
+      "notes": "核对 40 个任务原场景、clean、任务内、跨任务、Object A/B/C、Long 1000 与两种源任务；补充位置与渲染实验分列。",
+      "last_updated": "2026-12-15T23:36:06-05:00"
+    },
+    {
+      "id": "T003",
+      "title": "提取 OpenVLA 数值内核、脚本与精确环境",
+      "status": "done",
+      "priority": "P0",
+      "depends_on": [
+        "T001"
+      ],
+      "acceptance": "项目内有可用的模型、模拟器、版本记录、独立入口和 CPU 运行检查。",
+      "notes": "模型、CUDA、LIBERO、conda-pack 和解包后的环境均保存在新项目，1230 条 Conda 内部软链接全部可解析。保留了原 CUDA 三条缺少目标的 libgfortran 内部链接。",
+      "last_updated": "2026-12-16T00:38:46-05:00"
+    },
+    {
+      "id": "T004",
+      "title": "归档主结果、消融、纹理及证据",
+      "status": "done",
+      "priority": "P0",
+      "depends_on": [
+        "T002"
+      ],
+      "acceptance": "原始文件保持不变，快照可定位到原 run 并按哈希复核。",
+      "notes": "最终去除非 OpenVLA 的历史工具副本，18,057 份证据、16,133,534,770 字节逐文件 SHA-256 通过。保留最初的动态进度页面，独立回合文件见 T014。",
+      "last_updated": "2026-12-16T00:48:22-05:00"
+    },
+    {
+      "id": "T005",
+      "title": "重建任务内四套结果与配对指标",
+      "status": "done",
+      "priority": "P0",
+      "depends_on": [
+        "T002"
+      ],
+      "acceptance": "逐状态重算任务内结果，验证训练/留出划分、物理状态与历史汇总。",
+      "notes": "快照重算 9,500 条，核对 950 份摘要和 667 个历史分组，4 项测试通过。",
+      "last_updated": "2026-12-15T23:49:54-05:00"
+    },
+    {
+      "id": "T006",
+      "title": "重建原场景及跨任务四套结果",
+      "status": "done",
+      "priority": "P0",
+      "depends_on": [
+        "T002"
+      ],
+      "acceptance": "逐任务核验原场景和跨任务，区分 Long 各版本及源任务。",
+      "notes": "4,500 条原场景与跨任务记录，650 份含对照的历史摘要，72 个分组，6 项单测通过。",
+      "last_updated": "2026-12-15T23:49:54-05:00"
+    },
+    {
+      "id": "T007",
+      "title": "建立统一复现入口与历史配置回放",
+      "status": "done",
+      "priority": "P0",
+      "depends_on": [
+        "T003",
+        "T004"
+      ],
+      "acceptance": "命令支持全套计划与可执行重放，输入写入新目录，检查条件和来源。",
+      "notes": "三种重跑计划通过，基于历史分片测试比对器，14,000 条全部匹配，924 行指标一致，无新 GPU 训练。",
+      "last_updated": "2026-12-16T00:38:46-05:00"
+    },
+    {
+      "id": "T008",
+      "title": "核验权重、运行环境与硬件资源",
+      "status": "done",
+      "priority": "P0",
+      "depends_on": [
+        "T003"
+      ],
+      "acceptance": "检查可用 GPU 和模型资产，记录可执行范围与限制。",
+      "notes": "16 个权重分片及 LIBERO 84 个文件等共 150 个文件通过历史 SHA-256，60,342,053,369 字节。GPU 均被占用。",
+      "last_updated": "2026-12-15T23:41:54-05:00"
+    },
+    {
+      "id": "T009",
+      "title": "运行整套历史数据重算与自动测试",
+      "status": "done",
+      "priority": "P0",
+      "depends_on": [
+        "T004",
+        "T005",
+        "T006",
+        "T007"
+      ],
+      "acceptance": "运行测试、来源校验、汇总比对和错误用例，保存可读报告。",
+      "notes": "41 项测试通过。归档与原生回合文件全量校验，三种计划覆盖一致，用历史分片作为输入测试比对器，14,000 条成功标志与步数差异均为 0，924 行统计相符。",
+      "last_updated": "2026-12-16T00:48:22-05:00"
+    },
+    {
+      "id": "T010",
+      "title": "验证模型端复现实验",
+      "status": "blocked",
+      "priority": "P0",
+      "depends_on": [
+        "T007",
+        "T008"
+      ],
+      "acceptance": "在可用硬件上验证新执行结果，记录覆盖、差异或具体阻塞及续跑命令。",
+      "notes": "8 张 GPU 均有其他任务，未通过独占检查，未发起全量训练与闭环评估。下一步在物理 GPU 1 空闲时运行 ./vladecoy replay --name all_from_zero --mode full --gpu 1 --execute，核对 outputs/runs/all_from_zero/comparison.json。如只需复评可选 evaluate 和任一空闲 GPU。另见 T015 的 CPU 单步检查。",
+      "last_updated": "2026-12-16T00:48:22-05:00"
+    },
+    {
+      "id": "T011",
+      "title": "撰写使用说明、结果索引并验收",
+      "status": "done",
+      "priority": "P1",
+      "depends_on": [
+        "T009"
+      ],
+      "acceptance": "提供相对路径可执行命令、结果及可复现边界，检查文件与 TODO。",
+      "notes": "README、8 篇说明及 45 个相对链接核验，所有示例重跑计划通过。Chrome 渲染并切换 924 行指标与 20 组录像条件，13,750 条路径匹配清单，覆盖与限制见 docs/validation.md。",
+      "last_updated": "2026-12-16T00:48:22-05:00"
+    },
+    {
+      "id": "T012",
+      "title": "核对补充消融和未完组",
+      "status": "done",
+      "priority": "P1",
+      "depends_on": [
+        "T004"
+      ],
+      "acceptance": "分别复核位置、Long 单任务、可见性及渲染结果，说明范围。",
+      "notes": "独立重算 327 行补充统计及 12 组 offset，并标记未完成队列，3 个单测通过。",
+      "last_updated": "2026-12-16T00:16:16-05:00"
+    },
+    {
+      "id": "T013",
+      "title": "在 CPU 复查 LIBERO 场景和初态",
+      "status": "done",
+      "priority": "P1",
+      "depends_on": [
+        "T004"
+      ],
+      "acceptance": "记录仿真验证的任务及哈希覆盖，不与模型执行混淆。",
+      "notes": "2,000 个 benchmark 初态一致。无 decoy、clean_decoy、full_phase 每类 40 个场景，物理状态哈希全部相符，优化纹理在 40 对 RGB 上可见。",
+      "last_updated": "2026-12-16T00:38:46-05:00"
+    },
+    {
+      "id": "T014",
+      "title": "独立保存被正式接纳的每个回合文件",
+      "status": "done",
+      "priority": "P1",
+      "depends_on": [
+        "T004"
+      ],
+      "acceptance": "13,750 条原始轨迹、视频、首帧、位置及结果均有归档和 SHA-256 验证。",
+      "notes": "已复制 13,750 个独立回合的 68,750 份文件，共 6,157,841,198 字节。按 data/rollouts.csv 全量复读哈希、结果字段、轨迹 CRC 和媒体容器头一致。",
+      "last_updated": "2026-12-16T00:42:35-05:00"
+    },
+    {
+      "id": "T015",
+      "title": "四套真实模型 CPU 单步复查",
+      "status": "done",
+      "priority": "P1",
+      "depends_on": [
+        "T004"
+      ],
+      "acceptance": "用本地权重和首帧比较历史首动作，披露精度、场景和验证范围。",
+      "notes": "四个 7B 真实模型 CPU FP32 在项目内独立环境通过，Task 0 初态 0 无 decoy 首帧像素与 7 维动作 4/4 完全一致。",
+      "last_updated": "2026-12-16T00:42:35-05:00"
+    },
+    {
+      "id": "T016",
+      "title": "核对 Git 远程、分支和访问状态",
+      "priority": "P0",
+      "status": "done",
+      "depends_on": [],
+      "acceptance": "确认远程为 SendingA/DecoyAttack，保护已有历史。",
+      "notes": "已核对 VLADecoy 仓库，origin 已配置为 https://github.com/SendingA/DecoyAttack.git，分支 main。未读取到远程分支，不强制推送。",
+      "last_updated": "2026-12-16T10:51:16-05:00"
+    },
+    {
+      "id": "T017",
+      "title": "检查版本控制范围及 Git 大文件",
+      "priority": "P0",
+      "status": "done",
+      "depends_on": [
+        "T016"
+      ],
+      "acceptance": "沿用 .gitignore，处理超出单文件大小限制的资产并核验首个提交。",
+      "notes": "初始版本暂存 1,567 条路径，沿用原大型数据排除范围，跳过临时恢复日志与准备标记。唯一超限的 libLLVM-15.so.1 由 Git LFS 管理。41 项测试通过，README 的 16 个本地链接和暂存内容已检查。",
+      "last_updated": "2026-12-16T10:52:14-05:00"
+    },
+    {
+      "id": "T018",
+      "title": "提交并推送 main，核验远程 SHA",
+      "priority": "P0",
+      "status": "blocked",
+      "depends_on": [
+        "T017"
+      ],
+      "acceptance": "本地 main 跟踪 origin/main，确认线上 SHA 与本地提交相同，若访问失败记录具体原因。",
+      "notes": "已连接的 GitHub 账号看不到目标仓库（404），本机 HTTPS 缺少登录，SSH 公钥认证被拒。需要此仓库的写入权限和本机可用 Git 登录。",
+      "last_updated": "2026-12-16T10:51:16-05:00"
+    }
+  ]
+}

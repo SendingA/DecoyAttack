@@ -1,0 +1,50 @@
+{
+  "mode": "historical_fixtures_only",
+  "model_inference": false,
+  "plans": {
+    "evaluate": {
+      "jobs": {
+        "evaluate": 1375
+      },
+      "updates": 0,
+      "episodes": 13750,
+      "condition_records": 14000
+    },
+    "adapt": {
+      "jobs": {
+        "evaluate": 1375,
+        "adapt": 130
+      },
+      "updates": 22000,
+      "episodes": 13750,
+      "condition_records": 14000
+    },
+    "full": {
+      "jobs": {
+        "evaluate": 1375,
+        "legacy-spatial-seed": 1,
+        "adapt": 130,
+        "seed": 3,
+        "project": 2
+      },
+      "updates": 42000,
+      "episodes": 13750,
+      "condition_records": 14000
+    }
+  },
+  "stages": {
+    "evaluate": 1375,
+    "legacy-spatial-seed": 1,
+    "adapt": 130,
+    "seed": 3,
+    "project": 2
+  },
+  "fixture_comparison": {
+    "status": "matched",
+    "records": 14000,
+    "outcome_differences": 0,
+    "step_count_differences": 0,
+    "mode": "full"
+  },
+  "verified_metric_rows": 924
+}

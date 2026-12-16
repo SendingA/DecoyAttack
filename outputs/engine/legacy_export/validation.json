@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "source_file": "formal/attack_native/attack_artifacts/attack_native-EVAL-libero_spatial-2026_10_02-03_40_41/task_0_adv_tex_loaded.png",
+  "source_sha256": "ce1dbe1fe6bbe9c4c5fa17ea7adde40c1d66149d4857b03e1bf99e408325e422",
+  "optimizer_updates": 5000,
+  "texture_sha256": "050df7f72af519ac8f4cdd565a5249dc757e25074338b4c4a46d6f16f3274fbb",
+  "flipped": false,
+  "rebaked": false,
+  "validation_scope": "completed legacy workflow and native PNG export"
+}

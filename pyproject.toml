@@ -1,0 +1,10 @@
+[project]
+name = "vladecoy-openvla"
+version = "1.0.0"
+description = "Auditable OpenVLA results and reproduction on four LIBERO suites"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "change_scope": "Authorized Python-source adjustment retaining Python 3.10.5; separately authorized pip repairs are recorded in dependency-adjustments.json",
+  "channel": "https://conda.anaconda.org/conda-forge",
+  "subdir": "linux-64",
+  "version": "3.10.5",
+  "build": "ha86cf86_0_cpython",
+  "package_url": "https://conda.anaconda.org/conda-forge/linux-64/python-3.10.5-ha86cf86_0_cpython.tar.bz2",
+  "metadata_url": "https://api.anaconda.org/release/conda-forge/python/3.10.5",
+  "published_md5": "55a9dbd539c8af4e1a0ff5d87c1f3a14",
+  "verified_sha256": "de1c84a5c020f55faee03fd4326fd38bf5363925927989cc0ac672d943a4be8b",
+  "verified_bytes": 30046188,
+  "repodata_fn": "repodata.json",
+  "openssl_dependency": ">=3.0.3,<4.0a0",
+  "selection_note": "Explicitly choose the official OpenSSL-3 variant; the other published build uses OpenSSL 1.1.1",
+  "dependency_note": "Conda resolves runtime dependencies from conda-forge; matching the Python version does not imply identical native dependencies to the authors' environment",
+  "author_runtime_build_verified": false,
+  "original_requirements_sha256": "4ffd22210e739e89fcdd8a329f65020f207b52cfe669888d101305a7f1b7e67d"
+}

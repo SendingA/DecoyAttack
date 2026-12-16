@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+cache/
+outputs/runs/
+outputs/validation/sim-*/
+outputs/validation/decoy-sim-*/
+environment/conda_envs/
+assets/models/
+assets/cuda121/
+assets/conda_docker_exact_v1/export/environment.tar.gz
+data/raw/
+data/rollouts/
+
+# Local copies and temporary logs from preparing the runtime
+outputs/engine/materialize/
+outputs/engine/*.log
+outputs/validation/*.log
+!outputs/engine/tests.log
+!outputs/validation/tests.log

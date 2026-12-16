@@ -1,0 +1,72 @@
+{
+  "schema": "canonical_native_seed_v1",
+  "passed": true,
+  "validation_scope": "deterministic integer projection and source provenance only",
+  "validates_training_protocol": false,
+  "requires_separate_raw_training_validation": true,
+  "operation": "integer_projection_to_native_T0_bounds",
+  "path_base": "this_canonical_seed_directory",
+  "seed_path": "derived_seed.npy",
+  "changes_path": "changes.jsonl",
+  "budget_uint8": 241,
+  "epsilon": 0.9450980392156862,
+  "raw_native_budget_ceiling_uint8": 242,
+  "optimizer_updates_added": 0,
+  "raw_training_files_unchanged": true,
+  "strict_budget_passed": true,
+  "native_orientation": "unchanged native rows; no flip or rebake",
+  "raw_max_rgb_delta_uint8": 242,
+  "derived_max_rgb_delta_uint8": 241,
+  "changed_channels": 1,
+  "changed_texels": 1,
+  "max_channel_correction_uint8": 1,
+  "raw_over_budget_channel_histogram": {
+    "242": 1
+  },
+  "shape": [
+    4096,
+    4096,
+    3
+  ],
+  "dtype": "uint8",
+  "raw_strict_budget_passed": false,
+  "requires_projection": true,
+  "changes_preview": [
+    {
+      "y": 2484,
+      "x": 1089,
+      "channel": 2,
+      "original": 242,
+      "raw": 0,
+      "derived": 1,
+      "raw_delta": -242,
+      "derived_delta": -241
+    }
+  ],
+  "raw_seed_file_sha256": "e1f81b16c89a88d3f9524eaf8f625514d030631fffd4f801b7b487fdaf8affbc",
+  "raw_native_sha256": "8f8bedecc24e4d4d0c4b3c9c70f9b6663811c92cee4fd18a144877992f27f05c",
+  "derived_seed_file_sha256": "977a56a5709dd2422542bcc24be3bfa55eccf3e4b5e8e1da33797fef94b66b40",
+  "derived_native_sha256": "79a46b2d99d8ae7db059b8093a7eaa1221f8f226c0acbe057c3b0d8b3edaf53a",
+  "final_native_sha256": "79a46b2d99d8ae7db059b8093a7eaa1221f8f226c0acbe057c3b0d8b3edaf53a",
+  "original_texture_sha256": "727cdbcc2418859af476af13f7e00d75052a117888a75267c62c1b26b75460db",
+  "latent_sha256": "7333284d0f8f716f4dff83f69f9a19fb829f6356cf03f6f8d75fe6260357ad85",
+  "training_log_sha256": "c48ea269e6104581b44e6a81a9a34c5e4974f22a9584db84cee47dd439e20cfa",
+  "artifact_sha256": {
+    "derived_seed.npy": "977a56a5709dd2422542bcc24be3bfa55eccf3e4b5e8e1da33797fef94b66b40",
+    "changes.jsonl": "00baa5a8830457c960a852fb110f772b3fcb9b392133772f81f2c40080a7a072"
+  },
+  "created_at_utc": "2026-12-16T05:16:28.044461+00:00",
+  "source_stage": "../../../data/raw/DecoyAttack/runs/goal_native_seed_all10_20261023_01/jobs/goal_task0_seed_5000/attempt_001",
+  "original_png": "../../../assets/conda_docker_exact_v1/vendor/libero/libero/libero/assets/stable_scanned_objects/akita_black_bowl/texture.png",
+  "original_png_sha256": "8a646d98b084b7400dd91beed9c83e10b4a4dca572896b3974356b7937a4bd85",
+  "source_artifact_sha256": {
+    "final_texture.npy": "e1f81b16c89a88d3f9524eaf8f625514d030631fffd4f801b7b487fdaf8affbc",
+    "final_noise.npy": "7333284d0f8f716f4dff83f69f9a19fb829f6356cf03f6f8d75fe6260357ad85",
+    "training.jsonl": "c48ea269e6104581b44e6a81a9a34c5e4974f22a9584db84cee47dd439e20cfa",
+    "summary.json": "5a296605949b4d0b4a4b7b946f10ce831026c4abdce14b1354ee8a90fac181ee",
+    "texture_manifest.json": "f820decfe0e077c99f0a6d007495c58f21b4d3a0eecb4d4ca544280efaad721e",
+    "config.json": "04d0e2863201d337411056553805bb49ac6b63be9f8ba4ff8f0c142ce44e3e6a",
+    "command.json": "7d4dc9a2d8823e101b8b909bb93bc6c9ba7f12ee4a7e0eaa428ca83ef87c2c5a",
+    "protected_queue_admission.json": "14a62a84bfa73f4abf34decdac7c6bbdc3a428501ec03eb381e4852720933853"
+  }
+}

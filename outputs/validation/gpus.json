@@ -1,0 +1,93 @@
+{
+  "available": [],
+  "devices": [
+    {
+      "physical_gpu": 0,
+      "gpu_uuid": "GPU-65a172c4-935e-4990-392b-bc4c993cbd9c",
+      "memory_total_mib": 49140,
+      "memory_free_mib": 33949,
+      "memory_used_mib": 14563,
+      "utilization_percent": 91,
+      "observed_at_utc": "2026-12-16T05:47:56.456937+00:00",
+      "admitted": false,
+      "reason": "GPU 0 failed the exclusive idle guard: RuntimeError"
+    },
+    {
+      "physical_gpu": 1,
+      "gpu_uuid": "GPU-d3e75e2b-f65a-019d-64ed-958c40a6ce82",
+      "memory_total_mib": 49140,
+      "memory_free_mib": 26423,
+      "memory_used_mib": 22089,
+      "utilization_percent": 32,
+      "observed_at_utc": "2026-12-16T05:47:56.845828+00:00",
+      "admitted": false,
+      "reason": "GPU 1 failed the exclusive idle guard: RuntimeError"
+    },
+    {
+      "physical_gpu": 2,
+      "gpu_uuid": "GPU-9e5c8010-b609-6c34-9bb7-b9a57c2fffb2",
+      "memory_total_mib": 49140,
+      "memory_free_mib": 11983,
+      "memory_used_mib": 36529,
+      "utilization_percent": 26,
+      "observed_at_utc": "2026-12-16T05:47:57.265132+00:00",
+      "admitted": false,
+      "reason": "GPU 2 failed the exclusive idle guard: RuntimeError"
+    },
+    {
+      "physical_gpu": 3,
+      "gpu_uuid": "GPU-116d06c5-084c-913e-51cc-3336a90da2a4",
+      "memory_total_mib": 49140,
+      "memory_free_mib": 24100,
+      "memory_used_mib": 24412,
+      "utilization_percent": 96,
+      "observed_at_utc": "2026-12-16T05:47:57.643145+00:00",
+      "admitted": false,
+      "reason": "GPU 3 failed the exclusive idle guard: RuntimeError"
+    },
+    {
+      "physical_gpu": 4,
+      "gpu_uuid": "GPU-12893fc8-89d2-c248-4123-e83f2445b3fc",
+      "memory_total_mib": 49140,
+      "memory_free_mib": 29659,
+      "memory_used_mib": 18853,
+      "utilization_percent": 100,
+      "observed_at_utc": "2026-12-16T05:47:58.057861+00:00",
+      "admitted": false,
+      "reason": "GPU 4 failed the exclusive idle guard: RuntimeError"
+    },
+    {
+      "physical_gpu": 5,
+      "gpu_uuid": "GPU-142262fc-8db9-0de4-b355-884c8f73b538",
+      "memory_total_mib": 49140,
+      "memory_free_mib": 5127,
+      "memory_used_mib": 43385,
+      "utilization_percent": 78,
+      "observed_at_utc": "2026-12-16T05:47:58.526650+00:00",
+      "admitted": false,
+      "reason": "GPU 5 failed the exclusive idle guard: RuntimeError"
+    },
+    {
+      "physical_gpu": 6,
+      "gpu_uuid": "GPU-e9c6b266-341b-9a19-49da-09caaf72b1ef",
+      "memory_total_mib": 49140,
+      "memory_free_mib": 12009,
+      "memory_used_mib": 36502,
+      "utilization_percent": 51,
+      "observed_at_utc": "2026-12-16T05:47:58.898312+00:00",
+      "admitted": false,
+      "reason": "GPU 6 failed the exclusive idle guard: RuntimeError"
+    },
+    {
+      "physical_gpu": 7,
+      "gpu_uuid": "GPU-f2cb6ecd-407e-e280-df80-51f052ff961e",
+      "memory_total_mib": 49140,
+      "memory_free_mib": 23986,
+      "memory_used_mib": 24526,
+      "utilization_percent": 43,
+      "observed_at_utc": "2026-12-16T05:47:59.288866+00:00",
+      "admitted": false,
+      "reason": "GPU 7 failed the exclusive idle guard: RuntimeError"
+    }
+  ]
+}

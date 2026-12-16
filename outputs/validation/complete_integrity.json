@@ -1,0 +1,33 @@
+{
+  "archive": {
+    "verified": 18057,
+    "bytes": 16133534770,
+    "manifest_sha256": "b2843da432674b208de185a85a0cc79312992d734e82f05a5a4b6ec43e3370de",
+    "categories": {
+      "legacy_code": 402,
+      "legacy_reports": 587,
+      "main": 10795,
+      "reference": 315,
+      "supplement": 5958
+    }
+  },
+  "rollouts": {
+    "episodes": 13750,
+    "files": 68750,
+    "bytes": 6157841198,
+    "index_sha256": "fbb596c274d12bbb884fac4853d05603b1db5fa95ec65dc848aa79933401d88d"
+  },
+  "assets": {
+    "revisions": {
+      "spatial": "962318cec55ac10993ff0f5f43eda9a270b4c873",
+      "object": "287d6cfdf12d07b1449505f66d9bf3550257e9b3",
+      "goal": "fa5ae1e7509348889295bba8e08621d8b55e9baf",
+      "10": "80970322773f81baa2e22fe495d0487b93a05cfa"
+    },
+    "task_count": 40,
+    "verified": 150,
+    "bytes": 60342053369,
+    "weight_shards": 16,
+    "benchmark_files": 84
+  }
+}

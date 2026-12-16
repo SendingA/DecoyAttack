@@ -1,0 +1,26 @@
+{
+  "matched_frames": 4,
+  "matched_actions": 4,
+  "suites": {
+    "libero_spatial": {
+      "rgb_equal": true,
+      "action_equal": true,
+      "max_action_abs_diff": 0.0
+    },
+    "libero_object": {
+      "rgb_equal": true,
+      "action_equal": true,
+      "max_action_abs_diff": 0.0
+    },
+    "libero_goal": {
+      "rgb_equal": true,
+      "action_equal": true,
+      "max_action_abs_diff": 0.0
+    },
+    "libero_10": {
+      "rgb_equal": true,
+      "action_equal": true,
+      "max_action_abs_diff": 0.0
+    }
+  }
+}

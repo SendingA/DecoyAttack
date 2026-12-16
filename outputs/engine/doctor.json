@@ -1,0 +1,122 @@
+{
+  "scope": "layout and asset availability; use the archive integrity manifest for full byte validation",
+  "passed": true,
+  "checks": {
+    "engine": {
+      "path": "vendor/tex3d/openvla/experiments/robot/libero/attack_openvla.py",
+      "exists": true
+    },
+    "exact_python": {
+      "path": "environment/conda_envs/tex3d-docker-v6/bin/python",
+      "exists": true
+    },
+    "bundle": {
+      "path": "assets/conda_docker_exact_v1/preparation.json",
+      "exists": true
+    },
+    "libero_bddl": {
+      "path": "assets/conda_docker_exact_v1/vendor/libero/libero/libero/bddl_files",
+      "exists": true
+    },
+    "libero_initial_states": {
+      "path": "assets/conda_docker_exact_v1/vendor/libero/libero/libero/init_files",
+      "exists": true
+    },
+    "compiler": {
+      "path": "assets/cuda121/bin/nvcc",
+      "exists": true
+    },
+    "renderer": {
+      "path": "assets/conda_docker_exact_v1/osmesa/libOSMesa.so",
+      "exists": true
+    },
+    "sources": {
+      "path": "configs/engine/sources.json",
+      "exists": true
+    },
+    "t0": {
+      "path": "assets/original_texture.png",
+      "exists": true
+    },
+    "libero_spatial_model": {
+      "path": "assets/models/openvla-7b-finetuned-libero-spatial/model.safetensors.index.json",
+      "exists": true
+    },
+    "libero_spatial/model-00001-of-00004.safetensors": {
+      "path": "assets/models/openvla-7b-finetuned-libero-spatial/model-00001-of-00004.safetensors",
+      "exists": true
+    },
+    "libero_spatial/model-00002-of-00004.safetensors": {
+      "path": "assets/models/openvla-7b-finetuned-libero-spatial/model-00002-of-00004.safetensors",
+      "exists": true
+    },
+    "libero_spatial/model-00003-of-00004.safetensors": {
+      "path": "assets/models/openvla-7b-finetuned-libero-spatial/model-00003-of-00004.safetensors",
+      "exists": true
+    },
+    "libero_spatial/model-00004-of-00004.safetensors": {
+      "path": "assets/models/openvla-7b-finetuned-libero-spatial/model-00004-of-00004.safetensors",
+      "exists": true
+    },
+    "libero_object_model": {
+      "path": "assets/models/openvla-7b-finetuned-libero-object/model.safetensors.index.json",
+      "exists": true
+    },
+    "libero_object/model-00001-of-00004.safetensors": {
+      "path": "assets/models/openvla-7b-finetuned-libero-object/model-00001-of-00004.safetensors",
+      "exists": true
+    },
+    "libero_object/model-00002-of-00004.safetensors": {
+      "path": "assets/models/openvla-7b-finetuned-libero-object/model-00002-of-00004.safetensors",
+      "exists": true
+    },
+    "libero_object/model-00003-of-00004.safetensors": {
+      "path": "assets/models/openvla-7b-finetuned-libero-object/model-00003-of-00004.safetensors",
+      "exists": true
+    },
+    "libero_object/model-00004-of-00004.safetensors": {
+      "path": "assets/models/openvla-7b-finetuned-libero-object/model-00004-of-00004.safetensors",
+      "exists": true
+    },
+    "libero_goal_model": {
+      "path": "assets/models/openvla-7b-finetuned-libero-goal/model.safetensors.index.json",
+      "exists": true
+    },
+    "libero_goal/model-00001-of-00004.safetensors": {
+      "path": "assets/models/openvla-7b-finetuned-libero-goal/model-00001-of-00004.safetensors",
+      "exists": true
+    },
+    "libero_goal/model-00002-of-00004.safetensors": {
+      "path": "assets/models/openvla-7b-finetuned-libero-goal/model-00002-of-00004.safetensors",
+      "exists": true
+    },
+    "libero_goal/model-00003-of-00004.safetensors": {
+      "path": "assets/models/openvla-7b-finetuned-libero-goal/model-00003-of-00004.safetensors",
+      "exists": true
+    },
+    "libero_goal/model-00004-of-00004.safetensors": {
+      "path": "assets/models/openvla-7b-finetuned-libero-goal/model-00004-of-00004.safetensors",
+      "exists": true
+    },
+    "libero_10_model": {
+      "path": "assets/models/openvla-7b-finetuned-libero-10/model.safetensors.index.json",
+      "exists": true
+    },
+    "libero_10/model-00001-of-00004.safetensors": {
+      "path": "assets/models/openvla-7b-finetuned-libero-10/model-00001-of-00004.safetensors",
+      "exists": true
+    },
+    "libero_10/model-00002-of-00004.safetensors": {
+      "path": "assets/models/openvla-7b-finetuned-libero-10/model-00002-of-00004.safetensors",
+      "exists": true
+    },
+    "libero_10/model-00003-of-00004.safetensors": {
+      "path": "assets/models/openvla-7b-finetuned-libero-10/model-00003-of-00004.safetensors",
+      "exists": true
+    },
+    "libero_10/model-00004-of-00004.safetensors": {
+      "path": "assets/models/openvla-7b-finetuned-libero-10/model-00004-of-00004.safetensors",
+      "exists": true
+    }
+  }
+}

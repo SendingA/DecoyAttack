@@ -1,0 +1,35 @@
+{
+  "method": "offline_recomputation",
+  "model_inference": false,
+  "taskwise": {
+    "status": "verified",
+    "episodes": 9500,
+    "verified_summaries": 950,
+    "paired_candidate_episodes": 7500,
+    "historical_panels_checked": 667,
+    "metric_rows": 627,
+    "suites": {
+      "spatial": 2000,
+      "object": 4000,
+      "goal": 1500,
+      "long": 2000
+    }
+  },
+  "universal": {
+    "status": "verified",
+    "episodes": 4500,
+    "original_scene": 2000,
+    "universal_pairs": 2500,
+    "verified_shards": 650,
+    "panels": 72,
+    "textures": 5
+  },
+  "condition_records": 14000,
+  "unique_episodes": 13750,
+  "shards": 1375,
+  "training_stages": 134,
+  "updates": 42000,
+  "training_atlas_check": "passed",
+  "episodes_sha256": "bddff29eb92ce441d3991b23797b60dcca575b8caa5058674dfb8ae7a2965a50",
+  "metrics_sha256": "a1bc1260c67ddbcf5049e4d5ab4191ab41fd2da8891000fbce2c415abeca4402"
+}

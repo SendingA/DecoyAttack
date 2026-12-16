@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "scope": "Five explicitly disclosed dependency-pin adjustments to the published OpenVLA Docker requirements; not an exact reconstruction of the authors' runtime",
+  "paths_relative_to": "tex3d_project_root",
+  "source_requirements": "openvla/docker_openvla/requirements.txt",
+  "source_sha256": "4ffd22210e739e89fcdd8a329f65020f207b52cfe669888d101305a7f1b7e67d",
+  "resolved_requirements": "openvla/docker_openvla/requirements-resolved.txt",
+  "author_environment_identical": false,
+  "original_file_modified": false,
+  "all_other_requirement_lines_unchanged": true,
+  "openvla_dependency_reference_commit": "c8f03f48af692657d3060c19588038c7220e9af9",
+  "adjustments": [
+    {
+      "package": "transformers",
+      "source_line": 10,
+      "original_pin": "transformers==4.38.2",
+      "resolved_pin": "transformers==4.40.1",
+      "reason": "The official OpenVLA dependency metadata requires 4.40.1; no clean historical OpenVLA HF implementation with a compatible 4.38.2 dependency declaration was found. This changes a model dependency and requires runtime validation.",
+      "evidence": [
+        "https://github.com/openvla/openvla/blob/c8f03f48af692657d3060c19588038c7220e9af9/pyproject.toml",
+        "https://pypi.org/pypi/transformers/4.40.1/json"
+      ]
+    },
+    {
+      "package": "tokenizers",
+      "source_line": 11,
+      "original_pin": "tokenizers==0.15.2",
+      "resolved_pin": "tokenizers==0.19.1",
+      "reason": "OpenVLA explicitly requires 0.19.1, and Transformers 4.40.1 requires tokenizers >=0.19,<0.20. The original 0.15.2 cannot satisfy that dependency range.",
+      "evidence": [
+        "https://github.com/openvla/openvla/blob/c8f03f48af692657d3060c19588038c7220e9af9/pyproject.toml",
+        "https://pypi.org/pypi/transformers/4.40.1/json"
+      ]
+    },
+    {
+      "package": "peft",
+      "source_line": 13,
+      "original_pin": "peft==0.18.1",
+      "resolved_pin": "peft==0.11.1",
+      "reason": "The official OpenVLA package requires PEFT 0.11.1. Retaining 0.18.1 would conflict with that exact requirement even after resolving the HuggingFace Hub constraint.",
+      "evidence": [
+        "https://github.com/openvla/openvla/blob/c8f03f48af692657d3060c19588038c7220e9af9/pyproject.toml",
+        "https://pypi.org/pypi/peft/0.11.1/json"
+      ]
+    },
+    {
+      "package": "draccus",
+      "source_line": 15,
+      "original_pin": "draccus==0.11.5",
+      "resolved_pin": "draccus==0.8.0",
+      "reason": "The official OpenVLA package explicitly requires Draccus 0.8.0; the original Docker pin 0.11.5 is inconsistent with that requirement.",
+      "evidence": [
+        "https://github.com/openvla/openvla/blob/c8f03f48af692657d3060c19588038c7220e9af9/pyproject.toml",
+        "https://pypi.org/pypi/draccus/0.8.0/json"
+      ]
+    },
+    {
+      "package": "huggingface-hub",
+      "source_line": 34,
+      "original_pin": "huggingface-hub==0.21.4",
+      "resolved_pin": "huggingface-hub==0.25.2",
+      "reason": "The unchanged datasets==4.3.0 requires huggingface-hub >=0.25.0,<2.0. Version 0.25.2 also satisfies Transformers 4.40.1 (<1.0,>=0.19.3), Tokenizers 0.19.1 (<1.0,>=0.16.4), and PEFT 0.11.1 (>=0.17.0).",
+      "evidence": [
+        "https://pypi.org/pypi/datasets/4.3.0/json",
+        "https://pypi.org/pypi/huggingface-hub/0.25.2/json",
+        "https://pypi.org/pypi/transformers/4.40.1/json",
+        "https://pypi.org/pypi/tokenizers/0.19.1/json",
+        "https://pypi.org/pypi/peft/0.11.1/json"
+      ]
+    }
+  ],
+  "additional_workflow_changes_outside_the_five_pin_replacements": [
+    {
+      "component": "TensorFlow Metadata transitive runtime constraint",
+      "record": "openvla/docker_openvla/requirements-runtime-constraints.txt",
+      "constraint": "tensorflow-metadata==1.17.2",
+      "reason": "Unconstrained resolution selected tensorflow-metadata 1.21.0 and protobuf 4.25.9. Despite compatible declared metadata, the former ships protobuf 6.31.1-generated code requiring google.protobuf.runtime_version, absent from protobuf 4.25.9. Constrain only tensorflow-metadata to 1.17.2 and let the resolver select its compatible protobuf >=4.21.6,<4.22 on Python 3.10, still within TensorFlow 2.15.0's declared range. Actual imports are checked separately from pip check.",
+      "evidence": [
+        "https://pypi.org/pypi/tensorflow-metadata/1.21.0/json",
+        "https://pypi.org/pypi/tensorflow-metadata/1.17.2/json",
+        "https://pypi.org/pypi/tensorflow/2.15.0/json"
+      ]
+    },
+    {
+      "component": "Container paths and noninteractive LIBERO configuration",
+      "record": "openvla/docker_openvla/check_environment.py",
+      "reason": "Set working directory and PYTHONPATH to the repository's actual nested openvla folder. Configure image-local LIBERO paths and link libero-eval to the image's LIBERO clone, without modifying external assets or the attack algorithm. CPU acceptance checks validate package versions, pip check, actual imports and optional OSMesa rendering."
+    },
+    {
+      "component": "LIBERO runtime dependencies",
+      "record": "openvla/docker_openvla/requirements-libero-runtime.txt",
+      "reason": "LIBERO setup.py does not declare its runtime dependencies. A separate supplemental file supplies missing packages using the official LIBERO requirements, without replacing the original requirements wholesale."
+    },
+    {
+      "component": "nvdiffrast build prerequisites",
+      "record": "openvla/docker_openvla/Dockerfile",
+      "reason": "The current upstream extension requires the already-installed Torch during its build. Ninja and CMake are installed, --no-build-isolation is used, and build arguments select SM 8.9 with at most four compile jobs without exposing a GPU. This does not disable dependency resolution."
+    },
+    {
+      "component": "System CMake instead of pip CMake",
+      "record": "openvla/docker_openvla/Dockerfile",
+      "reason": "The v4 build failed because the pip CMake Python wrapper could not import cmake inside egl_probe's isolated wheel build. Ubuntu 22.04's native CMake avoids that wrapper and supports egl_probe 1.0.2's cmake_minimum_required(VERSION 2.8.12), unlike CMake 4. This changes only a build tool, not model or renderer code.",
+      "evidence": ["https://github.com/StanfordVL/egl_probe/blob/master/egl_probe/CMakeLists.txt"]
+    },
+    {
+      "component": "Joint dependency verification",
+      "record": "openvla/docker_openvla/Dockerfile",
+      "reason": "The editable OpenVLA package, resolved requirements and supplemental LIBERO requirements are installed in one resolver transaction, followed by pip check and an installed-package manifest."
+    },
+    {
+      "component": "Python package source",
+      "record": "openvla/docker_openvla/python-source.json",
+      "reason": "The previously authorized source adjustment preserves Python 3.10.5; its package build and provenance are recorded separately."
+    }
+  ],
+  "cautions": [
+    "This file records dependency metadata compatibility, not successful installation or numerical equivalence.",
+    "The original requirements file is preserved; comments, ordering, unpinned requirements and every other line are unchanged in the resolved copy.",
+    "Unpinned and transitive dependencies are not frozen by these five adjustments; the actual installed environment still requires a package manifest and validation.",
+    "Python, CUDA, Torch and MuJoCo versions must not be silently changed to bypass later build failures.",
+    "Do not suppress dependency checks or claim that this is the authors' original environment."
+  ]
+}

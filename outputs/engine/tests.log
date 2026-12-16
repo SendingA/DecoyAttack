@@ -1,0 +1,20 @@
+test_all_suites_and_tasks_have_two_adaptation_profiles (test_core_contracts.CoreContracts.test_all_suites_and_tasks_have_two_adaptation_profiles) ... ok
+test_commands_retain_historical_nonpath_parameters (test_core_contracts.CoreContracts.test_commands_retain_historical_nonpath_parameters) ... ok
+test_evaluation_cannot_optimize (test_core_contracts.CoreContracts.test_evaluation_cannot_optimize) ... ok
+test_no_gpu_import (test_core_contracts.CoreContracts.test_no_gpu_import) ... ok
+test_original_profiles_are_not_mutated (test_core_contracts.CoreContracts.test_original_profiles_are_not_mutated) ... ok
+test_paths_follow_relocated_root (test_core_contracts.CoreContracts.test_paths_follow_relocated_root) ... ok
+test_refresh_and_full_phase_are_independent_100_update_recipes (test_core_contracts.CoreContracts.test_refresh_and_full_phase_are_independent_100_update_recipes) ... ok
+test_seed_is_object_static_recipe_not_legacy_spatial (test_core_contracts.CoreContracts.test_seed_is_object_static_recipe_not_legacy_spatial) ... ok
+test_state_panel_rejects_overlap_and_invalid_ids (test_core_contracts.CoreContracts.test_state_panel_rejects_overlap_and_invalid_ids) ... ok
+test_suite_horizons_match_preserved_engine (test_core_contracts.CoreContracts.test_suite_horizons_match_preserved_engine) ... ok
+test_sigterm_reaps_owned_worker_and_restores_handler (test_core_process_cleanup.ProcessCleanupContracts.test_sigterm_reaps_owned_worker_and_restores_handler) ... ok
+test_all_recorded_commands (test_historical_profiles.HistoricalProfiles.test_all_recorded_commands) ... ok
+test_disallow_unrecorded_or_unsafe_combinations (test_historical_profiles.HistoricalProfiles.test_disallow_unrecorded_or_unsafe_combinations) ... ok
+test_frozen_snapshots_only_include_the_selected_version (test_historical_profiles.HistoricalProfiles.test_frozen_snapshots_only_include_the_selected_version) ... ok
+test_native_scene_guard (test_historical_profiles.HistoricalProfiles.test_native_scene_guard) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.969s
+
+OK
