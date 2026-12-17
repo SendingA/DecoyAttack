@@ -1,0 +1,19 @@
+test_adding_an_existing_instance_is_rejected (test_object_tasks.TaskGenerationTests) ... ok
+test_extended_suite_keeps_original_ids_and_resolves_artifacts_from_other_cwd (test_object_tasks.TaskGenerationTests) ... ok
+test_generated_scenes_keep_all_original_objects_and_placements (test_object_tasks.TaskGenerationTests) ... ok
+test_modified_scene_is_not_silently_loaded_as_the_recorded_task (test_object_tasks.TaskGenerationTests) ... ok
+test_new_ids_are_contiguous_and_languages_identify_new_target (test_object_tasks.TaskGenerationTests) ... ok
+test_new_states_must_be_present_finite_and_have_episode_rows (test_object_tasks.TaskGenerationTests) ... ok
+test_new_task_ids_cannot_overwrite_original_ids (test_object_tasks.TaskGenerationTests) ... ok
+test_build_uses_project_paths_and_sanitized_runtime_from_any_cwd (test_object_tasks_cli.ObjectTaskCommands) ... ok
+test_evaluate_accepts_original_and_new_ids_and_uses_local_resources (test_object_tasks_cli.ObjectTaskCommands) ... ok
+test_failed_worker_does_not_report_completion (test_object_tasks_cli.ObjectTaskCommands) ... ok
+test_list_is_lightweight_and_preserves_original_task_ids (test_object_tasks_cli.ObjectTaskCommands) ... ok
+test_python_override_retains_virtualenv_symlink (test_object_tasks_cli.ObjectTaskCommands) ... ok
+test_rejects_invalid_new_ids_and_preserves_historical_cli_limit (test_object_tasks_cli.ObjectTaskCommands) ... ok
+test_validate_forwards_task_directory_and_physical_check_settings (test_object_tasks_cli.ObjectTaskCommands) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.203s
+
+OK

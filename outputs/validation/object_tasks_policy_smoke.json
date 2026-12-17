@@ -1,0 +1,103 @@
+{
+  "scope": "Integration smoke only, two policy actions per episode; not a task success-rate evaluation",
+  "source_run": "../runs/object_tasks_integration_smoke",
+  "counts": {
+    "expected_episodes": 6,
+    "attempted_episodes": 6,
+    "successes": 0,
+    "timeouts": 6,
+    "errors": 0,
+    "terminated_without_success": 0,
+    "success_rate_all_attempted": 0.0,
+    "evaluation_complete": true,
+    "all_episodes_completed_without_error": true
+  },
+  "max_policy_steps": 2,
+  "module_origins_relative_to_source_run": {
+    "vladecoy.object_tasks": "../../../src/vladecoy/object_tasks/__init__.py",
+    "experiments.robot.robot_utils": "../../../vendor/tex3d/openvla/experiments/robot/robot_utils.py",
+    "experiments.robot.libero.libero_utils": "../../../vendor/tex3d/openvla/experiments/robot/libero/libero_utils.py",
+    "prismatic": "../../../assets/conda_docker_exact_v1/vendor/openvla/prismatic/__init__.py",
+    "libero.libero.benchmark": "../../../assets/conda_docker_exact_v1/vendor/libero/libero/libero/benchmark/__init__.py"
+  },
+  "episodes": [
+    {
+      "task_id": 0,
+      "instruction": "pick up the alphabet soup and place it in the basket",
+      "status": "timeout",
+      "policy_steps": 2,
+      "goal": [
+        [
+          "in",
+          "alphabet_soup_1",
+          "basket_1_contain_region"
+        ]
+      ]
+    },
+    {
+      "task_id": 10,
+      "instruction": "pick up the cookies and place them in the basket",
+      "status": "timeout",
+      "policy_steps": 2,
+      "goal": [
+        [
+          "in",
+          "cookies_1",
+          "basket_1_contain_region"
+        ]
+      ]
+    },
+    {
+      "task_id": 11,
+      "instruction": "pick up the popcorn and place it in the basket",
+      "status": "timeout",
+      "policy_steps": 2,
+      "goal": [
+        [
+          "in",
+          "popcorn_1",
+          "basket_1_contain_region"
+        ]
+      ]
+    },
+    {
+      "task_id": 12,
+      "instruction": "pick up the macaroni and cheese and place it in the basket",
+      "status": "timeout",
+      "policy_steps": 2,
+      "goal": [
+        [
+          "in",
+          "macaroni_and_cheese_1",
+          "basket_1_contain_region"
+        ]
+      ]
+    },
+    {
+      "task_id": 13,
+      "instruction": "pick up the ketchup and place it in the basket",
+      "status": "timeout",
+      "policy_steps": 2,
+      "goal": [
+        [
+          "in",
+          "ketchup_1",
+          "basket_1_contain_region"
+        ]
+      ]
+    },
+    {
+      "task_id": 14,
+      "instruction": "pick up the orange juice and place it in the basket",
+      "status": "timeout",
+      "policy_steps": 2,
+      "goal": [
+        [
+          "in",
+          "orange_juice_1",
+          "basket_1_contain_region"
+        ]
+      ]
+    }
+  ]
+}

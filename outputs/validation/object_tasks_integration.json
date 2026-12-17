@@ -1,0 +1,51 @@
+{
+  "status": "passed",
+  "created_at": "2026-12-17T02:22:42.183130+00:00",
+  "scope": "VLADecoy OpenVLA Object task 10–14 integration; independent concurrent OFT additions are outside this verification scope",
+  "suite": "libero_object_extended",
+  "original_task_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "new_task_ids": [
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "unit_tests": {
+    "existing_plus_new": 55,
+    "passed": true,
+    "log": "object_tasks_tests.txt",
+    "entrypoint_recheck": 14,
+    "recheck_log": "object_tasks_cli_recheck.txt"
+  },
+  "scene_validation": "../object_pick_place_tasks/validation.json",
+  "goal_validation": "../object_pick_place_goal_validation/report.json",
+  "policy_smoke": "object_tasks_policy_smoke.json",
+  "policy_smoke_scope": "Six episodes (task 0 and 10–14), two policy actions each; does not measure task completion success",
+  "outside_cwd_cli": "passed",
+  "project_local_dependencies": "verified by actual policy module origins",
+  "source_sha256": {
+    "src/vladecoy/object_tasks/__init__.py": "7f938651e64c3b1d7f5c5a8a1cdbc05bf444437382a8305f19fd1696ca51c651",
+    "src/vladecoy/object_tasks/definitions.py": "7fff1eb318c1c5c8f89f9d1322e53098861059915c8c21799c54d3b43aca05d0",
+    "src/vladecoy/object_tasks/suite.py": "e150835961ddbdeda2ae7604ed16e4bf49a549a3d95382f6ab1e06d79764c123",
+    "src/vladecoy/object_tasks_cli.py": "b06b5546582d95a026d6894e6de68f09f724d8f0c367384385148b46f0525520",
+    "scripts/build_extended_object_tasks.py": "bf954e57d95300a884c580cd412c1de512494c7ec1d654f23c14d6b5ce1372a8",
+    "scripts/validate_extended_object_goals.py": "9d05909e496ccd1ac31ff683016471a25854be87917c4fe2f17867686b9c3f84",
+    "scripts/run_extended_object_eval.py": "6e143617d3c392441de78d72940e0a3b424093a13d32bdba09f3259b3a323bf7",
+    "tests/test_object_tasks.py": "6d31685a293353cddcf2dd6a6541498d9c68e8bc9633ac692f616759feb4c4e0",
+    "tests/test_object_tasks_cli.py": "a7d115b487b62bfc8b846f40de283c40ffeceb62522b5641c84e24fb525e35bf"
+  },
+  "worktree_integration": "complete",
+  "historical_vendor_files_modified": false
+}

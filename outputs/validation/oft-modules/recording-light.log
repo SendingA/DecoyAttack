@@ -1,0 +1,25 @@
+test_array_hash_distinguishes_shape_dtype_and_pixel_content (test_oft_recording.ActionAuditTests.test_array_hash_distinguishes_shape_dtype_and_pixel_content) ... skipped 'NumPy is required for observation and action checks'
+test_nonfinite_output_does_not_create_a_valid_query (test_oft_recording.ActionAuditTests.test_nonfinite_output_does_not_create_a_valid_query) ... skipped 'NumPy is required for observation and action checks'
+test_raw_observation_is_snapshotted_before_upstream_mutates_it (test_oft_recording.ActionAuditTests.test_raw_observation_is_snapshotted_before_upstream_mutates_it) ... skipped 'NumPy is required for observation and action checks'
+test_all_suite_components_and_normalization_keys (test_oft_recording.CheckpointIdentityTests.test_all_suite_components_and_normalization_keys) ... ok
+test_ambiguous_components_and_lfs_pointers_fail (test_oft_recording.CheckpointIdentityTests.test_ambiguous_components_and_lfs_pointers_fail) ... ok
+test_empty_and_invalid_weight_maps_fail (test_oft_recording.CheckpointIdentityTests.test_empty_and_invalid_weight_maps_fail) ... ok
+test_isolation_copies_metadata_and_uses_relative_tensor_links (test_oft_recording.CheckpointIdentityTests.test_isolation_copies_metadata_and_uses_relative_tensor_links) ... ok
+test_isolation_rejects_existing_tensor_from_another_checkpoint (test_oft_recording.CheckpointIdentityTests.test_isolation_rejects_existing_tensor_from_another_checkpoint) ... ok
+test_isolation_rejects_metadata_symlink_to_shared_original (test_oft_recording.CheckpointIdentityTests.test_isolation_rejects_metadata_symlink_to_shared_original) ... ok
+test_missing_small_and_escaping_shards_fail (test_oft_recording.CheckpointIdentityTests.test_missing_small_and_escaping_shards_fail) ... ok
+test_source_fingerprint_covers_the_helper_loaded_in_this_checkout (test_oft_recording.CheckpointIdentityTests.test_source_fingerprint_covers_the_helper_loaded_in_this_checkout) ... ok
+test_wrong_suite_and_wrong_goal_component_step_fail (test_oft_recording.CheckpointIdentityTests.test_wrong_suite_and_wrong_goal_component_step_fail) ... ok
+test_boolean_and_noninteger_record_ids_or_seeds_fail (test_oft_recording.ResumeRecordTests.test_boolean_and_noninteger_record_ids_or_seeds_fail) ... ok
+test_duplicates_and_foreign_records_fail (test_oft_recording.ResumeRecordTests.test_duplicates_and_foreign_records_fail) ... ok
+test_error_payload_must_be_an_explicit_string_list (test_oft_recording.ResumeRecordTests.test_error_payload_must_be_an_explicit_string_list) ... ok
+test_pair_conditions_have_distinct_resume_keys (test_oft_recording.ResumeRecordTests.test_pair_conditions_have_distinct_resume_keys) ... ok
+test_status_success_seed_and_runtime_errors_are_consistent (test_oft_recording.ResumeRecordTests.test_status_success_seed_and_runtime_errors_are_consistent) ... ok
+test_initial_state_out_of_bounds_is_fatal_and_never_starts_an_episode (test_oft_recording.RunnerConfigurationTests.test_initial_state_out_of_bounds_is_fatal_and_never_starts_an_episode) ... skipped 'NumPy is required for mocked rollout checks'
+test_invalid_pairing_geometry_and_indices_fail_at_cli (test_oft_recording.RunnerConfigurationTests.test_invalid_pairing_geometry_and_indices_fail_at_cli) ... ok
+test_suite_aliases_map_checkpoint_and_output_defaults (test_oft_recording.RunnerConfigurationTests.test_suite_aliases_map_checkpoint_and_output_defaults) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.044s
+
+OK (skipped=4)

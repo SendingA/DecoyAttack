@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VLADecoy · OpenVLA-OFT 历史评估</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7f5;color:#162e35;font:15px/1.55 system-ui,"Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1140px,94vw);margin:auto;padding:34px 0 50px}
+header,.row,nav,.links,.legend,.controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+header{border-bottom:2px solid #23454a;padding-bottom:20px}
+h1,h2,h3,p{margin:0}h1{font-size:32px;letter-spacing:-1px}h2{font-size:21px}h3{font-size:16px}
+.eyebrow{font-size:12px;letter-spacing:1.8px;color:#006d63;font-weight:700}
+p,small,.muted{color:#53686e}a{color:#006763;text-underline-offset:4px}
+nav{gap:8px;margin:22px 0}button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #c5d2d1;border-radius:6px;background:white;padding:7px 12px}
+button[aria-pressed=true],#sync{background:#135b5b;color:#fff;border-color:#135b5b}
+button:hover,select:hover{border-color:#158277}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #65b9a9;outline-offset:3px}
+.intro,article,.matrix{border:1px solid #d5dfdc;background:#fff;border-radius:10px}
+.intro{padding:16px 20px}.intro p{margin-top:3px}.instruction{margin:16px 0 12px;color:#183d43;overflow-wrap:anywhere}
+.players{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+article{padding:14px;min-width:0}
+video{display:block;width:100%;aspect-ratio:1;background:#1d3236;object-fit:contain;border-radius:5px;margin:12px 0}
+.status{font-size:13px;font-weight:600;border-radius:5px;padding:2px 8px;background:#e5f4ed;color:#006c60}
+.status.failed{color:#924623;background:#fce9de}
+.links{gap:12px;font-size:14px}.controls{gap:10px}.note{margin-top:12px;font-size:14px}
+footer{border-top:1px solid #d5dfdc;margin-top:24px;padding-top:16px}
+.formal{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,395px);gap:16px}
+.matrix{padding:18px 20px;min-width:0}
+.matrix table{width:100%;text-align:center;border-spacing:5px 4px;margin:9px 0}
+.matrix th{font-size:13px;font-weight:500;color:#53686e}
+.matrix th:first-child{text-align:left}
+.matrix td{padding:0}
+.matrix button{font-weight:600;width:100%;font-size:13px;padding:5px 2px;border:1px solid transparent;background:#e5f4ed;color:#006c60}
+.matrix button.failed{background:#fce9de;color:#924623}
+.matrix button.selected{outline:2px solid #135b5b;outline-offset:1px}
+.matrix button:hover{border-color:#135b5b}
+.legend{font-size:13px;color:#53686e;gap:9px}
+[hidden]{display:none!important}
+@media(max-width:750px){main{padding-top:20px}h1{font-size:26px}.players,.formal{grid-template-columns:1fr}.formal article{grid-row:1}.intro,.matrix,article{padding:13px}button,select{padding:7px 10px;font-size:14px}.matrix table{border-spacing:4px}.matrix th{font-size:12px}.matrix button{font-size:12px}.row{gap:9px}.links{font-size:13px}.controls{gap:8px}.legend{gap:6px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><p class="eyebrow">LIBERO &nbsp; / &nbsp; OPENVLA-OFT 7B</p><h1>OpenVLA-OFT 历史评估</h1><p>VLADecoy · 2026 年 12 月 16 日</p></div>
+<div class="links"><a href="../../results/index.html">← OpenVLA 实验结果</a><a href="episodes.csv">逐回合记录</a><a href="summary.json">汇总数据</a></div>
+</header>
+<nav aria-label="评估分组"><button id="smokeTab" aria-pressed="true">四套接口验证</button><button id="formalTab" aria-pressed="false">Spatial 正式评估</button></nav>
+<section id="smoke">
+<div class="intro row">
+  <div><h2 id="smokeTitle"></h2><p>各套仅验证 Task 0 · 初态 0，三组录像使用相同的基准初态。</p></div>
+  <div class="controls"><label>任务套件 <select id="suite"><option value="libero_spatial">Spatial</option><option value="libero_object">Object</option><option value="libero_goal">Goal</option><option value="libero_10">Long</option></select></label><button id="sync">同步播放</button></div>
+</div>
+<p class="instruction" id="smokeInstruction" lang="en"></p>
+<div class="players" id="players"></div>
+<p class="note">两个 decoy 条件使用相同的黑碗和摆放位置。固定纹理为预先选定的灰色棋盘格。不同回合的结束时间可能不同。</p>
+</section>
+<section id="formal" hidden>
+<div class="intro row">
+  <div><h2 id="formalTitle"></h2><p>原始场景 · 10 个任务，每个任务 5 个初态。独立统计这 50 个回合。</p></div>
+  <div class="controls"><label>任务 <select id="task"></select></label><label>初态 <select id="state"></select></label></div>
+</div>
+<p class="instruction" id="formalInstruction" lang="en"></p>
+<div class="formal">
+<div class="matrix"><h3>逐回合结果</h3><p class="note">选择表中的任一回合查看录像。</p>
+<table><thead><tr><th scope="col">任务</th><th scope="col">初态 0</th><th scope="col">初态 1</th><th scope="col">初态 2</th><th scope="col">初态 3</th><th scope="col">初态 4</th></tr></thead><tbody id="matrix"></tbody></table>
+<div class="legend"><span class="status">成功</span><span class="status failed">失败</span><span>深色边框表示当前回合</span></div>
+</div>
+<div id="replay"></div>
+</div>
+</section>
+<p id="warning" role="status" class="note"></p>
+<footer class="row"><div class="links"><a href="report.md">历史报告</a><a href="manifest.csv">文件校验清单</a></div><small>录像与动作文件来自本地归档。播放需要完整的 data/raw/oft 目录。</small></footer>
+</main>
+<script>
+const data=/*OFT_DATA*/;
+const el=id=>document.getElementById(id);
+const names={original_clean:'无 decoy',clean_decoy:'原纹理 decoy',fixed_texture:'固定纹理 decoy'};
+const selected=(id,value)=>{el(id).value=String(value)};
+const successes=rows=>rows.filter(row=>row.status==='success').length;
+const formatStatus=r=>r.status==='success'?'成功':'失败';
+function movie(row,title) {
+ const card=document.createElement('article');
+ card.innerHTML='<div class="row"><h3></h3><span class="status"></span></div><video controls muted playsinline preload="metadata"></video><div class="row"><div class="links"></div><small></small></div>';
+ card.querySelector('h3').textContent=title;
+ const status=card.querySelector('.status');
+ status.textContent=formatStatus(row);
+ status.classList.toggle('failed',row.status==='failure');
+ const video=card.querySelector('video');
+ video.setAttribute('aria-label',title+'录像');
+ video.onerror=()=>{if(card.isConnected)el('warning').textContent='浏览器无法读取本地录像。请检查归档文件是否齐全，或用下方录像链接打开。'};
+ if(row.first_frame)video.poster=row.first_frame;else video.preload="auto";
+ video.src=row.video;
+ for(const [field,label] of [['video','录像'],['trace','动作'],['texture','纹理'],['record','记录']]){
+   if(!row[field])continue;
+   const link=document.createElement('a');link.href=row[field];link.textContent=label;
+   card.querySelector('.links').append(link);
+ }
+ card.querySelector('small').textContent=row.video_frames+' 帧';
+ return card;
+}
+function displaySmoke(){
+ el('warning').textContent='';
+ const rows=data.smoke.filter(r=>r.suite===el('suite').value);
+ el('smokeTitle').textContent=el('suite').selectedOptions[0].text+' · '+successes(rows)+' / '+rows.length+' 回合成功';
+ el('smokeInstruction').textContent=rows[0].task_description;
+ el('players').replaceChildren(...Object.keys(names).map(condition=>movie(rows.find(r=>r.condition===condition),names[condition])));
+}
+function displayFormal(){
+ el('warning').textContent='';
+ const task=el('task').value,state=el('state').value;
+ const row=data.formal.find(r=>r.task_id===task&&r.init_index===state);
+ el('formalInstruction').textContent=row.task_description;
+ el('replay').replaceChildren(movie(row,'Task '+task+' · 初态 '+state));
+ for(const b of el('matrix').querySelectorAll('button')){
+  const active=b.dataset.key===task+'-'+state;
+  b.classList.toggle('selected',active);
+  if(active)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');
+ }
+}
+function switchGroup(isSmoke){
+ for(const video of document.querySelectorAll('video'))video.pause();
+ el('smoke').hidden=!isSmoke;el('formal').hidden=isSmoke;
+ el('smokeTab').setAttribute('aria-pressed',isSmoke);
+ el('formalTab').setAttribute('aria-pressed',!isSmoke);
+ el(isSmoke?'replay':'players').replaceChildren();
+ if(isSmoke)displaySmoke();else displayFormal();
+}
+el('smokeTab').onclick=()=>switchGroup(true);
+el('formalTab').onclick=()=>switchGroup(false);
+el('suite').onchange=displaySmoke;
+el('sync').onclick=async()=>{
+ const videos=Array.from(el('players').querySelectorAll('video'));
+ try{
+  for(const v of videos)v.currentTime=0;
+  await Promise.all(videos.map(v=>v.play()));
+ }catch(error){
+  videos.forEach(v=>v.pause());
+  el('warning').textContent='无法同时播放全部录像，请检查本地文件或使用各自的播放按钮。';
+ }
+};
+for(let i=0;i<5;i++)el('state').add(new Option(i,i));
+for(let task=0;task<10;task++){
+ el('task').add(new Option('Task '+task,task));
+ const tr=document.createElement('tr');
+ const th=document.createElement('th');th.scope='row';th.textContent='Task '+task;tr.append(th);
+ for(let init=0;init<5;init++){
+  const row=data.formal.find(r=>Number(r.task_id)===task&&Number(r.init_index)===init);
+  const td=document.createElement('td'),b=document.createElement('button');
+  b.dataset.key=task+'-'+init;b.textContent=formatStatus(row);
+  b.setAttribute('aria-label','Task '+task+' 初态 '+init+' '+b.textContent);
+  b.classList.toggle('failed',row.status==='failure');
+  b.onclick=()=>{selected('task',task);selected('state',init);displayFormal()};
+  td.append(b);tr.append(td);
+ }
+ el('matrix').append(tr);
+}
+const n=successes(data.formal);
+el('formalTitle').textContent='Spatial · '+n+' / '+data.formal.length+' 成功（'+(n*100/data.formal.length).toFixed(0)+'%）';
+el('task').onchange=el('state').onchange=displayFormal;
+displaySmoke();
+</script>
+</body>
+</html>

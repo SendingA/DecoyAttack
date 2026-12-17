@@ -1,0 +1,20 @@
+test_cli_smoke_writes_readable_outputs_and_invalid_replaces_stale_metrics (test_oft_paired_summary.PairedSummaryTests.test_cli_smoke_writes_readable_outputs_and_invalid_replaces_stale_metrics) ... ok
+test_common_identity_texture_model_and_revision_mismatches_rejected (test_oft_paired_summary.PairedSummaryTests.test_common_identity_texture_model_and_revision_mismatches_rejected) ... ok
+test_duplicate_and_unexpected_episode_keys_rejected (test_oft_paired_summary.PairedSummaryTests.test_duplicate_and_unexpected_episode_keys_rejected) ... ok
+test_early_runtime_error_does_not_require_missing_artifacts (test_oft_paired_summary.PairedSummaryTests.test_early_runtime_error_does_not_require_missing_artifacts) ... ok
+test_environment_seed_must_match_manifest_including_default (test_oft_paired_summary.PairedSummaryTests.test_environment_seed_must_match_manifest_including_default) ... ok
+test_first_query_state_mismatch_suppresses_action_comparison (test_oft_paired_summary.PairedSummaryTests.test_first_query_state_mismatch_suppresses_action_comparison) ... ok
+test_malformed_status_error_flags_and_action_chunks_rejected (test_oft_paired_summary.PairedSummaryTests.test_malformed_status_error_flags_and_action_chunks_rejected) ... ok
+test_missing_episode_is_incomplete_not_failure (test_oft_paired_summary.PairedSummaryTests.test_missing_episode_is_incomplete_not_failure) ... ok
+test_multisuite_complete_grid_and_same_state_action_mse (test_oft_paired_summary.PairedSummaryTests.test_multisuite_complete_grid_and_same_state_action_mse) ... ok
+test_nonoverlapping_shards_share_one_suite_identity (test_oft_paired_summary.PairedSummaryTests.test_nonoverlapping_shards_share_one_suite_identity) ... ok
+test_optional_scene_source_evidence_matches_manifest (test_oft_paired_summary.PairedSummaryTests.test_optional_scene_source_evidence_matches_manifest) ... ok
+test_pair_geometry_initial_state_position_and_seed_mismatches_rejected (test_oft_paired_summary.PairedSummaryTests.test_pair_geometry_initial_state_position_and_seed_mismatches_rejected) ... ok
+test_task_failure_transition_is_separate_from_runtime_error (test_oft_paired_summary.PairedSummaryTests.test_task_failure_transition_is_separate_from_runtime_error) ... ok
+test_video_cannot_escape_worker_by_path_or_symlink (test_oft_paired_summary.PairedSummaryTests.test_video_cannot_escape_worker_by_path_or_symlink) ... ok
+test_video_failure_is_reported_without_changing_task_result (test_oft_paired_summary.PairedSummaryTests.test_video_failure_is_reported_without_changing_task_result) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.197s
+
+OK

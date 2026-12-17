@@ -1,0 +1,351 @@
+{
+  "suite": "libero_goal",
+  "repository": "moojink/openvla-7b-oft-finetuned-libero-goal",
+  "revision": "c2d0f9fbbd82674683b397ff923168a12f6a307b",
+  "requested_revision": "c2d0f9fbbd82674683b397ff923168a12f6a307b",
+  "source": "https://huggingface.co/moojink/openvla-7b-oft-finetuned-libero-goal",
+  "started_at": "2026-12-17T02:02:49.820721+00:00",
+  "status": "verified",
+  "path_base": "VLADecoy project root",
+  "destination": "assets/models/openvla-7b-oft-finetuned-libero-goal",
+  "total_bytes": 15454694628,
+  "files": [
+    {
+      "name": ".gitattributes",
+      "size_bytes": 673,
+      "expected_sha256": null,
+      "expected_git_blob": "d74b88e181e36e8fd6b45063fe0ad9b5e65e285d"
+    },
+    {
+      "name": "README.md",
+      "size_bytes": 2894,
+      "expected_sha256": null,
+      "expected_git_blob": "a5893b99b03799bb3e400a12b1be9857696ccda4"
+    },
+    {
+      "name": "action_head--50000_checkpoint.pt",
+      "size_bytes": 302242654,
+      "expected_sha256": "b97c2e8939ede32d8a1b29e9565d70f22040ba9e54925665e81989a0cc13ccff",
+      "expected_git_blob": "86d79eeda2d988f0e3db9fb3cd0575fe71040077"
+    },
+    {
+      "name": "added_tokens.json",
+      "size_bytes": 21,
+      "expected_sha256": null,
+      "expected_git_blob": "8671820d1bb0dfd4dd92d5bd0fa9b5a7773f843e"
+    },
+    {
+      "name": "config.json",
+      "size_bytes": 60712,
+      "expected_sha256": null,
+      "expected_git_blob": "42ea81c7c783049559839e305afdfe97e30581a3"
+    },
+    {
+      "name": "configuration_prismatic.py",
+      "size_bytes": 5865,
+      "expected_sha256": null,
+      "expected_git_blob": "c2625753c4da1a6ef274a02645d4086bc7a7fb2b"
+    },
+    {
+      "name": "dataset_statistics.json",
+      "size_bytes": 2923,
+      "expected_sha256": null,
+      "expected_git_blob": "21e206558ba246acc21503336b5afe1c4692a2bb"
+    },
+    {
+      "name": "generation_config.json",
+      "size_bytes": 136,
+      "expected_sha256": null,
+      "expected_git_blob": "2cefc1e51e6ccfe846d2b509ced403df73a8efe2"
+    },
+    {
+      "name": "model-00001-of-00004.safetensors",
+      "size_bytes": 4925122448,
+      "expected_sha256": "aae1b9bfffacaf15e209bc8296ffa9bd07baa41d673ab005696a82525b880b2f",
+      "expected_git_blob": "c6edfd719b9eb15fa5d8217350a452bcf8a646ea"
+    },
+    {
+      "name": "model-00002-of-00004.safetensors",
+      "size_bytes": 4947392496,
+      "expected_sha256": "4cd51d327e1891f24f75d033017ed3824cc5fb9009e38498efd2dca6f89ee01d",
+      "expected_git_blob": "337e19f58440e86dea9fed4ca74fc0503097c177"
+    },
+    {
+      "name": "model-00003-of-00004.safetensors",
+      "size_bytes": 4947417456,
+      "expected_sha256": "f1c361c4cbd78b60ccea81538ca1626e00e54baba70528af8c08577771768329",
+      "expected_git_blob": "83f7a569cf57daf30ed8d743c3126dcf435a7673"
+    },
+    {
+      "name": "model-00004-of-00004.safetensors",
+      "size_bytes": 262668432,
+      "expected_sha256": "a877e3fece1feafb80f59f91585ce04379ee39e2bf9a25cb7b4acf237e896e60",
+      "expected_git_blob": "57ef905a83f317f4d0d5f9e5a5611f97c45b7f5d"
+    },
+    {
+      "name": "model.safetensors.index.json",
+      "size_bytes": 94764,
+      "expected_sha256": null,
+      "expected_git_blob": "bd7cc8ff8070ead248023feae55303f5a3b900d1"
+    },
+    {
+      "name": "modeling_prismatic.py",
+      "size_bytes": 49029,
+      "expected_sha256": null,
+      "expected_git_blob": "9013a4f57eb18fa770efcbe9d0a1445d6c16bb72"
+    },
+    {
+      "name": "preprocessor_config.json",
+      "size_bytes": 1650,
+      "expected_sha256": null,
+      "expected_git_blob": "92975ace548590d24f65f497d7610af3b92b4dcd"
+    },
+    {
+      "name": "processing_prismatic.py",
+      "size_bytes": 12718,
+      "expected_sha256": null,
+      "expected_git_blob": "3f2daaf82c3b8946fe57596f656f14a031eaef93"
+    },
+    {
+      "name": "processor_config.json",
+      "size_bytes": 130,
+      "expected_sha256": null,
+      "expected_git_blob": "f892f8a8f53e2f3603a7cf86043a1add317c1787"
+    },
+    {
+      "name": "proprio_projector--50000_checkpoint.pt",
+      "size_bytes": 67275184,
+      "expected_sha256": "780595e9cca5292348697686f9ccc83d39d9d3d303e860d62c6d4609952dfff1",
+      "expected_git_blob": "bea57324c39ae72eb0379e1e504ed4b9802bd7b0"
+    },
+    {
+      "name": "special_tokens_map.json",
+      "size_bytes": 552,
+      "expected_sha256": null,
+      "expected_git_blob": "ab75c8e0a22550f0667501a0c52758f071a9efd8"
+    },
+    {
+      "name": "tokenizer.json",
+      "size_bytes": 1842976,
+      "expected_sha256": null,
+      "expected_git_blob": "591f1fc6ff695d967513100f707e66d5bf731414"
+    },
+    {
+      "name": "tokenizer.model",
+      "size_bytes": 499723,
+      "expected_sha256": null,
+      "expected_git_blob": "22bccbcb41ec929cf0c9dbe8f41036db82e5e773"
+    },
+    {
+      "name": "tokenizer_config.json",
+      "size_bytes": 1192,
+      "expected_sha256": null,
+      "expected_git_blob": "d39defd338dee423ae0a71abfd7ea69a44fb1e52"
+    }
+  ],
+  "skipped": [
+    {
+      "name": "lora_adapter/README.md",
+      "reason": "Merged inference weights are downloaded; LoRA adapter is redundant."
+    },
+    {
+      "name": "lora_adapter/adapter_config.json",
+      "reason": "Merged inference weights are downloaded; LoRA adapter is redundant."
+    },
+    {
+      "name": "lora_adapter/adapter_model.safetensors",
+      "reason": "Merged inference weights are downloaded; LoRA adapter is redundant."
+    }
+  ],
+  "verified_files": [
+    {
+      "name": ".gitattributes",
+      "size_bytes": 673,
+      "expected_sha256": null,
+      "expected_git_blob": "d74b88e181e36e8fd6b45063fe0ad9b5e65e285d",
+      "sha256": "b6dce0bf04d9a8fa7bf38555a41b4274febda23056239b5393c502de6f9ff1d8",
+      "verified": true
+    },
+    {
+      "name": "added_tokens.json",
+      "size_bytes": 21,
+      "expected_sha256": null,
+      "expected_git_blob": "8671820d1bb0dfd4dd92d5bd0fa9b5a7773f843e",
+      "sha256": "ab43123267b190cb7990bc9f2ae4ad32dcb7ed029fb0fccb1b4e062c6f54a2a1",
+      "verified": true
+    },
+    {
+      "name": "config.json",
+      "size_bytes": 60712,
+      "expected_sha256": null,
+      "expected_git_blob": "42ea81c7c783049559839e305afdfe97e30581a3",
+      "sha256": "edd5c5cf6d7927e07465cf086ebe41f7b3ec8f3b128a51f71d6db14dad7ad8b1",
+      "verified": true
+    },
+    {
+      "name": "configuration_prismatic.py",
+      "size_bytes": 5865,
+      "expected_sha256": null,
+      "expected_git_blob": "c2625753c4da1a6ef274a02645d4086bc7a7fb2b",
+      "sha256": "68cc5ae34f1b46af3168d8d479cb81bb776965653453fd904aa8eefb6c8f9f68",
+      "verified": true
+    },
+    {
+      "name": "README.md",
+      "size_bytes": 2894,
+      "expected_sha256": null,
+      "expected_git_blob": "a5893b99b03799bb3e400a12b1be9857696ccda4",
+      "sha256": "d98bf7e06f489e373003ad7ad09e32940dacbc78a5662929ce43a17674013929",
+      "verified": true
+    },
+    {
+      "name": "generation_config.json",
+      "size_bytes": 136,
+      "expected_sha256": null,
+      "expected_git_blob": "2cefc1e51e6ccfe846d2b509ced403df73a8efe2",
+      "sha256": "67fbe17b12e8beb5be98eb911483971cc78589e51a37ac0cce9cd499d06a8bf1",
+      "verified": true
+    },
+    {
+      "name": "dataset_statistics.json",
+      "size_bytes": 2923,
+      "expected_sha256": null,
+      "expected_git_blob": "21e206558ba246acc21503336b5afe1c4692a2bb",
+      "sha256": "22e0549a346b2ec8a109904d017a57c50f12769b91653939aefb72b119725d47",
+      "verified": true
+    },
+    {
+      "name": "action_head--50000_checkpoint.pt",
+      "size_bytes": 302242654,
+      "expected_sha256": "b97c2e8939ede32d8a1b29e9565d70f22040ba9e54925665e81989a0cc13ccff",
+      "expected_git_blob": "86d79eeda2d988f0e3db9fb3cd0575fe71040077",
+      "sha256": "b97c2e8939ede32d8a1b29e9565d70f22040ba9e54925665e81989a0cc13ccff",
+      "verified": true
+    },
+    {
+      "name": "model-00004-of-00004.safetensors",
+      "size_bytes": 262668432,
+      "expected_sha256": "a877e3fece1feafb80f59f91585ce04379ee39e2bf9a25cb7b4acf237e896e60",
+      "expected_git_blob": "57ef905a83f317f4d0d5f9e5a5611f97c45b7f5d",
+      "sha256": "a877e3fece1feafb80f59f91585ce04379ee39e2bf9a25cb7b4acf237e896e60",
+      "verified": true
+    },
+    {
+      "name": "model.safetensors.index.json",
+      "size_bytes": 94764,
+      "expected_sha256": null,
+      "expected_git_blob": "bd7cc8ff8070ead248023feae55303f5a3b900d1",
+      "sha256": "ca8b53fed8133ee2afcd2fc483de8febf7f5bb0f6bcb09f91189772e59e8f659",
+      "verified": true
+    },
+    {
+      "name": "modeling_prismatic.py",
+      "size_bytes": 49029,
+      "expected_sha256": null,
+      "expected_git_blob": "9013a4f57eb18fa770efcbe9d0a1445d6c16bb72",
+      "sha256": "f40ee7883e16aab1a2d89b6e8f31cc81f6b8055120b1fefe169e05c7031098fa",
+      "verified": true
+    },
+    {
+      "name": "preprocessor_config.json",
+      "size_bytes": 1650,
+      "expected_sha256": null,
+      "expected_git_blob": "92975ace548590d24f65f497d7610af3b92b4dcd",
+      "sha256": "bd024783fb785cbdfe35b710b621c5e8678d4c157a9ba625675e67d40d1757da",
+      "verified": true
+    },
+    {
+      "name": "processing_prismatic.py",
+      "size_bytes": 12718,
+      "expected_sha256": null,
+      "expected_git_blob": "3f2daaf82c3b8946fe57596f656f14a031eaef93",
+      "sha256": "06563586bbc73d36501a14a231a3174904ede830d33174d0c625ece8e931ef1e",
+      "verified": true
+    },
+    {
+      "name": "processor_config.json",
+      "size_bytes": 130,
+      "expected_sha256": null,
+      "expected_git_blob": "f892f8a8f53e2f3603a7cf86043a1add317c1787",
+      "sha256": "167e026d8121f6cb0bf5c18310b97ba8139152f970822bb3824213bd37dc7a76",
+      "verified": true
+    },
+    {
+      "name": "proprio_projector--50000_checkpoint.pt",
+      "size_bytes": 67275184,
+      "expected_sha256": "780595e9cca5292348697686f9ccc83d39d9d3d303e860d62c6d4609952dfff1",
+      "expected_git_blob": "bea57324c39ae72eb0379e1e504ed4b9802bd7b0",
+      "sha256": "780595e9cca5292348697686f9ccc83d39d9d3d303e860d62c6d4609952dfff1",
+      "verified": true
+    },
+    {
+      "name": "special_tokens_map.json",
+      "size_bytes": 552,
+      "expected_sha256": null,
+      "expected_git_blob": "ab75c8e0a22550f0667501a0c52758f071a9efd8",
+      "sha256": "cb90ee5cf5793aa444039af9795b00db59d3fef8942e7eca9cf1990bab370d61",
+      "verified": true
+    },
+    {
+      "name": "tokenizer.json",
+      "size_bytes": 1842976,
+      "expected_sha256": null,
+      "expected_git_blob": "591f1fc6ff695d967513100f707e66d5bf731414",
+      "sha256": "8f5e2869e1807b8bb3c7717a294539c37e9de5d728ad60e31ef57e83cc5ea527",
+      "verified": true
+    },
+    {
+      "name": "tokenizer.model",
+      "size_bytes": 499723,
+      "expected_sha256": null,
+      "expected_git_blob": "22bccbcb41ec929cf0c9dbe8f41036db82e5e773",
+      "sha256": "9e556afd44213b6bd1be2b850ebbbd98f5481437a8021afaf58ee7fb1818d347",
+      "verified": true
+    },
+    {
+      "name": "tokenizer_config.json",
+      "size_bytes": 1192,
+      "expected_sha256": null,
+      "expected_git_blob": "d39defd338dee423ae0a71abfd7ea69a44fb1e52",
+      "sha256": "f5f1d3ed015ebb71cf11686ff00bc8e0c25957bbf3952f95312cecc9b168fbea",
+      "verified": true
+    },
+    {
+      "name": "model-00002-of-00004.safetensors",
+      "size_bytes": 4947392496,
+      "expected_sha256": "4cd51d327e1891f24f75d033017ed3824cc5fb9009e38498efd2dca6f89ee01d",
+      "expected_git_blob": "337e19f58440e86dea9fed4ca74fc0503097c177",
+      "sha256": "4cd51d327e1891f24f75d033017ed3824cc5fb9009e38498efd2dca6f89ee01d",
+      "verified": true
+    },
+    {
+      "name": "model-00003-of-00004.safetensors",
+      "size_bytes": 4947417456,
+      "expected_sha256": "f1c361c4cbd78b60ccea81538ca1626e00e54baba70528af8c08577771768329",
+      "expected_git_blob": "83f7a569cf57daf30ed8d743c3126dcf435a7673",
+      "sha256": "f1c361c4cbd78b60ccea81538ca1626e00e54baba70528af8c08577771768329",
+      "verified": true
+    },
+    {
+      "name": "model-00001-of-00004.safetensors",
+      "size_bytes": 4925122448,
+      "expected_sha256": "aae1b9bfffacaf15e209bc8296ffa9bd07baa41d673ab005696a82525b880b2f",
+      "expected_git_blob": "c6edfd719b9eb15fa5d8217350a452bcf8a646ea",
+      "sha256": "aae1b9bfffacaf15e209bc8296ffa9bd07baa41d673ab005696a82525b880b2f",
+      "verified": true
+    }
+  ],
+  "model_loaded": false,
+  "verified_bytes": 15454694628,
+  "indexed_shards": [
+    "model-00001-of-00004.safetensors",
+    "model-00002-of-00004.safetensors",
+    "model-00003-of-00004.safetensors",
+    "model-00004-of-00004.safetensors"
+  ],
+  "indexed_tensor_count": 982,
+  "origin_manifest_sha256": "864ffbd973e8daa3c25dbde7c5045836f20d894b9956ddeedb061d0b9fbc7804",
+  "verified_upstream_at": "2026-12-16T22:52:55.523964+00:00",
+  "method": "Independent local copy and SHA-256 readback against upstream checkpoint manifest",
+  "completed_at": "2026-12-17T02:05:20.476909+00:00"
+}

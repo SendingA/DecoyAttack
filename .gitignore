@@ -7,6 +7,7 @@ outputs/validation/sim-*/
 outputs/validation/decoy-sim-*/
 environment/conda_envs/
 assets/models/
+assets/oft/
 assets/cuda121/
 assets/conda_docker_exact_v1/export/environment.tar.gz
 data/raw/
@@ -18,3 +19,9 @@ outputs/engine/*.log
 outputs/validation/*.log
 !outputs/engine/tests.log
 !outputs/validation/tests.log
+
+# Per-machine configuration created when building the additional Object tasks
+outputs/object_pick_place_tasks/runtime_config/
+outputs/object_pick_place_tasks/unused_datasets/
+outputs/object_pick_place_goal_validation/runtime_config/
+outputs/object_pick_place_goal_validation/unused_datasets/

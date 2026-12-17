@@ -1,7 +1,7 @@
 [project]
 name = "vladecoy-openvla"
 version = "1.0.0"
-description = "Auditable OpenVLA results and reproduction on four LIBERO suites"
+description = "Auditable OpenVLA and OpenVLA-OFT evaluations on four LIBERO suites"
 requires-python = ">=3.10"
 dependencies = []
 

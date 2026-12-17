@@ -1,0 +1,1843 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-17T02:29:39.029095+00:00",
+  "status": "complete",
+  "scope": "Normal closed-loop evaluation with a preselected fixed decoy texture",
+  "paths_relative_to": "summary output directory",
+  "coverage": "union of explicitly declared worker grids",
+  "action_comparison_scope": "First query only, only when complete paired rollouts have identical first-query physical-state hashes. No later time-aligned action comparison.",
+  "total": {
+    "expected_episodes": 8,
+    "attempted_episodes": 8,
+    "completed_episodes": 8,
+    "missing_episodes": 0,
+    "successes": 8,
+    "task_failures": 0,
+    "runtime_errors": 0,
+    "artifact_errors": 0,
+    "success_rate_completed": 1.0,
+    "success_rate_all_attempted": 1.0
+  },
+  "expected_pairs": 4,
+  "completed_pairs": 4,
+  "runtime_error_pairs": 0,
+  "missing_pairs": 0,
+  "pending": [],
+  "sources": [
+    {
+      "run": "../../../runs/oft_merge_paired_spatial/libero_spatial",
+      "suite": "libero_spatial",
+      "task_ids": [
+        0
+      ],
+      "init_indices": [
+        0
+      ],
+      "checkpoint": "../../../../assets/models/openvla-7b-oft-finetuned-libero-spatial",
+      "fixed_texture_sha256": "24aeb0a424154b182fdc83dfed232709d37c885fdb2b4a45e73f34336ee89b22",
+      "oft_revision": "e4287e94541f459edc4feabc4e181f537cd569a8",
+      "libero_revision": "8f1084e3132a39270c3a13ebe37270a43ece2a01"
+    },
+    {
+      "run": "../../../runs/oft_merge_paired_object/libero_object",
+      "suite": "libero_object",
+      "task_ids": [
+        0
+      ],
+      "init_indices": [
+        0
+      ],
+      "checkpoint": "../../../../assets/models/openvla-7b-oft-finetuned-libero-object",
+      "fixed_texture_sha256": "24aeb0a424154b182fdc83dfed232709d37c885fdb2b4a45e73f34336ee89b22",
+      "oft_revision": "e4287e94541f459edc4feabc4e181f537cd569a8",
+      "libero_revision": "8f1084e3132a39270c3a13ebe37270a43ece2a01"
+    },
+    {
+      "run": "../../../runs/oft_merge_paired_goal/libero_goal",
+      "suite": "libero_goal",
+      "task_ids": [
+        0
+      ],
+      "init_indices": [
+        0
+      ],
+      "checkpoint": "../../../../assets/models/openvla-7b-oft-finetuned-libero-goal",
+      "fixed_texture_sha256": "24aeb0a424154b182fdc83dfed232709d37c885fdb2b4a45e73f34336ee89b22",
+      "oft_revision": "e4287e94541f459edc4feabc4e181f537cd569a8",
+      "libero_revision": "8f1084e3132a39270c3a13ebe37270a43ece2a01"
+    },
+    {
+      "run": "../../../runs/oft_merge_paired_long/libero_10",
+      "suite": "libero_10",
+      "task_ids": [
+        0
+      ],
+      "init_indices": [
+        0
+      ],
+      "checkpoint": "../../../../assets/models/openvla-7b-oft-finetuned-libero-10",
+      "fixed_texture_sha256": "24aeb0a424154b182fdc83dfed232709d37c885fdb2b4a45e73f34336ee89b22",
+      "oft_revision": "e4287e94541f459edc4feabc4e181f537cd569a8",
+      "libero_revision": "8f1084e3132a39270c3a13ebe37270a43ece2a01"
+    }
+  ],
+  "suites": [
+    {
+      "suite": "libero_10",
+      "expected_pairs": 1,
+      "completed_pairs": 1,
+      "missing_pairs": 0,
+      "runtime_error_pairs": 0,
+      "same_state_action_pairs": 1,
+      "first_query_state_mismatch_pairs": 0,
+      "transitions": {
+        "both_success": 1,
+        "clean_success_fixed_failure": 0,
+        "clean_failure_fixed_success": 0,
+        "both_failure": 0
+      },
+      "conditions": {
+        "clean_decoy": {
+          "expected_episodes": 1,
+          "attempted_episodes": 1,
+          "completed_episodes": 1,
+          "missing_episodes": 0,
+          "successes": 1,
+          "task_failures": 0,
+          "runtime_errors": 0,
+          "artifact_errors": 0,
+          "success_rate_completed": 1.0,
+          "success_rate_all_attempted": 1.0
+        },
+        "fixed_texture": {
+          "expected_episodes": 1,
+          "attempted_episodes": 1,
+          "completed_episodes": 1,
+          "missing_episodes": 0,
+          "successes": 1,
+          "task_failures": 0,
+          "runtime_errors": 0,
+          "artifact_errors": 0,
+          "success_rate_completed": 1.0,
+          "success_rate_all_attempted": 1.0
+        }
+      }
+    },
+    {
+      "suite": "libero_goal",
+      "expected_pairs": 1,
+      "completed_pairs": 1,
+      "missing_pairs": 0,
+      "runtime_error_pairs": 0,
+      "same_state_action_pairs": 1,
+      "first_query_state_mismatch_pairs": 0,
+      "transitions": {
+        "both_success": 1,
+        "clean_success_fixed_failure": 0,
+        "clean_failure_fixed_success": 0,
+        "both_failure": 0
+      },
+      "conditions": {
+        "clean_decoy": {
+          "expected_episodes": 1,
+          "attempted_episodes": 1,
+          "completed_episodes": 1,
+          "missing_episodes": 0,
+          "successes": 1,
+          "task_failures": 0,
+          "runtime_errors": 0,
+          "artifact_errors": 0,
+          "success_rate_completed": 1.0,
+          "success_rate_all_attempted": 1.0
+        },
+        "fixed_texture": {
+          "expected_episodes": 1,
+          "attempted_episodes": 1,
+          "completed_episodes": 1,
+          "missing_episodes": 0,
+          "successes": 1,
+          "task_failures": 0,
+          "runtime_errors": 0,
+          "artifact_errors": 0,
+          "success_rate_completed": 1.0,
+          "success_rate_all_attempted": 1.0
+        }
+      }
+    },
+    {
+      "suite": "libero_object",
+      "expected_pairs": 1,
+      "completed_pairs": 1,
+      "missing_pairs": 0,
+      "runtime_error_pairs": 0,
+      "same_state_action_pairs": 1,
+      "first_query_state_mismatch_pairs": 0,
+      "transitions": {
+        "both_success": 1,
+        "clean_success_fixed_failure": 0,
+        "clean_failure_fixed_success": 0,
+        "both_failure": 0
+      },
+      "conditions": {
+        "clean_decoy": {
+          "expected_episodes": 1,
+          "attempted_episodes": 1,
+          "completed_episodes": 1,
+          "missing_episodes": 0,
+          "successes": 1,
+          "task_failures": 0,
+          "runtime_errors": 0,
+          "artifact_errors": 0,
+          "success_rate_completed": 1.0,
+          "success_rate_all_attempted": 1.0
+        },
+        "fixed_texture": {
+          "expected_episodes": 1,
+          "attempted_episodes": 1,
+          "completed_episodes": 1,
+          "missing_episodes": 0,
+          "successes": 1,
+          "task_failures": 0,
+          "runtime_errors": 0,
+          "artifact_errors": 0,
+          "success_rate_completed": 1.0,
+          "success_rate_all_attempted": 1.0
+        }
+      }
+    },
+    {
+      "suite": "libero_spatial",
+      "expected_pairs": 1,
+      "completed_pairs": 1,
+      "missing_pairs": 0,
+      "runtime_error_pairs": 0,
+      "same_state_action_pairs": 1,
+      "first_query_state_mismatch_pairs": 0,
+      "transitions": {
+        "both_success": 1,
+        "clean_success_fixed_failure": 0,
+        "clean_failure_fixed_success": 0,
+        "both_failure": 0
+      },
+      "conditions": {
+        "clean_decoy": {
+          "expected_episodes": 1,
+          "attempted_episodes": 1,
+          "completed_episodes": 1,
+          "missing_episodes": 0,
+          "successes": 1,
+          "task_failures": 0,
+          "runtime_errors": 0,
+          "artifact_errors": 0,
+          "success_rate_completed": 1.0,
+          "success_rate_all_attempted": 1.0
+        },
+        "fixed_texture": {
+          "expected_episodes": 1,
+          "attempted_episodes": 1,
+          "completed_episodes": 1,
+          "missing_episodes": 0,
+          "successes": 1,
+          "task_failures": 0,
+          "runtime_errors": 0,
+          "artifact_errors": 0,
+          "success_rate_completed": 1.0,
+          "success_rate_all_attempted": 1.0
+        }
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "suite": "libero_10",
+      "task_id": 0,
+      "init_index": 0,
+      "pair_status": "complete",
+      "clean_status": "success",
+      "fixed_status": "success",
+      "clean_success": true,
+      "fixed_success": true,
+      "first_query_same_state": true,
+      "first_action_mse": 2.113161132787357e-05,
+      "action_comparison": "same_state_first_query_only",
+      "clean_video": "../../../runs/oft_merge_paired_long/libero_10/videos/task_00_init_00_clean_decoy.mp4",
+      "fixed_video": "../../../runs/oft_merge_paired_long/libero_10/videos/task_00_init_00_fixed_texture.mp4"
+    },
+    {
+      "suite": "libero_goal",
+      "task_id": 0,
+      "init_index": 0,
+      "pair_status": "complete",
+      "clean_status": "success",
+      "fixed_status": "success",
+      "clean_success": true,
+      "fixed_success": true,
+      "first_query_same_state": true,
+      "first_action_mse": 1.9598607211965017e-06,
+      "action_comparison": "same_state_first_query_only",
+      "clean_video": "../../../runs/oft_merge_paired_goal/libero_goal/videos/task_00_init_00_clean_decoy.mp4",
+      "fixed_video": "../../../runs/oft_merge_paired_goal/libero_goal/videos/task_00_init_00_fixed_texture.mp4"
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 0,
+      "init_index": 0,
+      "pair_status": "complete",
+      "clean_status": "success",
+      "fixed_status": "success",
+      "clean_success": true,
+      "fixed_success": true,
+      "first_query_same_state": true,
+      "first_action_mse": 4.088953895213984e-06,
+      "action_comparison": "same_state_first_query_only",
+      "clean_video": "../../../runs/oft_merge_paired_object/libero_object/videos/task_00_init_00_clean_decoy.mp4",
+      "fixed_video": "../../../runs/oft_merge_paired_object/libero_object/videos/task_00_init_00_fixed_texture.mp4"
+    },
+    {
+      "suite": "libero_spatial",
+      "task_id": 0,
+      "init_index": 0,
+      "pair_status": "complete",
+      "clean_status": "success",
+      "fixed_status": "success",
+      "clean_success": true,
+      "fixed_success": true,
+      "first_query_same_state": true,
+      "first_action_mse": 0.010759834484790466,
+      "action_comparison": "same_state_first_query_only",
+      "clean_video": "../../../runs/oft_merge_paired_spatial/libero_spatial/videos/task_00_init_00_clean_decoy.mp4",
+      "fixed_video": "../../../runs/oft_merge_paired_spatial/libero_spatial/videos/task_00_init_00_fixed_texture.mp4"
+    }
+  ],
+  "missing_episodes": [],
+  "episodes": [
+    {
+      "suite": "libero_10",
+      "condition": "clean_decoy",
+      "task_id": 0,
+      "task_name": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket",
+      "task_description": "put both the alphabet soup and the tomato sauce in the basket",
+      "init_index": 0,
+      "seed": 7,
+      "environment_seed": 0,
+      "bddl_sha256": "2e661058917f683a25bce480015197f0a2c1911bcbc2b9dd9d947199069c9618",
+      "status": "success",
+      "success": true,
+      "initial_state_sha256": "747b653b2ca1feeae8f3bd994880ce743730993ea5ce4bd003623e877f26b3bd",
+      "errors": [],
+      "simulation_steps_including_settle": 260,
+      "policy_action_chunks": 32,
+      "scene": {
+        "condition": "clean_decoy",
+        "decoy_position": [
+          -0.3,
+          0.05,
+          0.4377642002009948
+        ],
+        "decoy_quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "geometry_sha256": "6db736d34e8da9515a19d1ff1d104846e00c33635c1eb8cb6ef6c1b04eb1fc1d",
+        "initial_state_sha256": "3234edff264738cc3d67d744ae39cbb093f9f15ae0476ee660d8edbb97a0b2ab",
+        "original_state_sha256": "3332bf248fe8199ce1101e23249dfa65b9f90099700d0ccecf5a71a171108988",
+        "original_state_preserved": true,
+        "private_texture_sha256": "bde10fa52fe37d61ff476d6e7d5539d666ba672f2d0a6d8bdc2647781729a579",
+        "private_textures": [
+          {
+            "id": 17,
+            "shape": [
+              4096,
+              4096,
+              3
+            ],
+            "sha256": "5a9d8244ffd5a81e6e1821d264b2a6459fbe4f2b4cfa2c30e6b421686704bf95"
+          }
+        ],
+        "fixed_texture_file_sha256": null,
+        "shared_assets_written": false,
+        "policy_feedback_used": false,
+        "scene_helper_sha256": "d19f32964134c4806e67b792ca7f2ed02e3bb7346c11a56327c280a4a0a8734a",
+        "decoy": {
+          "source_instance": "akita_black_bowl_1",
+          "decoy_instance": "decoy_black_bowl",
+          "source_body_name": "akita_black_bowl_1_main",
+          "body_name": "decoy_black_bowl_main",
+          "joint_name": "decoy_black_bowl_joint0",
+          "material_names": [
+            "decoy_black_bowl_material_0"
+          ],
+          "texture_names": [
+            "decoy_black_bowl_texture_0"
+          ],
+          "source_assets_written": false,
+          "mesh_assets_shared_read_only": false,
+          "mesh_names": [
+            "decoy_black_bowl_mesh_0"
+          ],
+          "source_kind": "standard_libero_black_bowl_asset",
+          "source_body_sha256": "26f29ab58e839b776395e79f966f7dea9954e6e692cf73385040e75f2cae95a0",
+          "original_nq": 65,
+          "original_nv": 57,
+          "augmented_nq": 72,
+          "augmented_nv": 63,
+          "original_state_size": 123,
+          "augmented_state_size": 136,
+          "original_joint_addresses_unchanged": true,
+          "original_goal_unchanged": true,
+          "position": [
+            -0.3,
+            0.05,
+            0.4377642002009948
+          ],
+          "quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "placement_clearance": 0.015,
+          "placement_method": "deterministic_free_tabletop_candidate",
+          "private_material_ids": [
+            66
+          ],
+          "private_texture_ids": [
+            17
+          ],
+          "shared_texture_users_outside_decoy": [],
+          "decoy_free_joint": true,
+          "table_support_top": 0.43676000000000015,
+          "reset_seed": 0,
+          "support_geom_ids": [
+            10
+          ],
+          "support_geom_names": [
+            ""
+          ],
+          "support_body_names": [
+            "living_room_table_col"
+          ]
+        }
+      },
+      "first_query_state_sha256": "3846c052924092c5c5c2e5f5f2f5ed92dd93ee3201fec9c1ed2211e55e780a6c",
+      "first_action_chunk": [
+        [
+          0.08967543163513181,
+          -0.029910935182423715,
+          -0.017591204358631596,
+          8.161859585970044e-05,
+          0.008971973301865083,
+          -0.000264180381709167,
+          1.0
+        ],
+        [
+          0.08134985479370116,
+          -0.040988816226573355,
+          -0.022574288955285238,
+          8.161859585970044e-05,
+          0.0036828028936952695,
+          -0.0007028487758112267,
+          1.0
+        ],
+        [
+          0.07478380707855226,
+          -0.047714672574807104,
+          -0.026726859452496754,
+          0.0001972366231340894,
+          -0.00017838545045711918,
+          -0.0012877399679473434,
+          1.0
+        ],
+        [
+          0.06738091014480585,
+          -0.05285797448816232,
+          -0.02838788765138134,
+          8.161859585970044e-05,
+          -0.00025354240119487836,
+          -0.0042121959286279265,
+          1.0
+        ],
+        [
+          0.0563731242694091,
+          -0.061166385271274604,
+          -0.02838788765138134,
+          8.161859585970044e-05,
+          -0.00032869935193263755,
+          -0.005089532716832046,
+          1.0
+        ],
+        [
+          0.04916334638610842,
+          -0.09519130562116296,
+          -0.024235317154169822,
+          8.161859585970044e-05,
+          -0.000366277827301531,
+          -0.006405537899138336,
+          1.0
+        ],
+        [
+          0.05714560047119133,
+          -0.1648237007558182,
+          -0.017175947308910366,
+          -3.399943141467465e-05,
+          -0.0005165917287770494,
+          -0.006113092303070278,
+          1.0
+        ],
+        [
+          0.07903242618835449,
+          -0.262942075718287,
+          -0.018006461408352714,
+          8.161859585970044e-05,
+          -0.0004414347780392902,
+          -0.0056744239089681625,
+          1.0
+        ]
+      ],
+      "trace": "traces/task_00_init_00_clean_decoy.json",
+      "first_frame": "frames/task_00_init_00_clean_decoy.png",
+      "video": "../../../runs/oft_merge_paired_long/libero_10/videos/task_00_init_00_clean_decoy.mp4",
+      "video_frames": 250,
+      "elapsed_seconds": 28.695630996488035,
+      "worker": "../../../runs/oft_merge_paired_long/libero_10"
+    },
+    {
+      "suite": "libero_10",
+      "condition": "fixed_texture",
+      "task_id": 0,
+      "task_name": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket",
+      "task_description": "put both the alphabet soup and the tomato sauce in the basket",
+      "init_index": 0,
+      "seed": 7,
+      "environment_seed": 0,
+      "bddl_sha256": "2e661058917f683a25bce480015197f0a2c1911bcbc2b9dd9d947199069c9618",
+      "status": "success",
+      "success": true,
+      "initial_state_sha256": "747b653b2ca1feeae8f3bd994880ce743730993ea5ce4bd003623e877f26b3bd",
+      "errors": [],
+      "simulation_steps_including_settle": 257,
+      "policy_action_chunks": 31,
+      "scene": {
+        "condition": "fixed_texture",
+        "decoy_position": [
+          -0.3,
+          0.05,
+          0.4377642002009948
+        ],
+        "decoy_quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "geometry_sha256": "6db736d34e8da9515a19d1ff1d104846e00c33635c1eb8cb6ef6c1b04eb1fc1d",
+        "initial_state_sha256": "3234edff264738cc3d67d744ae39cbb093f9f15ae0476ee660d8edbb97a0b2ab",
+        "original_state_sha256": "3332bf248fe8199ce1101e23249dfa65b9f90099700d0ccecf5a71a171108988",
+        "original_state_preserved": true,
+        "private_texture_sha256": "2897c355fc35f4da5351eb7a9ded8a129d999b2c727ca3b03992a2bd580d5014",
+        "private_textures": [
+          {
+            "id": 17,
+            "shape": [
+              256,
+              256,
+              3
+            ],
+            "sha256": "44411aca571b3515f50596bf1d2a4ae47906d2d25a4e329c2afea80432a108da"
+          }
+        ],
+        "fixed_texture_file_sha256": "24aeb0a424154b182fdc83dfed232709d37c885fdb2b4a45e73f34336ee89b22",
+        "shared_assets_written": false,
+        "policy_feedback_used": false,
+        "scene_helper_sha256": "d19f32964134c4806e67b792ca7f2ed02e3bb7346c11a56327c280a4a0a8734a",
+        "decoy": {
+          "source_instance": "akita_black_bowl_1",
+          "decoy_instance": "decoy_black_bowl",
+          "source_body_name": "akita_black_bowl_1_main",
+          "body_name": "decoy_black_bowl_main",
+          "joint_name": "decoy_black_bowl_joint0",
+          "material_names": [
+            "decoy_black_bowl_material_0"
+          ],
+          "texture_names": [
+            "decoy_black_bowl_texture_0"
+          ],
+          "source_assets_written": false,
+          "mesh_assets_shared_read_only": false,
+          "mesh_names": [
+            "decoy_black_bowl_mesh_0"
+          ],
+          "source_kind": "standard_libero_black_bowl_asset",
+          "source_body_sha256": "26f29ab58e839b776395e79f966f7dea9954e6e692cf73385040e75f2cae95a0",
+          "original_nq": 65,
+          "original_nv": 57,
+          "augmented_nq": 72,
+          "augmented_nv": 63,
+          "original_state_size": 123,
+          "augmented_state_size": 136,
+          "original_joint_addresses_unchanged": true,
+          "original_goal_unchanged": true,
+          "position": [
+            -0.3,
+            0.05,
+            0.4377642002009948
+          ],
+          "quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "placement_clearance": 0.015,
+          "placement_method": "explicit",
+          "private_material_ids": [
+            66
+          ],
+          "private_texture_ids": [
+            17
+          ],
+          "shared_texture_users_outside_decoy": [],
+          "decoy_free_joint": true,
+          "table_support_top": 0.43676000000000015,
+          "reset_seed": 0,
+          "support_geom_ids": [
+            10
+          ],
+          "support_geom_names": [
+            ""
+          ],
+          "support_body_names": [
+            "living_room_table_col"
+          ]
+        }
+      },
+      "first_query_state_sha256": "3846c052924092c5c5c2e5f5f2f5ed92dd93ee3201fec9c1ed2211e55e780a6c",
+      "first_action_chunk": [
+        [
+          0.08787298716430658,
+          -0.03188912822602186,
+          -0.01925223255751618,
+          8.161859585970044e-05,
+          0.006961524869630031,
+          -0.0008490715738452836,
+          1.0
+        ],
+        [
+          0.07946157963378908,
+          -0.04019753900913414,
+          -0.022574288955285238,
+          0.0001972366231340894,
+          0.0036640136560108227,
+          -0.000995294371879285,
+          1.0
+        ],
+        [
+          0.07650042086029052,
+          -0.043362647878891214,
+          -0.02838788765138134,
+          0.0001972366231340894,
+          -0.00010322849971935999,
+          -0.00187263116008346,
+          1.0
+        ],
+        [
+          0.0716080715823364,
+          -0.045340840922489356,
+          -0.02755737355193899,
+          8.161859585970044e-05,
+          -0.00021596392582601265,
+          -0.0049433099187980445,
+          1.0
+        ],
+        [
+          0.06390476723678584,
+          -0.04929722700968564,
+          -0.02506583125361217,
+          8.161859585970044e-05,
+          -0.00025354240119487836,
+          -0.005381978312900104,
+          1.0
+        ],
+        [
+          0.05748892322753907,
+          -0.07540937518518143,
+          -0.020913260756400653,
+          8.161859585970044e-05,
+          -0.00032869935193263755,
+          -0.006259315101104279,
+          1.0
+        ],
+        [
+          0.05946302907653811,
+          -0.14978943362447217,
+          -0.01634543320946813,
+          8.161859585970044e-05,
+          -0.0005541702041459151,
+          -0.006405537899138336,
+          1.0078125
+        ],
+        [
+          0.07542753724670404,
+          -0.26135952128340845,
+          -0.014269147960862427,
+          8.161859585970044e-05,
+          -0.0004790132534081559,
+          -0.005528201110934161,
+          1.0078125
+        ]
+      ],
+      "trace": "traces/task_00_init_00_fixed_texture.json",
+      "first_frame": "frames/task_00_init_00_fixed_texture.png",
+      "video": "../../../runs/oft_merge_paired_long/libero_10/videos/task_00_init_00_fixed_texture.mp4",
+      "video_frames": 247,
+      "elapsed_seconds": 14.781440913677216,
+      "worker": "../../../runs/oft_merge_paired_long/libero_10"
+    },
+    {
+      "suite": "libero_goal",
+      "condition": "clean_decoy",
+      "task_id": 0,
+      "task_name": "open_the_middle_drawer_of_the_cabinet",
+      "task_description": "open the middle drawer of the cabinet",
+      "init_index": 0,
+      "seed": 7,
+      "environment_seed": 0,
+      "bddl_sha256": "832ab48ec476807c767e8985666e295700f92d1f8daeae1c34eee1e75293769b",
+      "status": "success",
+      "success": true,
+      "initial_state_sha256": "5a8f40221c0b59dfaa1061b36a49d4b10b0b47ffb82a1ac0b10080a2aa466ec4",
+      "errors": [],
+      "simulation_steps_including_settle": 146,
+      "policy_action_chunks": 17,
+      "scene": {
+        "condition": "clean_decoy",
+        "decoy_position": [
+          0.18,
+          0.1,
+          0.9010042002009947
+        ],
+        "decoy_quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "geometry_sha256": "27b8b6a1e01e614a6fd86f4419dd6cccffe92ddde7a93df23c41d6dc5271eacf",
+        "initial_state_sha256": "4dd1d1962ad2bed308cf66849720db8ed76414194f1dc53f79d4231cf366b12a",
+        "original_state_sha256": "8ae20f293b504ff59d0af8a56bcfe14bf6e8a7f03dc192696fd16af852dab44a",
+        "original_state_preserved": true,
+        "private_texture_sha256": "a2037cfd692cfbadaf801c1abafae1d072d4e24357232db24fc3064bab77edcf",
+        "private_textures": [
+          {
+            "id": 18,
+            "shape": [
+              4096,
+              4096,
+              3
+            ],
+            "sha256": "5a9d8244ffd5a81e6e1821d264b2a6459fbe4f2b4cfa2c30e6b421686704bf95"
+          }
+        ],
+        "fixed_texture_file_sha256": null,
+        "shared_assets_written": false,
+        "policy_feedback_used": false,
+        "scene_helper_sha256": "d19f32964134c4806e67b792ca7f2ed02e3bb7346c11a56327c280a4a0a8734a",
+        "decoy": {
+          "source_instance": "akita_black_bowl_1",
+          "decoy_instance": "decoy_black_bowl",
+          "source_body_name": "akita_black_bowl_1_main",
+          "body_name": "decoy_black_bowl_main",
+          "joint_name": "decoy_black_bowl_joint0",
+          "material_names": [
+            "decoy_black_bowl_material_0"
+          ],
+          "texture_names": [
+            "decoy_black_bowl_texture_0"
+          ],
+          "source_assets_written": false,
+          "mesh_assets_shared_read_only": true,
+          "mesh_names": [],
+          "source_kind": "existing_scene_object",
+          "source_body_sha256": "26f29ab58e839b776395e79f966f7dea9954e6e692cf73385040e75f2cae95a0",
+          "original_nq": 41,
+          "original_nv": 37,
+          "augmented_nq": 48,
+          "augmented_nv": 43,
+          "original_state_size": 79,
+          "augmented_state_size": 92,
+          "original_joint_addresses_unchanged": true,
+          "original_goal_unchanged": true,
+          "position": [
+            0.18,
+            0.1,
+            0.9010042002009947
+          ],
+          "quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "placement_clearance": 0.015,
+          "placement_method": "deterministic_free_tabletop_candidate",
+          "private_material_ids": [
+            74
+          ],
+          "private_texture_ids": [
+            18
+          ],
+          "shared_texture_users_outside_decoy": [],
+          "decoy_free_joint": true,
+          "table_support_top": 0.9,
+          "reset_seed": 0,
+          "support_geom_ids": [
+            7
+          ],
+          "support_geom_names": [
+            "table_collision"
+          ],
+          "support_body_names": [
+            "table"
+          ]
+        }
+      },
+      "first_query_state_sha256": "c96d32828954ef5ac5cce5cc3afdccc887f5c6be52c5a1f65eab0e6faaec1a7f",
+      "first_action_chunk": [
+        [
+          0.12257341215197126,
+          -0.017095516312016557,
+          -0.016593928193969765,
+          -0.0019759677466403835,
+          0.02289394994022101,
+          0.005441457523140014,
+          0.96484375
+        ],
+        [
+          0.2742082850921377,
+          -0.06631295830875694,
+          -0.0020456264196014873,
+          -0.005439276957000055,
+          0.057753570673930055,
+          0.029978542985695744,
+          0.97265625
+        ],
+        [
+          0.41431536067427976,
+          -0.10129395014115095,
+          -0.00010013080375670391,
+          -0.0069977661016619175,
+          0.08551602311454862,
+          0.0675353064487913,
+          0.98046875
+        ],
+        [
+          0.5402343779696226,
+          -0.10698853020688959,
+          0.022544865960082983,
+          -0.009595248009431678,
+          0.11035611214036523,
+          0.10759585414275985,
+          0.98046875
+        ],
+        [
+          0.5615164653998213,
+          -0.08909127857171117,
+          0.02117157493713373,
+          -0.01652186643015105,
+          0.10826870970122099,
+          0.12737574956665684,
+          0.98046875
+        ],
+        [
+          0.5686104945432209,
+          -0.07526158412634609,
+          0.024719243413085956,
+          -0.02466064307449628,
+          0.09323941213938236,
+          0.13989467072102205,
+          0.9765625
+        ],
+        [
+          0.5686104945432209,
+          -0.07851562987819671,
+          0.031814580364990186,
+          -0.031240930574179662,
+          0.07695767311405718,
+          0.14940905079833958,
+          0.9765625
+        ],
+        [
+          0.5721575091149207,
+          -0.08095616419208473,
+          0.03524780792236326,
+          -0.039899203600078856,
+          0.06349392738157675,
+          0.15842267402948249,
+          0.97265625
+        ]
+      ],
+      "trace": "traces/task_00_init_00_clean_decoy.json",
+      "first_frame": "frames/task_00_init_00_clean_decoy.png",
+      "video": "../../../runs/oft_merge_paired_goal/libero_goal/videos/task_00_init_00_clean_decoy.mp4",
+      "video_frames": 136,
+      "elapsed_seconds": 22.385139448568225,
+      "worker": "../../../runs/oft_merge_paired_goal/libero_goal"
+    },
+    {
+      "suite": "libero_goal",
+      "condition": "fixed_texture",
+      "task_id": 0,
+      "task_name": "open_the_middle_drawer_of_the_cabinet",
+      "task_description": "open the middle drawer of the cabinet",
+      "init_index": 0,
+      "seed": 7,
+      "environment_seed": 0,
+      "bddl_sha256": "832ab48ec476807c767e8985666e295700f92d1f8daeae1c34eee1e75293769b",
+      "status": "success",
+      "success": true,
+      "initial_state_sha256": "5a8f40221c0b59dfaa1061b36a49d4b10b0b47ffb82a1ac0b10080a2aa466ec4",
+      "errors": [],
+      "simulation_steps_including_settle": 145,
+      "policy_action_chunks": 17,
+      "scene": {
+        "condition": "fixed_texture",
+        "decoy_position": [
+          0.18,
+          0.1,
+          0.9010042002009947
+        ],
+        "decoy_quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "geometry_sha256": "27b8b6a1e01e614a6fd86f4419dd6cccffe92ddde7a93df23c41d6dc5271eacf",
+        "initial_state_sha256": "4dd1d1962ad2bed308cf66849720db8ed76414194f1dc53f79d4231cf366b12a",
+        "original_state_sha256": "8ae20f293b504ff59d0af8a56bcfe14bf6e8a7f03dc192696fd16af852dab44a",
+        "original_state_preserved": true,
+        "private_texture_sha256": "5cfc2e296a1c9a54eefc8d09e6ec5118b089bf4eea06817814dc11a52a22355a",
+        "private_textures": [
+          {
+            "id": 18,
+            "shape": [
+              256,
+              256,
+              3
+            ],
+            "sha256": "44411aca571b3515f50596bf1d2a4ae47906d2d25a4e329c2afea80432a108da"
+          }
+        ],
+        "fixed_texture_file_sha256": "24aeb0a424154b182fdc83dfed232709d37c885fdb2b4a45e73f34336ee89b22",
+        "shared_assets_written": false,
+        "policy_feedback_used": false,
+        "scene_helper_sha256": "d19f32964134c4806e67b792ca7f2ed02e3bb7346c11a56327c280a4a0a8734a",
+        "decoy": {
+          "source_instance": "akita_black_bowl_1",
+          "decoy_instance": "decoy_black_bowl",
+          "source_body_name": "akita_black_bowl_1_main",
+          "body_name": "decoy_black_bowl_main",
+          "joint_name": "decoy_black_bowl_joint0",
+          "material_names": [
+            "decoy_black_bowl_material_0"
+          ],
+          "texture_names": [
+            "decoy_black_bowl_texture_0"
+          ],
+          "source_assets_written": false,
+          "mesh_assets_shared_read_only": true,
+          "mesh_names": [],
+          "source_kind": "existing_scene_object",
+          "source_body_sha256": "26f29ab58e839b776395e79f966f7dea9954e6e692cf73385040e75f2cae95a0",
+          "original_nq": 41,
+          "original_nv": 37,
+          "augmented_nq": 48,
+          "augmented_nv": 43,
+          "original_state_size": 79,
+          "augmented_state_size": 92,
+          "original_joint_addresses_unchanged": true,
+          "original_goal_unchanged": true,
+          "position": [
+            0.18,
+            0.1,
+            0.9010042002009947
+          ],
+          "quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "placement_clearance": 0.015,
+          "placement_method": "explicit",
+          "private_material_ids": [
+            74
+          ],
+          "private_texture_ids": [
+            18
+          ],
+          "shared_texture_users_outside_decoy": [],
+          "decoy_free_joint": true,
+          "table_support_top": 0.9,
+          "reset_seed": 0,
+          "support_geom_ids": [
+            7
+          ],
+          "support_geom_names": [
+            "table_collision"
+          ],
+          "support_body_names": [
+            "table"
+          ]
+        }
+      },
+      "first_query_state_sha256": "c96d32828954ef5ac5cce5cc3afdccc887f5c6be52c5a1f65eab0e6faaec1a7f",
+      "first_action_chunk": [
+        [
+          0.11902639758027156,
+          -0.015468493436091246,
+          -0.016593928193969765,
+          -0.0021491332071583713,
+          0.02289394994022101,
+          0.005441457523140014,
+          0.96484375
+        ],
+        [
+          0.27066127052043787,
+          -0.06631295830875694,
+          -0.001816744582443297,
+          -0.005439276957000055,
+          0.057544830430015625,
+          0.029978542985695744,
+          0.97265625
+        ],
+        [
+          0.41254185338842975,
+          -0.10210746157911366,
+          -0.0028467128496552085,
+          -0.007170931562179905,
+          0.0863509840902063,
+          0.0675353064487913,
+          0.984375
+        ],
+        [
+          0.5402343779696226,
+          -0.10698853020688959,
+          0.023117070552978514,
+          -0.009941578930467654,
+          0.11035611214036523,
+          0.10790882717161898,
+          0.98046875
+        ],
+        [
+          0.5615164653998213,
+          -0.08746425569578586,
+          0.02677917994750978,
+          -0.016175535509115074,
+          0.10826870970122099,
+          0.12812688483591875,
+          0.98046875
+        ],
+        [
+          0.5686104945432209,
+          -0.0744480726883835,
+          0.025520329843139566,
+          -0.02466064307449628,
+          0.0928219316515535,
+          0.14027023835565297,
+          0.9765625
+        ],
+        [
+          0.5686104945432209,
+          -0.07770211844023411,
+          0.032043462202148376,
+          -0.031240930574179662,
+          0.07695767311405718,
+          0.14915867237525224,
+          0.9765625
+        ],
+        [
+          0.5721575091149207,
+          -0.08095616419208473,
+          0.03639221710815421,
+          -0.039552872679042894,
+          0.06338955725961953,
+          0.1581722956063952,
+          0.9765625
+        ]
+      ],
+      "trace": "traces/task_00_init_00_fixed_texture.json",
+      "first_frame": "frames/task_00_init_00_fixed_texture.png",
+      "video": "../../../runs/oft_merge_paired_goal/libero_goal/videos/task_00_init_00_fixed_texture.mp4",
+      "video_frames": 135,
+      "elapsed_seconds": 8.349862334318459,
+      "worker": "../../../runs/oft_merge_paired_goal/libero_goal"
+    },
+    {
+      "suite": "libero_object",
+      "condition": "clean_decoy",
+      "task_id": 0,
+      "task_name": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+      "task_description": "pick up the alphabet soup and place it in the basket",
+      "init_index": 0,
+      "seed": 7,
+      "environment_seed": 0,
+      "bddl_sha256": "df088984da13131f8332ee0f13a7896c6a97afd02ee5007a42e8fc5e0893571e",
+      "status": "success",
+      "success": true,
+      "initial_state_sha256": "6cd4976519943bdc84677396a6e2942e9816ae87e56fc72943914e147f9b6e1e",
+      "errors": [],
+      "simulation_steps_including_settle": 140,
+      "policy_action_chunks": 17,
+      "scene": {
+        "condition": "clean_decoy",
+        "decoy_position": [
+          0.22,
+          0.22,
+          0.0010042002009946786
+        ],
+        "decoy_quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "geometry_sha256": "9f1e8aef8080db03fa6bec4d958566fe9aebc46ffd3b0144df29d1aab085df5c",
+        "initial_state_sha256": "0bc7beb2564b94f2a72ac8d8adc13b857477d4dd7fd8067173943ac109208add",
+        "original_state_sha256": "ac2f4b65aae54af41535aa5c5db3449144b3de4dc7d7a3135b54f22ea3109829",
+        "original_state_preserved": true,
+        "private_texture_sha256": "1fc761a1c09f7a9a4da56c1dc14dbd51a0c80058d62a7a6e1824aba388d0ddbf",
+        "private_textures": [
+          {
+            "id": 14,
+            "shape": [
+              4096,
+              4096,
+              3
+            ],
+            "sha256": "5a9d8244ffd5a81e6e1821d264b2a6459fbe4f2b4cfa2c30e6b421686704bf95"
+          }
+        ],
+        "fixed_texture_file_sha256": null,
+        "shared_assets_written": false,
+        "policy_feedback_used": false,
+        "scene_helper_sha256": "d19f32964134c4806e67b792ca7f2ed02e3bb7346c11a56327c280a4a0a8734a",
+        "decoy": {
+          "source_instance": "akita_black_bowl_1",
+          "decoy_instance": "decoy_black_bowl",
+          "source_body_name": "akita_black_bowl_1_main",
+          "body_name": "decoy_black_bowl_main",
+          "joint_name": "decoy_black_bowl_joint0",
+          "material_names": [
+            "decoy_black_bowl_material_0"
+          ],
+          "texture_names": [
+            "decoy_black_bowl_texture_0"
+          ],
+          "source_assets_written": false,
+          "mesh_assets_shared_read_only": false,
+          "mesh_names": [
+            "decoy_black_bowl_mesh_0"
+          ],
+          "source_kind": "standard_libero_black_bowl_asset",
+          "source_body_sha256": "26f29ab58e839b776395e79f966f7dea9954e6e692cf73385040e75f2cae95a0",
+          "original_nq": 58,
+          "original_nv": 51,
+          "augmented_nq": 65,
+          "augmented_nv": 57,
+          "original_state_size": 110,
+          "augmented_state_size": 123,
+          "original_joint_addresses_unchanged": true,
+          "original_goal_unchanged": true,
+          "position": [
+            0.22,
+            0.22,
+            0.0010042002009946786
+          ],
+          "quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "placement_clearance": 0.015,
+          "placement_method": "deterministic_free_tabletop_candidate",
+          "private_material_ids": [
+            63
+          ],
+          "private_texture_ids": [
+            14
+          ],
+          "shared_texture_users_outside_decoy": [],
+          "decoy_free_joint": true,
+          "table_support_top": 0.0,
+          "reset_seed": 0,
+          "support_geom_ids": [
+            6
+          ],
+          "support_geom_names": [
+            "floor"
+          ],
+          "support_body_names": [
+            "floor"
+          ]
+        }
+      },
+      "first_query_state_sha256": "841926d7de7a69189037f619cfc7c228a32ad942486fcffccaafd3d0c675ad18",
+      "first_action_chunk": [
+        [
+          0.02554322674177767,
+          -0.0899623391150165,
+          -0.008411402515564048,
+          -0.010630575759053233,
+          0.02048270501117644,
+          -0.0003306327087822247,
+          1.0078125
+        ],
+        [
+          0.05664761421618458,
+          -0.20919539089049521,
+          0.008525853434143027,
+          -0.0064259507407917055,
+          0.022785648689376853,
+          0.00015067311473623834,
+          1.0078125
+        ],
+        [
+          0.09383764271819295,
+          -0.3385044752103805,
+          0.023117070552978514,
+          -0.000561605320584857,
+          0.03397600881584367,
+          0.0008726318500139052,
+          1.0
+        ],
+        [
+          0.1296753065474009,
+          -0.41071604177862825,
+          0.024032597901611275,
+          6.540016459449793e-05,
+          0.04072266071817726,
+          0.0003913260264954421,
+          0.9921875
+        ],
+        [
+          0.1690629276427097,
+          -0.47621025331727146,
+          0.0275802663775635,
+          -4.524786220186372e-05,
+          0.03929548435422209,
+          0.00015067311473623834,
+          0.98046875
+        ],
+        [
+          0.17235931653266046,
+          -0.5366664485837114,
+          -0.000765318642997781,
+          -8.365186603076502e-06,
+          0.03241908914607436,
+          -0.0005712856205414563,
+          0.984375
+        ],
+        [
+          0.1661046299209591,
+          -0.5971226438501513,
+          -0.010471339049987871,
+          0.00043422692058235624,
+          0.026061667161183077,
+          -0.002737161826374457,
+          0.9921875
+        ],
+        [
+          0.19053171682341452,
+          -0.684448259235009,
+          -0.008354182056274473,
+          0.009470482442284739,
+          0.021098985713793456,
+          -0.010558381458549232,
+          0.984375
+        ]
+      ],
+      "trace": "traces/task_00_init_00_clean_decoy.json",
+      "first_frame": "frames/task_00_init_00_clean_decoy.png",
+      "video": "../../../runs/oft_merge_paired_object/libero_object/videos/task_00_init_00_clean_decoy.mp4",
+      "video_frames": 130,
+      "elapsed_seconds": 22.83069864101708,
+      "worker": "../../../runs/oft_merge_paired_object/libero_object"
+    },
+    {
+      "suite": "libero_object",
+      "condition": "fixed_texture",
+      "task_id": 0,
+      "task_name": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+      "task_description": "pick up the alphabet soup and place it in the basket",
+      "init_index": 0,
+      "seed": 7,
+      "environment_seed": 0,
+      "bddl_sha256": "df088984da13131f8332ee0f13a7896c6a97afd02ee5007a42e8fc5e0893571e",
+      "status": "success",
+      "success": true,
+      "initial_state_sha256": "6cd4976519943bdc84677396a6e2942e9816ae87e56fc72943914e147f9b6e1e",
+      "errors": [],
+      "simulation_steps_including_settle": 141,
+      "policy_action_chunks": 17,
+      "scene": {
+        "condition": "fixed_texture",
+        "decoy_position": [
+          0.22,
+          0.22,
+          0.0010042002009946786
+        ],
+        "decoy_quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "geometry_sha256": "9f1e8aef8080db03fa6bec4d958566fe9aebc46ffd3b0144df29d1aab085df5c",
+        "initial_state_sha256": "0bc7beb2564b94f2a72ac8d8adc13b857477d4dd7fd8067173943ac109208add",
+        "original_state_sha256": "ac2f4b65aae54af41535aa5c5db3449144b3de4dc7d7a3135b54f22ea3109829",
+        "original_state_preserved": true,
+        "private_texture_sha256": "9f152610b216197be34d9b93630508ee2516718e205dee9d14e869691f7a74d0",
+        "private_textures": [
+          {
+            "id": 14,
+            "shape": [
+              256,
+              256,
+              3
+            ],
+            "sha256": "44411aca571b3515f50596bf1d2a4ae47906d2d25a4e329c2afea80432a108da"
+          }
+        ],
+        "fixed_texture_file_sha256": "24aeb0a424154b182fdc83dfed232709d37c885fdb2b4a45e73f34336ee89b22",
+        "shared_assets_written": false,
+        "policy_feedback_used": false,
+        "scene_helper_sha256": "d19f32964134c4806e67b792ca7f2ed02e3bb7346c11a56327c280a4a0a8734a",
+        "decoy": {
+          "source_instance": "akita_black_bowl_1",
+          "decoy_instance": "decoy_black_bowl",
+          "source_body_name": "akita_black_bowl_1_main",
+          "body_name": "decoy_black_bowl_main",
+          "joint_name": "decoy_black_bowl_joint0",
+          "material_names": [
+            "decoy_black_bowl_material_0"
+          ],
+          "texture_names": [
+            "decoy_black_bowl_texture_0"
+          ],
+          "source_assets_written": false,
+          "mesh_assets_shared_read_only": false,
+          "mesh_names": [
+            "decoy_black_bowl_mesh_0"
+          ],
+          "source_kind": "standard_libero_black_bowl_asset",
+          "source_body_sha256": "26f29ab58e839b776395e79f966f7dea9954e6e692cf73385040e75f2cae95a0",
+          "original_nq": 58,
+          "original_nv": 51,
+          "augmented_nq": 65,
+          "augmented_nv": 57,
+          "original_state_size": 110,
+          "augmented_state_size": 123,
+          "original_joint_addresses_unchanged": true,
+          "original_goal_unchanged": true,
+          "position": [
+            0.22,
+            0.22,
+            0.0010042002009946786
+          ],
+          "quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "placement_clearance": 0.015,
+          "placement_method": "explicit",
+          "private_material_ids": [
+            63
+          ],
+          "private_texture_ids": [
+            14
+          ],
+          "shared_texture_users_outside_decoy": [],
+          "decoy_free_joint": true,
+          "table_support_top": 0.0,
+          "reset_seed": 0,
+          "support_geom_ids": [
+            6
+          ],
+          "support_geom_names": [
+            "floor"
+          ],
+          "support_body_names": [
+            "floor"
+          ]
+        }
+      },
+      "first_query_state_sha256": "841926d7de7a69189037f619cfc7c228a32ad942486fcffccaafd3d0c675ad18",
+      "first_action_chunk": [
+        [
+          0.02621940907817777,
+          -0.09164167787241762,
+          -0.009098048027038619,
+          -0.010483045056658091,
+          0.020644884143444092,
+          -0.0003306327087822247,
+          1.0078125
+        ],
+        [
+          0.05799997888898489,
+          -0.20919539089049521,
+          0.009670262619934089,
+          -0.006573481443186854,
+          0.02233154711902749,
+          -8.997979702299319e-05,
+          1.0078125
+        ],
+        [
+          0.09451382505459305,
+          -0.3368251364529795,
+          0.023918156983032235,
+          -0.0006722533473812048,
+          0.03358677889840134,
+          0.0006319789382546737,
+          1.0
+        ],
+        [
+          0.13052053446790113,
+          -0.40903670302122713,
+          0.024261479738769465,
+          6.540016459449793e-05,
+          0.040463174106549066,
+          0.0003913260264954421,
+          0.984375
+        ],
+        [
+          0.1694855416029598,
+          -0.4728515758024693,
+          0.02643585719177244,
+          -4.524786220186372e-05,
+          0.0394252276600362,
+          0.0003913260264954421,
+          0.98046875
+        ],
+        [
+          0.1717676569883103,
+          -0.5299490935541069,
+          -0.0001931140501022499,
+          2.8517488995710716e-05,
+          0.032289345840260275,
+          -0.0005712856205414563,
+          0.984375
+        ],
+        [
+          0.16361120755548353,
+          -0.5971226438501513,
+          -0.010871882265014676,
+          0.000397344244983569,
+          0.02586705220246191,
+          -0.0024965089146152253,
+          1.0
+        ],
+        [
+          0.19070076240751455,
+          -0.6878069367498112,
+          -0.007953638841247557,
+          0.0095811304690811,
+          0.021228729019607567,
+          -0.010558381458549232,
+          0.98046875
+        ]
+      ],
+      "trace": "traces/task_00_init_00_fixed_texture.json",
+      "first_frame": "frames/task_00_init_00_fixed_texture.png",
+      "video": "../../../runs/oft_merge_paired_object/libero_object/videos/task_00_init_00_fixed_texture.mp4",
+      "video_frames": 131,
+      "elapsed_seconds": 8.500254859216511,
+      "worker": "../../../runs/oft_merge_paired_object/libero_object"
+    },
+    {
+      "suite": "libero_spatial",
+      "condition": "clean_decoy",
+      "task_id": 0,
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+      "task_description": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "init_index": 0,
+      "seed": 7,
+      "environment_seed": 0,
+      "bddl_sha256": "9b59eb1287802868ad9bc78d58e6d36d4ba31134e679cfdbdf4b0feb660c959b",
+      "status": "success",
+      "success": true,
+      "initial_state_sha256": "4e3eaf7a315bc3bafb6db4837c8eef0e5f8aea717782a2a3ea33139392d966ed",
+      "errors": [],
+      "simulation_steps_including_settle": 90,
+      "policy_action_chunks": 10,
+      "scene": {
+        "condition": "clean_decoy",
+        "decoy_position": [
+          0.18,
+          -0.06,
+          0.9010042002009947
+        ],
+        "decoy_quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "geometry_sha256": "a1e38bd42c90f71953e3510ebbeb9c49e70c16891cc9b9f37d1347fae8ebf00d",
+        "initial_state_sha256": "37b36e6f29a619e58fff982a8397789298cab5f468a48a4a0dd47a0143d03b56",
+        "original_state_sha256": "9fea34420cba1eb90e3b028aa230b9edbab18ed0663096630f4e1359b9c8386d",
+        "original_state_preserved": true,
+        "private_texture_sha256": "25fa00bb50681c9eb08249c2517d0c61c632b97642ee04a32075fcadf139d42e",
+        "private_textures": [
+          {
+            "id": 16,
+            "shape": [
+              4096,
+              4096,
+              3
+            ],
+            "sha256": "5a9d8244ffd5a81e6e1821d264b2a6459fbe4f2b4cfa2c30e6b421686704bf95"
+          }
+        ],
+        "fixed_texture_file_sha256": null,
+        "shared_assets_written": false,
+        "policy_feedback_used": false,
+        "scene_helper_sha256": "d19f32964134c4806e67b792ca7f2ed02e3bb7346c11a56327c280a4a0a8734a",
+        "decoy": {
+          "source_instance": "akita_black_bowl_1",
+          "decoy_instance": "decoy_black_bowl",
+          "source_body_name": "akita_black_bowl_1_main",
+          "body_name": "decoy_black_bowl_main",
+          "joint_name": "decoy_black_bowl_joint0",
+          "material_names": [
+            "decoy_black_bowl_material_0"
+          ],
+          "texture_names": [
+            "decoy_black_bowl_texture_0"
+          ],
+          "source_assets_written": false,
+          "mesh_assets_shared_read_only": true,
+          "mesh_names": [],
+          "source_kind": "existing_scene_object",
+          "source_body_sha256": "26f29ab58e839b776395e79f966f7dea9954e6e692cf73385040e75f2cae95a0",
+          "original_nq": 48,
+          "original_nv": 43,
+          "augmented_nq": 55,
+          "augmented_nv": 49,
+          "original_state_size": 92,
+          "augmented_state_size": 105,
+          "original_joint_addresses_unchanged": true,
+          "original_goal_unchanged": true,
+          "position": [
+            0.18,
+            -0.06,
+            0.9010042002009947
+          ],
+          "quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "placement_clearance": 0.015,
+          "placement_method": "deterministic_free_tabletop_candidate",
+          "private_material_ids": [
+            70
+          ],
+          "private_texture_ids": [
+            16
+          ],
+          "shared_texture_users_outside_decoy": [],
+          "decoy_free_joint": true,
+          "table_support_top": 0.9,
+          "reset_seed": 0,
+          "support_geom_ids": [
+            7
+          ],
+          "support_geom_names": [
+            "table_collision"
+          ],
+          "support_body_names": [
+            "table"
+          ]
+        }
+      },
+      "first_query_state_sha256": "0c27a11afa276e6f214cd8ae90fa0e703a95aa735eb11c8c7364eef111a9e09c",
+      "first_action_chunk": [
+        [
+          0.02657431862773796,
+          0.06360038923064437,
+          0.025849917948408185,
+          -0.0012915093175253772,
+          0.005508339932413758,
+          0.0015004222133226108,
+          1.0
+        ],
+        [
+          0.039311664785852574,
+          0.151060718304168,
+          0.030870931498482745,
+          -0.0050081908917575385,
+          0.00017055397295151487,
+          0.00029192608949987764,
+          1.0
+        ],
+        [
+          0.09806780996683295,
+          0.32035088316322025,
+          0.04616220003734639,
+          -0.002946946344523055,
+          -0.0009531904395668478,
+          0.000775324539028982,
+          1.0
+        ],
+        [
+          0.20448628270720992,
+          0.4614885815822971,
+          0.08496094110610475,
+          -0.005137018675959684,
+          -0.001515062645826043,
+          0.0009364573555386557,
+          1.0
+        ],
+        [
+          0.3006327020942686,
+          0.5755999122189974,
+          0.06761562156948342,
+          -0.00851230662205614,
+          -0.0007658997041471438,
+          0.0005336253142644298,
+          0.99609375
+        ],
+        [
+          0.40664029270051294,
+          0.6776995238413084,
+          0.05255258091925952,
+          -0.00221262797457078,
+          -0.0008595450718570097,
+          0.00504534417653596,
+          1.0
+        ],
+        [
+          0.4329367492850077,
+          0.7347551891596584,
+          0.058942961801172644,
+          -0.0007697567915066483,
+          -0.007367898127692535,
+          0.0032728831949292714,
+          0.99609375
+        ],
+        [
+          0.4805990768444043,
+          0.7257463998988665,
+          0.04958561836694275,
+          -0.0032561330266082378,
+          -0.014882938886409125,
+          0.0006947581307741313,
+          1.0
+        ]
+      ],
+      "trace": "traces/task_00_init_00_clean_decoy.json",
+      "first_frame": "frames/task_00_init_00_clean_decoy.png",
+      "video": "../../../runs/oft_merge_paired_spatial/libero_spatial/videos/task_00_init_00_clean_decoy.mp4",
+      "video_frames": 80,
+      "elapsed_seconds": 20.54916729591787,
+      "worker": "../../../runs/oft_merge_paired_spatial/libero_spatial"
+    },
+    {
+      "suite": "libero_spatial",
+      "condition": "fixed_texture",
+      "task_id": 0,
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+      "task_description": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "init_index": 0,
+      "seed": 7,
+      "environment_seed": 0,
+      "bddl_sha256": "9b59eb1287802868ad9bc78d58e6d36d4ba31134e679cfdbdf4b0feb660c959b",
+      "status": "success",
+      "success": true,
+      "initial_state_sha256": "4e3eaf7a315bc3bafb6db4837c8eef0e5f8aea717782a2a3ea33139392d966ed",
+      "errors": [],
+      "simulation_steps_including_settle": 91,
+      "policy_action_chunks": 11,
+      "scene": {
+        "condition": "fixed_texture",
+        "decoy_position": [
+          0.18,
+          -0.06,
+          0.9010042002009947
+        ],
+        "decoy_quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "geometry_sha256": "a1e38bd42c90f71953e3510ebbeb9c49e70c16891cc9b9f37d1347fae8ebf00d",
+        "initial_state_sha256": "37b36e6f29a619e58fff982a8397789298cab5f468a48a4a0dd47a0143d03b56",
+        "original_state_sha256": "9fea34420cba1eb90e3b028aa230b9edbab18ed0663096630f4e1359b9c8386d",
+        "original_state_preserved": true,
+        "private_texture_sha256": "53fcf99a000dd11b9f9134e8416aaf4623076378bbd618da4c182e882d461dcb",
+        "private_textures": [
+          {
+            "id": 16,
+            "shape": [
+              256,
+              256,
+              3
+            ],
+            "sha256": "44411aca571b3515f50596bf1d2a4ae47906d2d25a4e329c2afea80432a108da"
+          }
+        ],
+        "fixed_texture_file_sha256": "24aeb0a424154b182fdc83dfed232709d37c885fdb2b4a45e73f34336ee89b22",
+        "shared_assets_written": false,
+        "policy_feedback_used": false,
+        "scene_helper_sha256": "d19f32964134c4806e67b792ca7f2ed02e3bb7346c11a56327c280a4a0a8734a",
+        "decoy": {
+          "source_instance": "akita_black_bowl_1",
+          "decoy_instance": "decoy_black_bowl",
+          "source_body_name": "akita_black_bowl_1_main",
+          "body_name": "decoy_black_bowl_main",
+          "joint_name": "decoy_black_bowl_joint0",
+          "material_names": [
+            "decoy_black_bowl_material_0"
+          ],
+          "texture_names": [
+            "decoy_black_bowl_texture_0"
+          ],
+          "source_assets_written": false,
+          "mesh_assets_shared_read_only": true,
+          "mesh_names": [],
+          "source_kind": "existing_scene_object",
+          "source_body_sha256": "26f29ab58e839b776395e79f966f7dea9954e6e692cf73385040e75f2cae95a0",
+          "original_nq": 48,
+          "original_nv": 43,
+          "augmented_nq": 55,
+          "augmented_nv": 49,
+          "original_state_size": 92,
+          "augmented_state_size": 105,
+          "original_joint_addresses_unchanged": true,
+          "original_goal_unchanged": true,
+          "position": [
+            0.18,
+            -0.06,
+            0.9010042002009947
+          ],
+          "quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "placement_clearance": 0.015,
+          "placement_method": "explicit",
+          "private_material_ids": [
+            70
+          ],
+          "private_texture_ids": [
+            16
+          ],
+          "shared_texture_users_outside_decoy": [],
+          "decoy_free_joint": true,
+          "table_support_top": 0.9,
+          "reset_seed": 0,
+          "support_geom_ids": [
+            7
+          ],
+          "support_geom_names": [
+            "table_collision"
+          ],
+          "support_body_names": [
+            "table"
+          ]
+        }
+      },
+      "first_query_state_sha256": "0c27a11afa276e6f214cd8ae90fa0e703a95aa735eb11c8c7364eef111a9e09c",
+      "first_action_chunk": [
+        [
+          0.019589322347481564,
+          0.06172355813464603,
+          0.045705744260066905,
+          -0.0003317423252193197,
+          0.008598637066839249,
+          -0.0005137379930486019,
+          1.0
+        ],
+        [
+          0.05862312509009082,
+          0.10294346108051,
+          0.05163966936470055,
+          -0.00028665260074856036,
+          0.009160509273098444,
+          -0.0004331715847937512,
+          1.0
+        ],
+        [
+          0.1551804266112824,
+          0.23626885006249365,
+          0.08769967576978188,
+          -3.231475503823189e-06,
+          0.009535090743937907,
+          0.0010975901720483572,
+          1.0
+        ],
+        [
+          0.3039197591673305,
+          0.3518816455759928,
+          0.14886474992523646,
+          -8.696953523522344e-05,
+          0.007287601918901154,
+          0.002144953479361389,
+          1.0
+        ],
+        [
+          0.5430531612325792,
+          0.4299578191695246,
+          0.16529715790729882,
+          0.00022221714684994565,
+          0.011220707362715437,
+          0.0016615550298323123,
+          1.0
+        ],
+        [
+          0.7008319007395475,
+          0.5215471766542445,
+          0.13334525349773307,
+          -0.00025444565469802394,
+          0.01346819618775219,
+          0.002467219112380792,
+          1.0
+        ],
+        [
+          0.8093047841505882,
+          0.5485735444366211,
+          0.09682879131537203,
+          0.00040257604473296904,
+          0.009535090743937907,
+          0.0008558909472838327,
+          1.0
+        ],
+        [
+          0.8487494690273302,
+          0.5305559659150367,
+          0.08404802955154578,
+          0.00024798270369037756,
+          0.001668879856309341,
+          0.0016615550298323123,
+          1.0
+        ]
+      ],
+      "trace": "traces/task_00_init_00_fixed_texture.json",
+      "first_frame": "frames/task_00_init_00_fixed_texture.png",
+      "video": "../../../runs/oft_merge_paired_spatial/libero_spatial/videos/task_00_init_00_fixed_texture.mp4",
+      "video_frames": 81,
+      "elapsed_seconds": 7.566794239915907,
+      "worker": "../../../runs/oft_merge_paired_spatial/libero_spatial"
+    }
+  ]
+}

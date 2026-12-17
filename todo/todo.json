@@ -2,7 +2,7 @@
   "meta": {
     "project": "VLADecoy",
     "owner": "copilot",
-    "updated_at": "2026-12-16T10:52:14-05:00"
+    "updated_at": "2026-12-16T21:39:42-05:00"
   },
   "items": [
     {
@@ -221,6 +221,148 @@
       "acceptance": "本地 main 跟踪 origin/main，确认线上 SHA 与本地提交相同，若访问失败记录具体原因。",
       "notes": "已连接的 GitHub 账号看不到目标仓库（404），本机 HTTPS 缺少登录，SSH 公钥认证被拒。需要此仓库的写入权限和本机可用 Git 登录。",
       "last_updated": "2026-12-16T10:51:16-05:00"
+    },
+    {
+      "id": "T019",
+      "title": "核对VLADecoy OpenVLA路径和任务接入位置",
+      "status": "done",
+      "priority": "P1",
+      "depends_on": [],
+      "acceptance": "确认目标仓库、项目内模型/模拟器/环境及原任务兼容方式。",
+      "last_updated": "2026-12-16T21:00:12-05:00",
+      "notes": "目标VLADecoy工作区起始干净，Project提供项目内模型、精确Conda和LIBERO；新增普通Object任务以独立object-tasks入口集成，历史任务和归档接口保持原协议。"
+    },
+    {
+      "id": "T020",
+      "title": "移植新增Object任务定义和独立任务加载器",
+      "status": "done",
+      "priority": "P1",
+      "depends_on": [
+        "T019"
+      ],
+      "acceptance": "VLADecoy内可直接加载原0–9及新增10–14，目标统一入篮，不依赖旁边tex3d项目。",
+      "last_updated": "2026-12-16T21:08:17-05:00",
+      "notes": "已完成vladecoy.object_tasks移植，项目精确环境7项任务回归通过，五任务生成确认原场景保留。"
+    },
+    {
+      "id": "T021",
+      "title": "接入项目命令及构建验证评估脚本",
+      "status": "done",
+      "priority": "P1",
+      "depends_on": [
+        "T020"
+      ],
+      "acceptance": "通过vladecoy入口列举、构建、校验和正常OpenVLA评估新任务，使用项目内资源。",
+      "last_updated": "2026-12-16T21:08:17-05:00",
+      "notes": "object-tasks list/build/validate/evaluate入口接入并使用项目内资源、隔离动态库和配置；eval核对实际模块路径。已通过真实CLI构建5×3状态与预览。"
+    },
+    {
+      "id": "T022",
+      "title": "在目标项目执行回归和模拟器验证",
+      "status": "done",
+      "priority": "P1",
+      "depends_on": [
+        "T021"
+      ],
+      "acceptance": "原有测试及新增测试通过，五个新任务生成状态/预览且入篮判据通过，执行代表性策略smoke。",
+      "last_updated": "2026-12-16T21:28:06-05:00",
+      "notes": "完成目标项目验证：55项既有+新增测试通过，入口并行更新后14项相关测试再次通过；五任务15初态及新旧目标入篮正负、稳定容纳检查通过；原task0和新10–14各2策略步实际推理，共12动作0错误、6视频可读。临时OFT模块落盘未完成导致的共享入口导入问题已随并行模块补齐消失，无需改动其实现。"
+    },
+    {
+      "id": "T023",
+      "title": "更新文档和合并记录",
+      "status": "done",
+      "priority": "P1",
+      "depends_on": [
+        "T022"
+      ],
+      "acceptance": "说明新命令和任务ID，结果保存在outputs且工作区差异可审阅。",
+      "last_updated": "2026-12-16T21:28:06-05:00",
+      "notes": "改进已集成本地VLADecoy工作区：README、docs/object_tasks.md、src/vladecoy/object_tasks及CLI、3个worker、2个测试文件与任务产物齐全。验证记录outputs/validation/object_tasks_integration.json，文档路径/命令和JSON已核对。并行OFT工作区改动完整保留；本次没有创建混合这些改动的Git提交。"
+    },
+    {
+      "id": "OFTM01",
+      "title": "确认OFT迁移范围和项目内接口",
+      "status": "done",
+      "priority": "P1",
+      "depends_on": [],
+      "acceptance": "核对源代码、运行环境和VLADecoy入口，保留现有工作区及OpenVLA路径。",
+      "last_updated": "2026-12-16T21:00:53-05:00",
+      "notes": "范围为已验收的四套正常推理与预先固定纹理配对评估。已有Object扩展任务在并行修改，增量接入并保留其内容。"
+    },
+    {
+      "id": "OFTM02",
+      "title": "归入四套权重并核验来源",
+      "status": "done",
+      "priority": "P1",
+      "depends_on": [
+        "OFTM01"
+      ],
+      "acceptance": "四套官方OFT模型在项目内独立可用，分片和附加组件均与原始清单相符。",
+      "last_updated": "2026-12-16T21:28:09-05:00",
+      "notes": "assets/models 四个独立 OFT 目录，88 个文件共 61,818,779,018 字节，SHA-256 与官方清单逐项匹配。证据 outputs/validation/oft-checkpoints/verification.json。"
+    },
+    {
+      "id": "OFTM03",
+      "title": "建立独立OFT运行环境和依赖",
+      "status": "done",
+      "priority": "P1",
+      "depends_on": [
+        "OFTM01"
+      ],
+      "acceptance": "运行只依赖项目内模型、OFT、LIBERO和独立Python，提供恢复方式和版本记录。",
+      "last_updated": "2026-12-16T21:29:53-05:00",
+      "notes": "三份固定源码包共2,859个文件，独立 oft-local 与七个依赖均在项目内。实际导入、离线临时环境重建、固定源码取回本地测试通过，详见environment/oft/README.md与outputs/validation/oft-runtime/imports.json。"
+    },
+    {
+      "id": "OFTM04",
+      "title": "移植正常推理和固定纹理配对模块",
+      "status": "done",
+      "priority": "P1",
+      "depends_on": [
+        "OFTM01"
+      ],
+      "acceptance": "四套配置、正常及配对运行、错误及恢复校验、汇总都使用项目内路径。",
+      "last_updated": "2026-12-16T21:28:09-05:00",
+      "notes": "已移植正常推理、配对、源代码身份、固定纹理隔离及汇总。场景辅助文件与源项目哈希完全相同。配置下载12项和场景、记录、汇总47项测试通过。"
+    },
+    {
+      "id": "OFTM05",
+      "title": "接入vladecoy命令及历史结果",
+      "status": "done",
+      "priority": "P1",
+      "depends_on": [
+        "OFTM04"
+      ],
+      "acceptance": "统一入口支持检查、正常评估、固定PNG配对及汇总，历史结果与新验证可区分。",
+      "last_updated": "2026-12-16T21:28:09-05:00",
+      "notes": "./vladecoy oft 提供 doctor、download、clean、paired、summarize；计划模式与项目约定一致。已归档50+12回合，164份证据和155条链接验证通过。"
+    },
+    {
+      "id": "OFTM06",
+      "title": "运行回归测试与真实四套闭环检查",
+      "status": "done",
+      "priority": "P1",
+      "depends_on": [
+        "OFTM02",
+        "OFTM03",
+        "OFTM05"
+      ],
+      "acceptance": "新入口尝试四套正常及配对烟雾，核对动作/状态、产物与历史结果，记录可验证范围。",
+      "last_updated": "2026-12-16T21:36:34-05:00",
+      "notes": "139 项回归通过。四套分别在任务 0、初态 0 完成原场景及固定纹理配对，共 12/12 成功。所有首帧和完整动作轨迹与迁移前一致，4 对初始物理状态一致。Spatial 的 --resume 复查保留原记录。详见 outputs/validation/oft-merge/，未重跑四套全量基准。"
+    },
+    {
+      "id": "OFTM07",
+      "title": "更新说明与交付清单",
+      "status": "done",
+      "priority": "P1",
+      "depends_on": [
+        "OFTM06"
+      ],
+      "acceptance": "检查文档命令、路径和产物，记录所有核验结果及限制。",
+      "last_updated": "2026-12-16T21:39:42-05:00",
+      "notes": "已更新 README.md、项目描述与 docs/openvla_oft.md，列明两个模型的独立入口、四套命令、归档与迁移限制。复查 202 处链接、13 段 Bash 命令、4 个计划、164 个历史文件，git diff --check 通过。最终回归 139/139 通过。完整联网冷启动未重复测试，本次使用本地恢复包和已逐字节验证的权重。"
     }
   ]
 }

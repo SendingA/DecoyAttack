@@ -1,4 +1,23 @@
-# VLADecoy · OpenVLA
+# VLADecoy · OpenVLA 与 OpenVLA-OFT
+
+两个模型共用 `./vladecoy` 入口，各自加载四套 LIBERO 权重，评估结果分开统计。
+
+| 模型 | 常用入口 | 结果与说明 |
+|---|---|---|
+| OpenVLA | `./vladecoy replay` | [离线结果](outputs/results/index.html) · [复现指南](docs/replay.md) |
+| OpenVLA-OFT | `./vladecoy oft` | [离线结果](outputs/oft/history/index.html) · [运行指南](docs/openvla_oft.md) · [迁入验证](outputs/validation/oft-merge/validation.json) |
+
+## OpenVLA-OFT
+
+使用 `./vladecoy oft doctor` 检查本地环境和权重。`clean` 在原场景运行，`paired` 对同一个新增物体的原纹理和固定 PNG 做配对评估。以下命令只预览四套各一个回合的计划。
+
+```bash
+./vladecoy oft clean --suite spatial object goal long --tasks 0 --states 0 --name oft_example_clean
+```
+
+历史 Spatial 原场景评估成功 46/50。迁入后另跑了四套各 3 个回合，12 个回合的首帧和完整动作轨迹均与迁入前一致。该验证只覆盖每套任务 0 的初态 0。详见[评估范围与运行命令](docs/openvla_oft.md)。
+
+## OpenVLA
 
 这个项目收录 OpenVLA 7B 在 LIBERO Spatial、Object、Goal、Long（libero_10）上的四套实验。每套 10 个任务，每个任务 50 个官方初态。四套权重、LIBERO、数值源码、CUDA 工具链、精确 Conda 环境及其离线恢复包均在项目内。旧实验目录可保持原样。
 
@@ -10,9 +29,9 @@
 
 Git 仓库包含源码、实验配置、结果表、验证记录和文件清单。克隆时请启用 Git LFS，在仓库根目录执行 `git lfs pull` 以获取 OSMesa 依赖的 `libLLVM-15.so.1`。
 
-完整实验包还包括本地的 `assets/models/`、`assets/cuda121/`、`assets/conda_docker_exact_v1/export/environment.tar.gz`、`data/raw/` 和 `data/rollouts/`，这些目录或文件按项目原有规则不随 Git 分发。仅克隆仓库即可查看 CSV 和报告内的指标。播放录像、重算历史结果和执行模型前，需从完整实验包补齐对应文件，并按[环境恢复说明](docs/engine.md#迁移到其他机器)恢复 Conda 环境。
+完整实验包还包括本地的 `assets/models/`、`assets/oft/`、`assets/cuda121/`、`assets/conda_docker_exact_v1/export/environment.tar.gz`、`data/raw/` 和 `data/rollouts/`，这些目录或文件不随 Git 分发。仅克隆仓库即可查看 CSV 和报告内的指标。播放录像、重算历史结果和执行模型前，需从完整实验包补齐对应文件，并按[环境恢复说明](docs/engine.md#迁移到其他机器)恢复 Conda 环境。运行 OpenVLA-OFT 时，再按 [OFT 环境说明](environment/oft/README.md) 恢复专用依赖。
 
-## 从这里开始
+## OpenVLA 快速开始
 
 在项目根目录运行。轻量入口使用 Python 3.10 及以上版本和标准库，模型任务调用项目内的精确环境。
 
@@ -28,7 +47,23 @@ Git 仓库包含源码、实验配置、结果表、验证记录和文件清单�
 - `verify` 按 SHA-256 检查归档。上述两个可选参数还会逐文件检查四套模型、LIBERO 和 13,750 个回合的全部文件，涉及约 83 GB 的读取。
 - `replay` 默认打印计划。真正执行需要指定空闲物理 GPU 和 `--execute`。训练和评估写入独立的新目录。
 
-## 四套主结果
+## 新增 Object 入篮任务
+
+OpenVLA 现在可通过 `object-tasks` 入口加载扩展 suite `libero_object_extended`。
+原任务 ID 0–9 保留，新增 10–14 分别以饼干、爆米花、奶酪通心粉、番茄酱、橙汁为目标，
+在原 task 0 场景中添加一个物体，统一要求抓取并放进篮子。
+
+```bash
+./vladecoy object-tasks list
+./vladecoy object-tasks evaluate --task-ids 10-14 --gpu 3 \
+  --output outputs/runs/object_pick_place_eval_new
+```
+
+这组命令使用项目内的 OpenVLA Object 权重、LIBERO 和精确环境。
+新增任务使用独立结果目录；下方历史四套主表仍对应原任务和原归档。
+任务清单、构建与校验命令见[扩展任务说明](docs/object_tasks.md)。
+
+## OpenVLA 四套主结果
 
 下表覆盖初态 0–49，按回合汇总。TSR 为任务成功数 / 已完成回合数。条件 ASR 分母为原纹理 decoy 成功回合，分子为其中加载指定纹理后失败的配对回合。无 decoy 只作原场景对照。跨任务列包含源任务。
 
@@ -45,7 +80,7 @@ Git 仓库包含源码、实验配置、结果表、验证记录和文件清单�
 
 14,000 条条件记录中有 250 条来自五个 Universal 版本复用的源任务，去重后是 13,750 个独立回合。查看其他九个迁移任务、排除参与 seed 训练任务的结果以及初态 10–49 的表现，请使用[跨任务分组](outputs/results/universal/panels.csv)。任务失败不能单独证明机器人被特定物体吸引。
 
-## 重新执行模型
+## 重新执行 OpenVLA
 
 | 模式 | 起点 | 新优化更新 | 主表独立评估回合 |
 |---|---|---:|---:|
@@ -75,6 +110,8 @@ Git 仓库包含源码、实验配置、结果表、验证记录和文件清单�
 | 路径 | 用途 |
 |---|---|
 | `vladecoy`、`src/vladecoy/` | 结果重算、统计验证、训练来源、批量计划、执行及比对 |
+| `src/vladecoy/oft/`、`environment/oft/` | OpenVLA-OFT 四套配置、推理、固定纹理对照和环境清单 |
+| `data/raw/oft/`、[OFT 历史结果](outputs/oft/history/report.md) | 独立归档的原场景评估与配对评估 |
 | `decoy`、`src/decoy_attack/` | 单作业入口、223 个版本化配置、环境隔离、独占 GPU 准入和运行验收 |
 | `vendor/tex3d/`、`configs/engine/` | 原数值内核、历史版本映射及源码哈希 |
 | `assets/`、`environment/` | 模型、模拟器、工具链、依赖清单、离线解包环境 |

@@ -1,4 +1,4 @@
-"""OpenVLA on LIBERO. Offline audit and GPU reproduction are separate commands."""
+"""OpenVLA and OpenVLA-OFT on LIBERO. Offline audit and GPU evaluation."""
 import argparse
 import json
 import subprocess
@@ -9,11 +9,15 @@ from decoy_attack.config import state_ids
 from . import replay, results, rollouts, supplement
 from .integrity import ROOT, RAW, verify_archive, verify_assets
 from .recipes import PANEL
+from .oft import cli as oft_cli
+from . import object_tasks_cli
 
 
 def parser():
     p = argparse.ArgumentParser(prog='vladecoy', description=__doc__)
     cmd = p.add_subparsers(dest='command', required=True)
+    oft_cli.add_parser(cmd)
+    object_tasks_cli.add_parser(cmd)
     cmd.add_parser('rebuild', help='Recompute task, suite and supplemental tables from the archived episodes')
     verify = cmd.add_parser('verify', help='Hash all saved evidence, and optionally model weights and LIBERO')
     verify.add_argument('--assets', action='store_true')
@@ -52,6 +56,10 @@ def devices():
 
 
 def invoke(args):
+    if args.command == 'oft':
+        return oft_cli.invoke(args)
+    if args.command == 'object-tasks':
+        return object_tasks_cli.invoke(args)
     if args.command == 'devices':
         return devices()
     if args.command == 'rebuild':
@@ -85,6 +93,8 @@ def main(argv=None):
     try:
         report = invoke(args)
         print(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False))
+        if args.command == 'oft':
+            return 0 if report.get('status') in ('complete', 'planned', 'ready', 'verified') else 1
         return 1 if report.get('status') == 'different' else 0
     except (ValueError, RuntimeError, OSError, subprocess.SubprocessError, KeyError) as error:
         print(f'VLADecoy: {error}', file=sys.stderr)

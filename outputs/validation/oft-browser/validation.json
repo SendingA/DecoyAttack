@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "browser": "Google Chrome 153.0.8010.36",
+  "video_paths": 62,
+  "formal_selectors": 50,
+  "smoke_suites": 4,
+  "smoke_conditions": 3,
+  "desktop_width": 1280,
+  "mobile_width": 390,
+  "overflow": false,
+  "cross_links": true
+}

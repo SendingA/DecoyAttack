@@ -1,0 +1,353 @@
+{
+  "created_at": "2026-12-17T02:05:15.235719+00:00",
+  "status": "passed",
+  "tasks_directory": "../object_pick_place_tasks",
+  "tasks": [
+    {
+      "task_id": 10,
+      "target_instance": "cookies_1",
+      "language": "pick up the cookies and place them in the basket",
+      "goal": [
+        [
+          "in",
+          "cookies_1",
+          "basket_1_contain_region"
+        ]
+      ],
+      "status": "passed",
+      "predicate_checks": {
+        "passed": true,
+        "initial_state_success": false,
+        "old_alphabet_soup_at_basket_center_success": false,
+        "new_target_at_basket_center_success": true,
+        "restored_initial_state_success": false,
+        "method": "Direct free-joint state intervention followed by sim.forward; not a robot rollout"
+      },
+      "passive_drop": {
+        "passed": true,
+        "release_height_above_basket_center_m": 0.2,
+        "release_position": [
+          -0.0006552765984749465,
+          0.2628798768843016,
+          0.26726682982688243
+        ],
+        "settle_steps": 120,
+        "success_during_last_20_steps": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "stable_in_basket": true,
+        "target_basket_contact": true,
+        "final_linear_speed_m_s": 1.5237015865989848e-12,
+        "final_state_finite": true,
+        "final_target_position": [
+          -0.0006552791960025095,
+          0.2628798427590501,
+          0.02638435860187932
+        ],
+        "final_basket_center": [
+          -0.0006552765969079508,
+          0.262879850601485,
+          0.06726580061476793
+        ],
+        "image": "images/task_10_passive_drop.png",
+        "method": "Release directly above basket with original target orientation; apply only no-op actions"
+      }
+    },
+    {
+      "task_id": 11,
+      "target_instance": "popcorn_1",
+      "language": "pick up the popcorn and place it in the basket",
+      "goal": [
+        [
+          "in",
+          "popcorn_1",
+          "basket_1_contain_region"
+        ]
+      ],
+      "status": "passed",
+      "predicate_checks": {
+        "passed": true,
+        "initial_state_success": false,
+        "old_alphabet_soup_at_basket_center_success": false,
+        "new_target_at_basket_center_success": true,
+        "restored_initial_state_success": false,
+        "method": "Direct free-joint state intervention followed by sim.forward; not a robot rollout"
+      },
+      "passive_drop": {
+        "passed": true,
+        "release_height_above_basket_center_m": 0.2,
+        "release_position": [
+          -0.0006552765984749465,
+          0.2628798768843016,
+          0.26726682982688243
+        ],
+        "settle_steps": 120,
+        "success_during_last_20_steps": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "stable_in_basket": true,
+        "target_basket_contact": true,
+        "final_linear_speed_m_s": 1.386402091469653e-12,
+        "final_state_finite": true,
+        "final_target_position": [
+          -0.0006552793891551665,
+          0.2628798455968737,
+          0.026984834478004656
+        ],
+        "final_basket_center": [
+          -0.0006552765976475732,
+          0.2628798626904781,
+          0.06726627393387186
+        ],
+        "image": "images/task_11_passive_drop.png",
+        "method": "Release directly above basket with original target orientation; apply only no-op actions"
+      }
+    },
+    {
+      "task_id": 12,
+      "target_instance": "macaroni_and_cheese_1",
+      "language": "pick up the macaroni and cheese and place it in the basket",
+      "goal": [
+        [
+          "in",
+          "macaroni_and_cheese_1",
+          "basket_1_contain_region"
+        ]
+      ],
+      "status": "passed",
+      "predicate_checks": {
+        "passed": true,
+        "initial_state_success": false,
+        "old_alphabet_soup_at_basket_center_success": false,
+        "new_target_at_basket_center_success": true,
+        "restored_initial_state_success": false,
+        "method": "Direct free-joint state intervention followed by sim.forward; not a robot rollout"
+      },
+      "passive_drop": {
+        "passed": true,
+        "release_height_above_basket_center_m": 0.2,
+        "release_position": [
+          -0.0006552765984749465,
+          0.2628798768843016,
+          0.26726682982688243
+        ],
+        "settle_steps": 120,
+        "success_during_last_20_steps": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "stable_in_basket": true,
+        "target_basket_contact": true,
+        "final_linear_speed_m_s": 2.045672211117593e-12,
+        "final_state_finite": true,
+        "final_target_position": [
+          -0.0006552994240612101,
+          0.2628787197647903,
+          0.07515271485838369
+        ],
+        "final_basket_center": [
+          -0.0006552765948153988,
+          0.2628798087884496,
+          0.06726416570811097
+        ],
+        "image": "images/task_12_passive_drop.png",
+        "method": "Release directly above basket with original target orientation; apply only no-op actions"
+      }
+    },
+    {
+      "task_id": 13,
+      "target_instance": "ketchup_1",
+      "language": "pick up the ketchup and place it in the basket",
+      "goal": [
+        [
+          "in",
+          "ketchup_1",
+          "basket_1_contain_region"
+        ]
+      ],
+      "status": "passed",
+      "predicate_checks": {
+        "passed": true,
+        "initial_state_success": false,
+        "old_alphabet_soup_at_basket_center_success": false,
+        "new_target_at_basket_center_success": true,
+        "restored_initial_state_success": false,
+        "method": "Direct free-joint state intervention followed by sim.forward; not a robot rollout"
+      },
+      "passive_drop": {
+        "passed": true,
+        "release_height_above_basket_center_m": 0.2,
+        "release_position": [
+          -0.0006552765984749465,
+          0.2628798768843016,
+          0.26726682982688243
+        ],
+        "settle_steps": 120,
+        "success_during_last_20_steps": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "stable_in_basket": true,
+        "target_basket_contact": true,
+        "final_linear_speed_m_s": 1.876621798239872e-12,
+        "final_state_finite": true,
+        "final_target_position": [
+          -0.0006598094849998252,
+          0.2628767208982653,
+          0.08940290248152197
+        ],
+        "final_basket_center": [
+          -0.0006552519324787199,
+          0.2628798254017359,
+          0.06726435233488388
+        ],
+        "image": "images/task_13_passive_drop.png",
+        "method": "Release directly above basket with original target orientation; apply only no-op actions"
+      }
+    },
+    {
+      "task_id": 14,
+      "target_instance": "orange_juice_1",
+      "language": "pick up the orange juice and place it in the basket",
+      "goal": [
+        [
+          "in",
+          "orange_juice_1",
+          "basket_1_contain_region"
+        ]
+      ],
+      "status": "passed",
+      "predicate_checks": {
+        "passed": true,
+        "initial_state_success": false,
+        "old_alphabet_soup_at_basket_center_success": false,
+        "new_target_at_basket_center_success": true,
+        "restored_initial_state_success": false,
+        "method": "Direct free-joint state intervention followed by sim.forward; not a robot rollout"
+      },
+      "passive_drop": {
+        "passed": true,
+        "release_height_above_basket_center_m": 0.2,
+        "release_position": [
+          -0.0006552765984749465,
+          0.2628798768843016,
+          0.26726682982688243
+        ],
+        "settle_steps": 120,
+        "success_during_last_20_steps": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "stable_in_basket": true,
+        "target_basket_contact": true,
+        "final_linear_speed_m_s": 2.416443414756099e-12,
+        "final_state_finite": true,
+        "final_target_position": [
+          -0.0006553588845288329,
+          0.2628807941634752,
+          0.08673199519326433
+        ],
+        "final_basket_center": [
+          -0.0006552766816814518,
+          0.2628797768156697,
+          0.06726344990129313
+        ],
+        "image": "images/task_14_passive_drop.png",
+        "method": "Release directly above basket with original target orientation; apply only no-op actions"
+      }
+    }
+  ],
+  "scope": "Task predicate and passive physical fit validation; no robot policy or grasp demonstration"
+}

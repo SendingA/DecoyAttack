@@ -1,0 +1,17 @@
+test_explicit_position_is_validated_against_benchmark_not_temporary_reset (test_oft_fixed_scene.PairedStateTests) ... ok
+test_fixed_texture_cannot_change_after_environment_is_created (test_oft_fixed_scene.PairedStateTests) ... ok
+test_native_pair_has_same_geometry_initial_state_and_private_textures_only (test_oft_fixed_scene.PairedStateTests) ... ok
+test_condition_validation_does_not_load_simulator (test_oft_fixed_scene.SceneXMLTests) ... ok
+test_geometry_hash_detects_physics_and_original_texture_changes (test_oft_fixed_scene.SceneXMLTests) ... ok
+test_missing_or_ambiguous_private_texture_is_rejected (test_oft_fixed_scene.SceneXMLTests) ... ok
+test_replace_changes_only_private_texture_and_leaves_input_untouched (test_oft_fixed_scene.SceneXMLTests) ... ok
+test_shared_texture_or_material_is_rejected (test_oft_fixed_scene.SceneXMLTests) ... ok
+test_checkerboard_is_deterministic_opaque_and_readable (test_oft_fixed_scene.TextureSnapshotTests) ... ok
+test_different_existing_snapshot_is_never_overwritten (test_oft_fixed_scene.TextureSnapshotTests) ... ok
+test_input_is_snapshotted_and_not_changed (test_oft_fixed_scene.TextureSnapshotTests) ... ok
+test_missing_non_png_transparent_and_bad_dimensions_rejected (test_oft_fixed_scene.TextureSnapshotTests) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.595s
+
+OK

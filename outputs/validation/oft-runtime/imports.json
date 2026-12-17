@@ -1,0 +1,73 @@
+{
+  "status": "passed",
+  "model_loaded": false,
+  "suites": [
+    "libero_spatial",
+    "libero_object",
+    "libero_goal",
+    "libero_10"
+  ],
+  "origins": {
+    "experiments.robot.libero.run_libero_eval": "assets/oft/openvla-oft/experiments/robot/libero/run_libero_eval.py",
+    "prismatic": "assets/oft/openvla-oft/prismatic/__init__.py",
+    "transformers": "assets/oft/transformers-openvla-oft/src/transformers/__init__.py",
+    "libero.libero.benchmark": "assets/oft/libero/libero/libero/benchmark/__init__.py",
+    "diffusers": "environment/conda_envs/oft-local/lib/python3.10/site-packages/diffusers/__init__.py",
+    "tensorflow": "environment/conda_envs/openvla-local/lib/python3.10/site-packages/tensorflow/__init__.py",
+    "torch": "environment/conda_envs/openvla-local/lib/python3.10/site-packages/torch/__init__.py"
+  },
+  "overlay_packages": {
+    "diffusers": "0.30.3",
+    "importlib-metadata": "8.7.0",
+    "fastapi": "0.115.14",
+    "uvicorn": "0.34.3",
+    "starlette": "0.46.2",
+    "h11": "0.16.0",
+    "anyio": "4.16.0"
+  },
+  "python": "3.10.10",
+  "torch": "2.2.0+cu121",
+  "tensorflow": "2.15.0",
+  "transformers": "4.40.1",
+  "sources": {
+    "openvla-oft": {
+      "repo": "https://github.com/moojink/openvla-oft.git",
+      "revision": "e4287e94541f459edc4feabc4e181f537cd569a8",
+      "paths": [
+        "prismatic",
+        "experiments",
+        "LICENSE",
+        "README.md",
+        "LIBERO.md",
+        "pyproject.toml"
+      ],
+      "files": 101,
+      "sha256": "bf81a5811cefbeca15df361a6d9cbf464983f9df79aba73628b20f1295ebda16"
+    },
+    "libero": {
+      "repo": "https://github.com/Lifelong-Robot-Learning/LIBERO.git",
+      "revision": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+      "paths": [
+        "libero",
+        "LICENSE",
+        "README.md",
+        "setup.py"
+      ],
+      "files": 1085,
+      "sha256": "3d883fe541068b21b3135c75cbff392049c0a1e57e771444f2515b57638263e5"
+    },
+    "transformers-openvla-oft": {
+      "repo": "https://github.com/moojink/transformers-openvla-oft.git",
+      "revision": "bc339d9ad707454c0c115970db43c260067c61ab",
+      "paths": [
+        "src/transformers",
+        "LICENSE",
+        "README.md",
+        "setup.py",
+        "pyproject.toml"
+      ],
+      "files": 1673,
+      "sha256": "57e67338b052b7b3c8e5c5434f5be8ca7ae18c6e29cf554cc455dae1985dfe20"
+    }
+  }
+}

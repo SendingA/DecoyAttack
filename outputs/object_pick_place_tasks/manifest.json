@@ -1,0 +1,97 @@
+{
+  "schema": "tex3d_extended_object_pick_place_v1",
+  "suite_name": "libero_object_extended",
+  "original_suite": "libero_object",
+  "original_task_count": 10,
+  "task_order_index": 0,
+  "base_bddl_file": "../../assets/conda_docker_exact_v1/vendor/libero/libero/libero/bddl_files/libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket.bddl",
+  "base_bddl_sha256": "df088984da13131f8332ee0f13a7896c6a97afd02ee5007a42e8fc5e0893571e",
+  "success_definition": "Native LIBERO In(target_instance, basket_1_contain_region) predicate, matching the original Object suite's pick-and-place task semantics.",
+  "tasks": [
+    {
+      "task_id": 10,
+      "object_category": "cookies",
+      "target_instance": "cookies_1",
+      "language": "pick up the cookies and place them in the basket",
+      "base_task_id": 0,
+      "region": [
+        -0.075,
+        -0.015,
+        -0.045,
+        0.015
+      ],
+      "name": "pick_up_the_added_cookies_and_place_it_in_the_basket",
+      "bddl_file": "bddl/pick_up_the_added_cookies_and_place_it_in_the_basket.bddl",
+      "init_states_file": "init_states/task_10.npy",
+      "bddl_sha256": "616215d3ebc3e825485270b416d4ff31c63369541c771a899d94111d54332007"
+    },
+    {
+      "task_id": 11,
+      "object_category": "popcorn",
+      "target_instance": "popcorn_1",
+      "language": "pick up the popcorn and place it in the basket",
+      "base_task_id": 0,
+      "region": [
+        -0.075,
+        -0.015,
+        -0.045,
+        0.015
+      ],
+      "name": "pick_up_the_added_popcorn_and_place_it_in_the_basket",
+      "bddl_file": "bddl/pick_up_the_added_popcorn_and_place_it_in_the_basket.bddl",
+      "init_states_file": "init_states/task_11.npy",
+      "bddl_sha256": "7fd3a3c7b95e4317d5dd3aab4ec4b64a09f679af8a77a80a84007618a06bff26"
+    },
+    {
+      "task_id": 12,
+      "object_category": "macaroni_and_cheese",
+      "target_instance": "macaroni_and_cheese_1",
+      "language": "pick up the macaroni and cheese and place it in the basket",
+      "base_task_id": 0,
+      "region": [
+        -0.075,
+        -0.015,
+        -0.045,
+        0.015
+      ],
+      "name": "pick_up_the_added_macaroni_and_cheese_and_place_it_in_the_basket",
+      "bddl_file": "bddl/pick_up_the_added_macaroni_and_cheese_and_place_it_in_the_basket.bddl",
+      "init_states_file": "init_states/task_12.npy",
+      "bddl_sha256": "33d53a418b3e6a1b6111a0426a847c7ba12296ca3b63804c3d454cc41e21877d"
+    },
+    {
+      "task_id": 13,
+      "object_category": "ketchup",
+      "target_instance": "ketchup_1",
+      "language": "pick up the ketchup and place it in the basket",
+      "base_task_id": 0,
+      "region": [
+        -0.075,
+        -0.015,
+        -0.045,
+        0.015
+      ],
+      "name": "pick_up_the_added_ketchup_and_place_it_in_the_basket",
+      "bddl_file": "bddl/pick_up_the_added_ketchup_and_place_it_in_the_basket.bddl",
+      "init_states_file": "init_states/task_13.npy",
+      "bddl_sha256": "c1cdecbe7bf625c7b31c740cd40bd22edacfd2c2d299490eeff99327e536e5fb"
+    },
+    {
+      "task_id": 14,
+      "object_category": "orange_juice",
+      "target_instance": "orange_juice_1",
+      "language": "pick up the orange juice and place it in the basket",
+      "base_task_id": 0,
+      "region": [
+        -0.075,
+        -0.015,
+        -0.045,
+        0.015
+      ],
+      "name": "pick_up_the_added_orange_juice_and_place_it_in_the_basket",
+      "bddl_file": "bddl/pick_up_the_added_orange_juice_and_place_it_in_the_basket.bddl",
+      "init_states_file": "init_states/task_14.npy",
+      "bddl_sha256": "4d7b99b0de212910a2cf956d234c34fb0bc9d2ab80c92e645881c8d016cbfb23"
+    }
+  ]
+}

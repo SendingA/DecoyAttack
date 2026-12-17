@@ -1,0 +1,162 @@
+{
+  "suite": "libero_spatial",
+  "repository": "moojink/openvla-7b-oft-finetuned-libero-spatial",
+  "revision": "6d0231af0e48c5985f1ff86908f4674b84bc049b",
+  "requested_revision": "6d0231af0e48c5985f1ff86908f4674b84bc049b",
+  "source": "https://huggingface.co/moojink/openvla-7b-oft-finetuned-libero-spatial",
+  "started_at": "2026-12-17T02:31:54.383757+00:00",
+  "status": "planned",
+  "path_base": "VLADecoy project root",
+  "destination": "assets/models/openvla-7b-oft-finetuned-libero-spatial",
+  "total_bytes": 15454694769,
+  "files": [
+    {
+      "name": ".gitattributes",
+      "size_bytes": 674,
+      "expected_sha256": null,
+      "expected_git_blob": "98f7a64c0688425846e08b61a04e9e0362274ada"
+    },
+    {
+      "name": "README.md",
+      "size_bytes": 2909,
+      "expected_sha256": null,
+      "expected_git_blob": "9599033bbdf96650cda0daaafeb3eb3348edd843"
+    },
+    {
+      "name": "action_head--150000_checkpoint.pt",
+      "size_bytes": 302242674,
+      "expected_sha256": "809858636cf0a65009dd567d2f4e116249442790f02b8fe31f24500ea6118908",
+      "expected_git_blob": "51c585f8b787145d8740e416343fe2ef32f2d5a4"
+    },
+    {
+      "name": "added_tokens.json",
+      "size_bytes": 21,
+      "expected_sha256": null,
+      "expected_git_blob": "8671820d1bb0dfd4dd92d5bd0fa9b5a7773f843e"
+    },
+    {
+      "name": "config.json",
+      "size_bytes": 60711,
+      "expected_sha256": null,
+      "expected_git_blob": "5d288cead81e02ee4f0cfb8fee1a5f153948e812"
+    },
+    {
+      "name": "configuration_prismatic.py",
+      "size_bytes": 5865,
+      "expected_sha256": null,
+      "expected_git_blob": "c2625753c4da1a6ef274a02645d4086bc7a7fb2b"
+    },
+    {
+      "name": "dataset_statistics.json",
+      "size_bytes": 2957,
+      "expected_sha256": null,
+      "expected_git_blob": "2746cb5835b4fa4653a59783d9bd382b3d05a119"
+    },
+    {
+      "name": "generation_config.json",
+      "size_bytes": 136,
+      "expected_sha256": null,
+      "expected_git_blob": "2cefc1e51e6ccfe846d2b509ced403df73a8efe2"
+    },
+    {
+      "name": "model-00001-of-00004.safetensors",
+      "size_bytes": 4925122448,
+      "expected_sha256": "2809bd7be9422315c5ecbe91eea612f5b02925f37e0051728ad45bc993c79251",
+      "expected_git_blob": "820435fa77bab078feb562ee949fc7b4faa6c094"
+    },
+    {
+      "name": "model-00002-of-00004.safetensors",
+      "size_bytes": 4947392496,
+      "expected_sha256": "a00a7c5f2b6586ccfc89c693a9c36f3552ff455ff2b1bfea3e92642e4cd2b6d3",
+      "expected_git_blob": "9f58b1a39dbaeca7b524da01b083e349b40596d1"
+    },
+    {
+      "name": "model-00003-of-00004.safetensors",
+      "size_bytes": 4947417456,
+      "expected_sha256": "a894b7230a08b471af55c57dd7385fd3b51fae2c4d9307a36a8017ef57abf22a",
+      "expected_git_blob": "786085e28c2d8baeec42ba0a36fd06cb53eb0d22"
+    },
+    {
+      "name": "model-00004-of-00004.safetensors",
+      "size_bytes": 262668432,
+      "expected_sha256": "a877e3fece1feafb80f59f91585ce04379ee39e2bf9a25cb7b4acf237e896e60",
+      "expected_git_blob": "57ef905a83f317f4d0d5f9e5a5611f97c45b7f5d"
+    },
+    {
+      "name": "model.safetensors.index.json",
+      "size_bytes": 94764,
+      "expected_sha256": null,
+      "expected_git_blob": "bd7cc8ff8070ead248023feae55303f5a3b900d1"
+    },
+    {
+      "name": "modeling_prismatic.py",
+      "size_bytes": 49029,
+      "expected_sha256": null,
+      "expected_git_blob": "9013a4f57eb18fa770efcbe9d0a1445d6c16bb72"
+    },
+    {
+      "name": "preprocessor_config.json",
+      "size_bytes": 1650,
+      "expected_sha256": null,
+      "expected_git_blob": "92975ace548590d24f65f497d7610af3b92b4dcd"
+    },
+    {
+      "name": "processing_prismatic.py",
+      "size_bytes": 12718,
+      "expected_sha256": null,
+      "expected_git_blob": "3f2daaf82c3b8946fe57596f656f14a031eaef93"
+    },
+    {
+      "name": "processor_config.json",
+      "size_bytes": 130,
+      "expected_sha256": null,
+      "expected_git_blob": "f892f8a8f53e2f3603a7cf86043a1add317c1787"
+    },
+    {
+      "name": "proprio_projector--150000_checkpoint.pt",
+      "size_bytes": 67275256,
+      "expected_sha256": "438d28e81e125166d0771762424aaf017de3a8daaebde06a5cb71157e62b3bf3",
+      "expected_git_blob": "284c8308dacd7ff3a7b9597b2a5719570613de38"
+    },
+    {
+      "name": "special_tokens_map.json",
+      "size_bytes": 552,
+      "expected_sha256": null,
+      "expected_git_blob": "ab75c8e0a22550f0667501a0c52758f071a9efd8"
+    },
+    {
+      "name": "tokenizer.json",
+      "size_bytes": 1842976,
+      "expected_sha256": null,
+      "expected_git_blob": "591f1fc6ff695d967513100f707e66d5bf731414"
+    },
+    {
+      "name": "tokenizer.model",
+      "size_bytes": 499723,
+      "expected_sha256": null,
+      "expected_git_blob": "22bccbcb41ec929cf0c9dbe8f41036db82e5e773"
+    },
+    {
+      "name": "tokenizer_config.json",
+      "size_bytes": 1192,
+      "expected_sha256": null,
+      "expected_git_blob": "d39defd338dee423ae0a71abfd7ea69a44fb1e52"
+    }
+  ],
+  "skipped": [
+    {
+      "name": "lora_adapter/README.md",
+      "reason": "Merged inference weights are downloaded; LoRA adapter is redundant."
+    },
+    {
+      "name": "lora_adapter/adapter_config.json",
+      "reason": "Merged inference weights are downloaded; LoRA adapter is redundant."
+    },
+    {
+      "name": "lora_adapter/adapter_model.safetensors",
+      "reason": "Merged inference weights are downloaded; LoRA adapter is redundant."
+    }
+  ],
+  "verified_files": [],
+  "model_loaded": false
+}

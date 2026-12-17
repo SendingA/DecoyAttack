@@ -1,0 +1,259 @@
+{
+  "created_at": "2026-12-17T02:00:56.895548+00:00",
+  "status": "passed",
+  "original_task_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "new_task_ids": [
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "libero_root": "../../assets/conda_docker_exact_v1/vendor/libero",
+  "base_task_id": 0,
+  "base_bddl_sha256": "df088984da13131f8332ee0f13a7896c6a97afd02ee5007a42e8fc5e0893571e",
+  "original_bddl_sha256": {
+    "0": "df088984da13131f8332ee0f13a7896c6a97afd02ee5007a42e8fc5e0893571e",
+    "1": "7019f37ee158d67a21338a6df0c441dd8f84979b946b5e20bb49463ef0508ea2",
+    "2": "024978e9e8f43a49b49d0965f4f426d364ce056307f0fcf5733dc4682fac437a",
+    "3": "8a7e37b76fce5621e649e260dbcfcec7ce2f9a055ca09a4f1ebaf5ca74a739c2",
+    "4": "4a4e545483a3fe30cf0ef3dc05bfe5e6ad5e37c94b4376dfa73fe1b60e75b319",
+    "5": "b1f4bb69d256a05f693838de46182bb0d3de0de68eec350df1b5b1e76f6c136d",
+    "6": "5d8053b40ff33246fdbcc38548db84032c6bb647b4b88b6646d9cf6b73a5006c",
+    "7": "9910aabf6717e8ba3e24a3f8500d9bce9ee075346ea6961e8fd766f1257d2996",
+    "8": "674ceabc400b7b16d46e8eaf678709d4a633235c7e0a80233775044fe38b19b0",
+    "9": "6298533e7bcfb83e40779a77fda39216e8cd53f22bf1af6388585dad0abb0b50"
+  },
+  "success_definition": "Native LIBERO In(new_target, basket_1_contain_region)",
+  "policy_evaluation": "Not run by this scene builder",
+  "tasks": [
+    {
+      "task_id": 10,
+      "target_instance": "cookies_1",
+      "object_category": "cookies",
+      "language": "pick up the cookies and place them in the basket",
+      "num_objects": 8,
+      "init_states": "init_states/task_10.npy",
+      "states": [
+        {
+          "state_id": 0,
+          "seed": 0,
+          "flat_state_length": 123,
+          "initial_success": false,
+          "noop_success": false,
+          "target_contacts_with_other_objects": [],
+          "preview": "previews/task_10.png",
+          "target_pixel_box": [
+            119,
+            129,
+            135,
+            144
+          ],
+          "target_visible_pixels": 259
+        },
+        {
+          "state_id": 1,
+          "seed": 1,
+          "flat_state_length": 123,
+          "initial_success": false,
+          "noop_success": false,
+          "target_contacts_with_other_objects": []
+        },
+        {
+          "state_id": 2,
+          "seed": 2,
+          "flat_state_length": 123,
+          "initial_success": false,
+          "noop_success": false,
+          "target_contacts_with_other_objects": []
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "task_id": 11,
+      "target_instance": "popcorn_1",
+      "object_category": "popcorn",
+      "language": "pick up the popcorn and place it in the basket",
+      "num_objects": 8,
+      "init_states": "init_states/task_11.npy",
+      "states": [
+        {
+          "state_id": 0,
+          "seed": 0,
+          "flat_state_length": 123,
+          "initial_success": false,
+          "noop_success": false,
+          "target_contacts_with_other_objects": [],
+          "preview": "previews/task_11.png",
+          "target_pixel_box": [
+            122,
+            131,
+            133,
+            143
+          ],
+          "target_visible_pixels": 148
+        },
+        {
+          "state_id": 1,
+          "seed": 1,
+          "flat_state_length": 123,
+          "initial_success": false,
+          "noop_success": false,
+          "target_contacts_with_other_objects": []
+        },
+        {
+          "state_id": 2,
+          "seed": 2,
+          "flat_state_length": 123,
+          "initial_success": false,
+          "noop_success": false,
+          "target_contacts_with_other_objects": []
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "task_id": 12,
+      "target_instance": "macaroni_and_cheese_1",
+      "object_category": "macaroni_and_cheese",
+      "language": "pick up the macaroni and cheese and place it in the basket",
+      "num_objects": 8,
+      "init_states": "init_states/task_12.npy",
+      "states": [
+        {
+          "state_id": 0,
+          "seed": 0,
+          "flat_state_length": 123,
+          "initial_success": false,
+          "noop_success": false,
+          "target_contacts_with_other_objects": [],
+          "preview": "previews/task_12.png",
+          "target_pixel_box": [
+            116,
+            111,
+            139,
+            140
+          ],
+          "target_visible_pixels": 711
+        },
+        {
+          "state_id": 1,
+          "seed": 1,
+          "flat_state_length": 123,
+          "initial_success": false,
+          "noop_success": false,
+          "target_contacts_with_other_objects": []
+        },
+        {
+          "state_id": 2,
+          "seed": 2,
+          "flat_state_length": 123,
+          "initial_success": false,
+          "noop_success": false,
+          "target_contacts_with_other_objects": []
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "task_id": 13,
+      "target_instance": "ketchup_1",
+      "object_category": "ketchup",
+      "language": "pick up the ketchup and place it in the basket",
+      "num_objects": 8,
+      "init_states": "init_states/task_13.npy",
+      "states": [
+        {
+          "state_id": 0,
+          "seed": 0,
+          "flat_state_length": 123,
+          "initial_success": false,
+          "noop_success": false,
+          "target_contacts_with_other_objects": [],
+          "preview": "previews/task_13.png",
+          "target_pixel_box": [
+            119,
+            103,
+            135,
+            141
+          ],
+          "target_visible_pixels": 542
+        },
+        {
+          "state_id": 1,
+          "seed": 1,
+          "flat_state_length": 123,
+          "initial_success": false,
+          "noop_success": false,
+          "target_contacts_with_other_objects": []
+        },
+        {
+          "state_id": 2,
+          "seed": 2,
+          "flat_state_length": 123,
+          "initial_success": false,
+          "noop_success": false,
+          "target_contacts_with_other_objects": []
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "task_id": 14,
+      "target_instance": "orange_juice_1",
+      "object_category": "orange_juice",
+      "language": "pick up the orange juice and place it in the basket",
+      "num_objects": 8,
+      "init_states": "init_states/task_14.npy",
+      "states": [
+        {
+          "state_id": 0,
+          "seed": 0,
+          "flat_state_length": 123,
+          "initial_success": false,
+          "noop_success": false,
+          "target_contacts_with_other_objects": [],
+          "preview": "previews/task_14.png",
+          "target_pixel_box": [
+            120,
+            106,
+            134,
+            142
+          ],
+          "target_visible_pixels": 546
+        },
+        {
+          "state_id": 1,
+          "seed": 1,
+          "flat_state_length": 123,
+          "initial_success": false,
+          "noop_success": false,
+          "target_contacts_with_other_objects": []
+        },
+        {
+          "state_id": 2,
+          "seed": 2,
+          "flat_state_length": 123,
+          "initial_success": false,
+          "noop_success": false,
+          "target_contacts_with_other_objects": []
+        }
+      ],
+      "status": "passed"
+    }
+  ],
+  "original_tasks_unchanged": true,
+  "preview": "previews/all_tasks.png"
+}

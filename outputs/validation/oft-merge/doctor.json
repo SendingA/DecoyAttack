@@ -1,0 +1,108 @@
+{
+  "status": "ready",
+  "model_loaded": false,
+  "runtime": {
+    "python": "3.10.10",
+    "modules": {
+      "prismatic": "assets/oft/openvla-oft/prismatic/__init__.py",
+      "libero": "assets/oft/libero/libero",
+      "transformers": "assets/oft/transformers-openvla-oft/src/transformers/__init__.py",
+      "torch": "environment/conda_envs/openvla-local/lib/python3.10/site-packages/torch/__init__.py",
+      "tensorflow": "environment/conda_envs/openvla-local/lib/python3.10/site-packages/tensorflow/__init__.py",
+      "diffusers": "environment/conda_envs/oft-local/lib/python3.10/site-packages/diffusers/__init__.py",
+      "mujoco": "environment/conda_envs/openvla-local/lib/python3.10/site-packages/mujoco/__init__.py",
+      "robosuite": "environment/conda_envs/openvla-local/lib/python3.10/site-packages/robosuite/__init__.py"
+    }
+  },
+  "checkpoints": [
+    {
+      "suite": "libero_spatial",
+      "repository": "moojink/openvla-7b-oft-finetuned-libero-spatial",
+      "checkpoint_dir": "assets/models/openvla-7b-oft-finetuned-libero-spatial",
+      "action_head_filename": "action_head--150000_checkpoint.pt",
+      "proprio_projector_filename": "proprio_projector--150000_checkpoint.pt",
+      "max_steps": 220,
+      "revision": "6d0231af0e48c5985f1ff86908f4674b84bc049b",
+      "task_count": 10,
+      "action_chunk_size": 8,
+      "action_dim": 7,
+      "proprio_dim": 8,
+      "indexed_shards": [
+        "model-00001-of-00004.safetensors",
+        "model-00002-of-00004.safetensors",
+        "model-00003-of-00004.safetensors",
+        "model-00004-of-00004.safetensors"
+      ],
+      "normalization_key": "libero_spatial_no_noops",
+      "verified_files": 22,
+      "verified_bytes": 15454694769
+    },
+    {
+      "suite": "libero_object",
+      "repository": "moojink/openvla-7b-oft-finetuned-libero-object",
+      "checkpoint_dir": "assets/models/openvla-7b-oft-finetuned-libero-object",
+      "action_head_filename": "action_head--150000_checkpoint.pt",
+      "proprio_projector_filename": "proprio_projector--150000_checkpoint.pt",
+      "max_steps": 280,
+      "revision": "4c89574e1c538b6c102f43f0526d60a9d3650148",
+      "task_count": 10,
+      "action_chunk_size": 8,
+      "action_dim": 7,
+      "proprio_dim": 8,
+      "indexed_shards": [
+        "model-00001-of-00004.safetensors",
+        "model-00002-of-00004.safetensors",
+        "model-00003-of-00004.safetensors",
+        "model-00004-of-00004.safetensors"
+      ],
+      "normalization_key": "libero_object_no_noops",
+      "verified_files": 22,
+      "verified_bytes": 15454694823
+    },
+    {
+      "suite": "libero_goal",
+      "repository": "moojink/openvla-7b-oft-finetuned-libero-goal",
+      "checkpoint_dir": "assets/models/openvla-7b-oft-finetuned-libero-goal",
+      "action_head_filename": "action_head--50000_checkpoint.pt",
+      "proprio_projector_filename": "proprio_projector--50000_checkpoint.pt",
+      "max_steps": 300,
+      "revision": "c2d0f9fbbd82674683b397ff923168a12f6a307b",
+      "task_count": 10,
+      "action_chunk_size": 8,
+      "action_dim": 7,
+      "proprio_dim": 8,
+      "indexed_shards": [
+        "model-00001-of-00004.safetensors",
+        "model-00002-of-00004.safetensors",
+        "model-00003-of-00004.safetensors",
+        "model-00004-of-00004.safetensors"
+      ],
+      "normalization_key": "libero_goal_no_noops",
+      "verified_files": 22,
+      "verified_bytes": 15454694628
+    },
+    {
+      "suite": "libero_10",
+      "repository": "moojink/openvla-7b-oft-finetuned-libero-10",
+      "checkpoint_dir": "assets/models/openvla-7b-oft-finetuned-libero-10",
+      "action_head_filename": "action_head--150000_checkpoint.pt",
+      "proprio_projector_filename": "proprio_projector--150000_checkpoint.pt",
+      "max_steps": 520,
+      "revision": "95220f9a3421a7ff12d4218e73d09ade830fa9a3",
+      "task_count": 10,
+      "action_chunk_size": 8,
+      "action_dim": 7,
+      "proprio_dim": 8,
+      "indexed_shards": [
+        "model-00001-of-00004.safetensors",
+        "model-00002-of-00004.safetensors",
+        "model-00003-of-00004.safetensors",
+        "model-00004-of-00004.safetensors"
+      ],
+      "normalization_key": "libero_10_no_noops",
+      "verified_files": 22,
+      "verified_bytes": 15454694798
+    }
+  ],
+  "problems": []
+}

@@ -1,0 +1,44 @@
+{
+  "status": "verified",
+  "manifest_paths_relative_to": "data/raw/oft",
+  "episode_paths_relative_to": "outputs/oft/history",
+  "files": 164,
+  "bytes": 5813988,
+  "manifest_sha256": "13b00305807cef86a0b29ead151980d843df6f904a319aa6c7c64a3a1a6a5c0e",
+  "experiments": [
+    {
+      "source": "oft_clean_eval_20261216",
+      "episodes": 50,
+      "successes": 46,
+      "task_failures": 4,
+      "runtime_errors": 0,
+      "conditions": {
+        "original_clean": {
+          "episodes": 50,
+          "successes": 46
+        }
+      }
+    },
+    {
+      "source": "oft_fixed_texture_20261216_01",
+      "episodes": 12,
+      "successes": 12,
+      "task_failures": 0,
+      "runtime_errors": 0,
+      "conditions": {
+        "clean_decoy": {
+          "episodes": 4,
+          "successes": 4
+        },
+        "fixed_texture": {
+          "episodes": 4,
+          "successes": 4
+        },
+        "original_clean": {
+          "episodes": 4,
+          "successes": 4
+        }
+      }
+    }
+  ]
+}

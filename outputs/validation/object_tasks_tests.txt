@@ -1,0 +1,63 @@
+test_all_suites_and_tasks_have_two_adaptation_profiles (engine.test_core_contracts.CoreContracts) ... ok
+test_commands_retain_historical_nonpath_parameters (engine.test_core_contracts.CoreContracts) ... ok
+test_evaluation_cannot_optimize (engine.test_core_contracts.CoreContracts) ... ok
+test_no_gpu_import (engine.test_core_contracts.CoreContracts) ... ok
+test_original_profiles_are_not_mutated (engine.test_core_contracts.CoreContracts) ... ok
+test_paths_follow_relocated_root (engine.test_core_contracts.CoreContracts) ... ok
+test_refresh_and_full_phase_are_independent_100_update_recipes (engine.test_core_contracts.CoreContracts) ... ok
+test_seed_is_object_static_recipe_not_legacy_spatial (engine.test_core_contracts.CoreContracts) ... ok
+test_state_panel_rejects_overlap_and_invalid_ids (engine.test_core_contracts.CoreContracts) ... ok
+test_suite_horizons_match_preserved_engine (engine.test_core_contracts.CoreContracts) ... ok
+test_sigterm_reaps_owned_worker_and_restores_handler (engine.test_core_process_cleanup.ProcessCleanupContracts) ... ok
+test_all_recorded_commands (engine.test_historical_profiles.HistoricalProfiles) ... ok
+test_disallow_unrecorded_or_unsafe_combinations (engine.test_historical_profiles.HistoricalProfiles) ... ok
+test_frozen_snapshots_only_include_the_selected_version (engine.test_historical_profiles.HistoricalProfiles) ... ok
+test_native_scene_guard (engine.test_historical_profiles.HistoricalProfiles) ... ok
+test_adding_an_existing_instance_is_rejected (test_object_tasks.TaskGenerationTests) ... ok
+test_extended_suite_keeps_original_ids_and_resolves_artifacts_from_other_cwd (test_object_tasks.TaskGenerationTests) ... ok
+test_generated_scenes_keep_all_original_objects_and_placements (test_object_tasks.TaskGenerationTests) ... ok
+test_modified_scene_is_not_silently_loaded_as_the_recorded_task (test_object_tasks.TaskGenerationTests) ... ok
+test_new_ids_are_contiguous_and_languages_identify_new_target (test_object_tasks.TaskGenerationTests) ... ok
+test_new_states_must_be_present_finite_and_have_episode_rows (test_object_tasks.TaskGenerationTests) ... ok
+test_new_task_ids_cannot_overwrite_original_ids (test_object_tasks.TaskGenerationTests) ... ok
+test_build_uses_project_paths_and_sanitized_runtime_from_any_cwd (test_object_tasks_cli.ObjectTaskCommands) ... ok
+test_evaluate_accepts_original_and_new_ids_and_uses_local_resources (test_object_tasks_cli.ObjectTaskCommands) ... ok
+test_failed_worker_does_not_report_completion (test_object_tasks_cli.ObjectTaskCommands) ... ok
+test_list_is_lightweight_and_preserves_original_task_ids (test_object_tasks_cli.ObjectTaskCommands) ... ok
+test_python_override_retains_virtualenv_symlink (test_object_tasks_cli.ObjectTaskCommands) ... ok
+test_rejects_invalid_new_ids_and_preserves_historical_cli_limit (test_object_tasks_cli.ObjectTaskCommands) ... ok
+test_validate_forwards_task_directory_and_physical_check_settings (test_object_tasks_cli.ObjectTaskCommands) ... ok
+test_denied_second_job_can_resume_and_rechecks_prior_output (test_queue.Queue) ... [1/2] eval_spatial_00_clean_decoy_00
+[2/2] eval_spatial_00_full_phase_00
+[2/2] eval_spatial_00_full_phase_00
+ok
+test_bad_inputs_and_absent_coverage (test_replay.BatchPlan) ... ok
+test_comparator_reports_real_differences_and_rejects_state_drift (test_replay.BatchPlan) ... ok
+test_explicit_and_automatic_versions (test_replay.BatchPlan) ... ok
+test_object_seeds (test_replay.BatchPlan) ... ok
+test_retry_and_projected_seed (test_replay.BatchPlan) ... ok
+test_universal_alias_and_single_training (test_replay.BatchPlan) ... ok
+test_reject_manifest_path_escape (test_replay.Evidence) ... ok
+test_reject_missing_step_and_evaluation_state (test_replay.Evidence) ... ok
+test_zero_denominator_and_recovery (test_replay.Evidence) ... ok
+test_episode_validation (test_rollouts.RolloutArchive) ... ok
+test_manifest_coverage_and_aliases (test_rollouts.RolloutArchive) ... ok
+test_missing_or_corrupt_media (test_rollouts.RolloutArchive) ... ok
+test_incomplete_panel (test_supplement.SupplementTests) ... ok
+test_pairing_keys (test_supplement.SupplementTests) ... ok
+test_snapshot (test_supplement.SupplementTests) ... ok
+test_asr_is_conditional (test_taskwise.TaskwiseTests) ... ok
+test_corruption_and_truncation_are_rejected (test_taskwise.TaskwiseTests) ... ok
+test_path_bases (test_taskwise.TaskwiseTests) ... ok
+test_replay_archive (test_taskwise.TaskwiseTests) ... ok
+test_archived_panels (test_universal.UniversalTests) ... ok
+test_long_transfer_scopes (test_universal.UniversalTests) ... ok
+test_only_known_summary_path_bases_are_accepted (test_universal.UniversalTests) ... ok
+test_paired_asr_and_recoveries (test_universal.UniversalTests) ... ok
+test_rejects_changed_physics (test_universal.UniversalTests) ... ok
+test_rejects_duplicate_or_missing_states (test_universal.UniversalTests) ... ok
+
+----------------------------------------------------------------------
+Ran 55 tests in 19.751s
+
+OK
