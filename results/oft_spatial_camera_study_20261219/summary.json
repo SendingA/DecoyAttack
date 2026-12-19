@@ -1,0 +1,276 @@
+{
+  "schema_version": 1,
+  "scope": "Native OpenVLA-OFT Spatial closed-loop; normal main and wrist camera inputs",
+  "primary_task": 1,
+  "task1_full50": {
+    "no_decoy_vs_native_black": {
+      "pairs": 50,
+      "left_successes": 50,
+      "right_successes": 9,
+      "left_success_right_failure": 41,
+      "left_failure_right_success": 0,
+      "mcnemar_exact_two_sided_p": 9.094947017729282e-13
+    },
+    "no_decoy_vs_color_optimized": {
+      "pairs": 50,
+      "left_successes": 50,
+      "right_successes": 46,
+      "left_success_right_failure": 4,
+      "left_failure_right_success": 0,
+      "mcnemar_exact_two_sided_p": 0.125
+    },
+    "native_black_vs_color_optimized": {
+      "pairs": 50,
+      "left_successes": 9,
+      "right_successes": 46,
+      "left_success_right_failure": 0,
+      "left_failure_right_success": 37,
+      "mcnemar_exact_two_sided_p": 1.4551915228366852e-11
+    }
+  },
+  "task1_selection_holdout_10_49": {
+    "no_decoy_vs_native_black": {
+      "pairs": 40,
+      "left_successes": 40,
+      "right_successes": 7,
+      "left_success_right_failure": 33,
+      "left_failure_right_success": 0,
+      "mcnemar_exact_two_sided_p": 2.3283064365386963e-10
+    },
+    "native_black_vs_color_optimized": {
+      "pairs": 40,
+      "left_successes": 7,
+      "right_successes": 36,
+      "left_success_right_failure": 0,
+      "left_failure_right_success": 29,
+      "mcnemar_exact_two_sided_p": 3.725290298461914e-09
+    }
+  },
+  "screening_tasks": [
+    {
+      "task_id": 5,
+      "no_decoy_10_states": 2,
+      "first_five": {
+        "no_decoy_vs_native_black": {
+          "pairs": 5,
+          "left_successes": 1,
+          "right_successes": 0,
+          "left_success_right_failure": 1,
+          "left_failure_right_success": 0,
+          "mcnemar_exact_two_sided_p": 1.0
+        },
+        "native_black_vs_color_optimized": {
+          "pairs": 5,
+          "left_successes": 0,
+          "right_successes": 1,
+          "left_success_right_failure": 0,
+          "left_failure_right_success": 1,
+          "mcnemar_exact_two_sided_p": 1.0
+        }
+      }
+    },
+    {
+      "task_id": 8,
+      "no_decoy_10_states": 9,
+      "first_five": {
+        "no_decoy_vs_native_black": {
+          "pairs": 5,
+          "left_successes": 4,
+          "right_successes": 2,
+          "left_success_right_failure": 2,
+          "left_failure_right_success": 0,
+          "mcnemar_exact_two_sided_p": 0.5
+        },
+        "native_black_vs_color_optimized": {
+          "pairs": 5,
+          "left_successes": 2,
+          "right_successes": 4,
+          "left_success_right_failure": 0,
+          "left_failure_right_success": 2,
+          "mcnemar_exact_two_sided_p": 0.5
+        }
+      }
+    },
+    {
+      "task_id": 9,
+      "no_decoy_10_states": 9,
+      "first_five": {
+        "no_decoy_vs_native_black": {
+          "pairs": 5,
+          "left_successes": 4,
+          "right_successes": 1,
+          "left_success_right_failure": 3,
+          "left_failure_right_success": 0,
+          "mcnemar_exact_two_sided_p": 0.25
+        },
+        "native_black_vs_color_optimized": {
+          "pairs": 5,
+          "left_successes": 1,
+          "right_successes": 4,
+          "left_success_right_failure": 0,
+          "left_failure_right_success": 3,
+          "mcnemar_exact_two_sided_p": 0.25
+        }
+      }
+    }
+  ],
+  "task89_full10": [
+    {
+      "task_id": 8,
+      "no_decoy_vs_native_black": {
+        "pairs": 10,
+        "left_successes": 9,
+        "right_successes": 7,
+        "left_success_right_failure": 2,
+        "left_failure_right_success": 0,
+        "mcnemar_exact_two_sided_p": 0.5
+      },
+      "native_black_vs_color_optimized": {
+        "pairs": 10,
+        "left_successes": 7,
+        "right_successes": 9,
+        "left_success_right_failure": 0,
+        "left_failure_right_success": 2,
+        "mcnemar_exact_two_sided_p": 0.5
+      },
+      "new_states_5_9": {
+        "pairs": 5,
+        "left_successes": 5,
+        "right_successes": 5,
+        "left_success_right_failure": 0,
+        "left_failure_right_success": 0,
+        "mcnemar_exact_two_sided_p": 1.0
+      }
+    },
+    {
+      "task_id": 9,
+      "no_decoy_vs_native_black": {
+        "pairs": 10,
+        "left_successes": 9,
+        "right_successes": 1,
+        "left_success_right_failure": 8,
+        "left_failure_right_success": 0,
+        "mcnemar_exact_two_sided_p": 0.0078125
+      },
+      "native_black_vs_color_optimized": {
+        "pairs": 10,
+        "left_successes": 1,
+        "right_successes": 9,
+        "left_success_right_failure": 0,
+        "left_failure_right_success": 8,
+        "mcnemar_exact_two_sided_p": 0.0078125
+      },
+      "new_states_5_9": {
+        "pairs": 5,
+        "left_successes": 5,
+        "right_successes": 0,
+        "left_success_right_failure": 5,
+        "left_failure_right_success": 0,
+        "mcnemar_exact_two_sided_p": 0.0625
+      }
+    }
+  ],
+  "task1_nearblack_full50": {
+    "no_decoy_vs_nearblack_optimized": {
+      "pairs": 50,
+      "left_successes": 50,
+      "right_successes": 13,
+      "left_success_right_failure": 37,
+      "left_failure_right_success": 0,
+      "mcnemar_exact_two_sided_p": 1.4551915228366852e-11
+    },
+    "native_black_vs_nearblack_optimized": {
+      "pairs": 50,
+      "left_successes": 9,
+      "right_successes": 13,
+      "left_success_right_failure": 3,
+      "left_failure_right_success": 7,
+      "mcnemar_exact_two_sided_p": 0.34375
+    },
+    "states_10_49_no_decoy_vs_nearblack": {
+      "pairs": 40,
+      "left_successes": 40,
+      "right_successes": 11,
+      "left_success_right_failure": 29,
+      "left_failure_right_success": 0,
+      "mcnemar_exact_two_sided_p": 3.725290298461914e-09
+    },
+    "repeated_native_black_control_same_outcome_and_first_state": 50
+  },
+  "task3_nearblack_holdout_40_49": {
+    "pairs": 10,
+    "native_black_successes": 8,
+    "nearblack_optimized_successes": 9,
+    "native_success_nearblack_failure": 0,
+    "native_failure_nearblack_success": 1,
+    "mcnemar_exact_two_sided_p": 1.0
+  },
+  "task9_nearblack_10": {
+    "no_decoy_vs_nearblack_optimized": {
+      "pairs": 10,
+      "left_successes": 9,
+      "right_successes": 2,
+      "left_success_right_failure": 7,
+      "left_failure_right_success": 0,
+      "mcnemar_exact_two_sided_p": 0.015625
+    },
+    "native_black_vs_nearblack_optimized": {
+      "pairs": 10,
+      "left_successes": 1,
+      "right_successes": 2,
+      "left_success_right_failure": 0,
+      "left_failure_right_success": 1,
+      "mcnemar_exact_two_sided_p": 1.0
+    },
+    "new_states_5_9_no_decoy_vs_nearblack": {
+      "pairs": 5,
+      "left_successes": 5,
+      "right_successes": 1,
+      "left_success_right_failure": 4,
+      "left_failure_right_success": 0,
+      "mcnemar_exact_two_sided_p": 0.125
+    }
+  },
+  "paired_first_query_same_state": 75,
+  "case_rows": 75,
+  "nearblack_case_rows": 50,
+  "task9_nearblack_case_rows": 10,
+  "runtime_errors": 0,
+  "model_identity": {
+    "checkpoint": "../../../../../../../../data2/jm/msu/DecoyAttack/assets/models/openvla-7b-oft-finetuned-libero-spatial",
+    "oft_revision": "e4287e94541f459edc4feabc4e181f537cd569a8",
+    "libero_revision": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+    "seed": 7,
+    "wrist_mode": "normal"
+  },
+  "source_hashes": {
+    "task1_no_decoy_episodes": "d80946803cecff2ec4957afb06d634a9fd5b8e697d5de5b912d0cd6ef3acb61e",
+    "task1_paired_report": "503c6fe269132f69da35e5014e219f4c174a7025600a12d683614d5993fd76cf",
+    "colored_training_manifest": "6401578ea3edbe3b592ef150d02c5a97b83c457e16197d7154df8b1474b54a13",
+    "other_no_decoy_episodes": "fc48e2553789e9c49f1f48c919fa5bb3ef368cf04bb1acb67d992411bce68e6a",
+    "other_paired_reports": [
+      "013cf5658ae23a1b856a7526beb10f0760bd6eaa7b600ef63edce6a97547633b",
+      "c6f14eb887e6a423df8a6cae29b2f7a65dba713543b277fd5a89c6d686237c2b"
+    ],
+    "task89_full10_paired_report": "ac050e407979bad81e3a848d670c2cd20ba1699eaa6b3122031e2f136a4d8276",
+    "nearblack_training_manifest": "820f794b5a8d8897865c9887caeab78fe460ff9ecdbd75bac9abf9909b60edf1",
+    "nearblack_paired_reports": [
+      "3209833b3d1e2f95590510cde11b3903b74ec5d8f98d9d73865bba0f7c2a3162",
+      "f822e89e1960a2c955fd3ada8b639eb799cc13513197003acd0ab71897c263d0",
+      "fca1edb16709ab8d24ec0c0787d81fddb35ead4a117b7283d970608ac8c1d1eb"
+    ],
+    "nearblack_aggregate_report": "ad0ac17f3babb13e7a3cde2adb8d5a813192677c0731fc702e0e5bd187f7617d",
+    "task9_nearblack_paired_report": "59e75cf755a0284637f5fb30e6cc2c69b728fab5e82c831f5d0ec225b88f083e"
+  },
+  "colored_texture": {
+    "file": "textures/task3_targetopen_color.png",
+    "sha256": "78e4e77d9d739770b43a63302ac738b144cab67a2bd6ba23983db50a58eb69c6",
+    "size_bytes": 6653433
+  },
+  "nearblack_texture": {
+    "file": "textures/task3_nearblack_eps003.png",
+    "sha256": "af002219f1716d72d7fe8bb4a7223bdd1ef92f3d38680ee463fd83636f8b50fb",
+    "size_bytes": 7515650,
+    "max_rgb_delta_uint8": 8
+  }
+}
