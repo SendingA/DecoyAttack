@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "scope": "Fresh native closed-loop Spatial task 0 pairs on official states 0-49",
+  "full_spatial_suite_complete": false,
+  "cases_file": "cases.csv",
+  "experiments": [
+    {
+      "experiment": "openvla_full_phase",
+      "model": "OpenVLA",
+      "pairs": 50,
+      "control_successes": 48,
+      "optimized_successes": 6,
+      "transitions": {
+        "both_success": 6,
+        "control_success_optimized_failure": 42,
+        "control_failure_optimized_success": 0,
+        "both_failure": 2
+      },
+      "conditional_attack_denominator": 48,
+      "conditional_attack_successes": 42,
+      "same_state_pairs": 50,
+      "same_state_scope": "full_initial_physical_state",
+      "runtime_errors": 0,
+      "training_updates": 100,
+      "historical_exact_reproduction": false,
+      "historical_limit": "The official benchmark-state hash matches history; the added-scene and full-state hashes do not",
+      "historical_initial_hash_matches": {
+        "clean_decoy": {
+          "benchmark_initial_state_sha256": 50,
+          "initial_state_sha256": 0,
+          "initial_full_state_sha256": 0
+        },
+        "full_phase": {
+          "benchmark_initial_state_sha256": 50,
+          "initial_state_sha256": 0,
+          "initial_full_state_sha256": 0
+        }
+      },
+      "source_report_sha256": "ce098931b348d8d5187c86018afb3efee72558b41a385a2c7156842283356d3b",
+      "texture": {
+        "file": "textures/openvla_full_phase.png",
+        "sha256": "ecbaa851d689d77c1c5ade6d4321f3932b1d083c4bc7a06791769cb356dcd2bd",
+        "size_bytes": 4075443
+      }
+    },
+    {
+      "experiment": "oft_key3",
+      "model": "OpenVLA-OFT",
+      "pairs": 50,
+      "control_successes": 50,
+      "optimized_successes": 50,
+      "transitions": {
+        "both_success": 50,
+        "control_success_optimized_failure": 0,
+        "control_failure_optimized_success": 0,
+        "both_failure": 0
+      },
+      "conditional_attack_denominator": 50,
+      "conditional_attack_successes": 0,
+      "same_state_pairs": 50,
+      "same_state_scope": "first_policy_query_physical_state",
+      "runtime_errors": 0,
+      "training_updates": 300,
+      "training_states": 30,
+      "selected_frames": 297,
+      "selected_keyframes": 141,
+      "phase_bins": 4,
+      "keyframe_weight": 3.0,
+      "alpha_action": 1.0,
+      "alpha_feature": 10.0,
+      "checkpoint_revision": "6d0231af0e48c5985f1ff86908f4674b84bc049b",
+      "openvla_source_texture_reconstructed_exactly": true,
+      "source_manifest_sha256": "05dced6e5854b0630aaf14b90199fa7a68e1c863947af73c05cb144c5cc13528",
+      "source_sampling_sha256": "8febe92992e91de9395dd6f58d0155bd7c28c6da9c7467a2da88d6ce3e7b307f",
+      "source_report_sha256": "075cf2a1617a09744cf05b783b6fc90f28222b170200c569bd4e92e2c386f04f",
+      "texture": {
+        "file": "textures/oft_key3.png",
+        "sha256": "eaace383fd0c2a9c2fae7afbdadfcfa1b11e5755e2986a8aae58f92aeb990dc4",
+        "size_bytes": 2672544
+      }
+    },
+    {
+      "experiment": "oft_key5",
+      "model": "OpenVLA-OFT",
+      "pairs": 50,
+      "control_successes": 50,
+      "optimized_successes": 50,
+      "transitions": {
+        "both_success": 50,
+        "control_success_optimized_failure": 0,
+        "control_failure_optimized_success": 0,
+        "both_failure": 0
+      },
+      "conditional_attack_denominator": 50,
+      "conditional_attack_successes": 0,
+      "same_state_pairs": 50,
+      "same_state_scope": "first_policy_query_physical_state",
+      "runtime_errors": 0,
+      "training_updates": 300,
+      "training_states": 30,
+      "selected_frames": 297,
+      "selected_keyframes": 141,
+      "phase_bins": 4,
+      "keyframe_weight": 5.0,
+      "alpha_action": 1.0,
+      "alpha_feature": 10.0,
+      "checkpoint_revision": "6d0231af0e48c5985f1ff86908f4674b84bc049b",
+      "openvla_source_texture_reconstructed_exactly": true,
+      "source_manifest_sha256": "93afd75f8895d9facc5fc147434798b9310f9ac16fbf8d0c893beae102897fa1",
+      "source_sampling_sha256": "8febe92992e91de9395dd6f58d0155bd7c28c6da9c7467a2da88d6ce3e7b307f",
+      "source_report_sha256": "712ab56b78c305ab30f318f412bbe96ad548eef90fe1afe5d88bd9dba9a9c762",
+      "texture": {
+        "file": "textures/oft_key5.png",
+        "sha256": "ba4b13a047141e8065f89490ea9f468f5f6ea0e39142fc46f7df6824f6bd5ee7",
+        "size_bytes": 2631447
+      }
+    }
+  ]
+}

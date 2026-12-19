@@ -168,7 +168,8 @@ def probe_child():
         path = Path(module.__file__).resolve()
         if not path.is_relative_to(directory.resolve()):
             raise ValueError(f"Unexpected import source for {module.__name__}")
-        origins[module.__name__] = str(path.relative_to(ROOT))
+        origins[module.__name__] = (str(path.relative_to(ROOT)) if path.is_relative_to(ROOT)
+                                    else str(path))
     suites = ["libero_spatial", "libero_object", "libero_goal", "libero_10"]
     if not set(suites) <= set(benchmark.get_benchmark_dict()):
         raise ValueError("Missing LIBERO suites")

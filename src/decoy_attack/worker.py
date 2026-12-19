@@ -39,6 +39,10 @@ def main(plan_path):
     # The historical bootstrap reserves CUDA before importing the engine.
     import torch
     torch.empty(1, device="cuda")
+    capability = torch.cuda.get_device_capability()
+    os.environ["TORCH_CUDA_ARCH_LIST"] = f"{capability[0]}.{capability[1]}"
+    save(stage / "worker_cuda.json", {"compute_capability": list(capability),
+                                     "torch_cuda_arch_list": os.environ["TORCH_CUDA_ARCH_LIST"]})
     runpy.run_path(sys.argv[0], run_name="__main__")
     summary = json.loads((stage / "summary.json").read_text())
     expected_updates = record["optimizer_updates"]

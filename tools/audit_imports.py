@@ -13,6 +13,12 @@ from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORTS = ROOT / "outputs/engine"
+APPROVED_ENV = (ROOT / "environment/conda_envs/openvla-local").resolve()
+
+
+def location(path: Path) -> str:
+    path = path.resolve()
+    return str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path)
 
 
 def inspect_worker(version: str):
@@ -32,15 +38,20 @@ def inspect_worker(version: str):
                                             "tex3d_")) or name in names):
             continue
         path = Path(raw).resolve()
-        modules[name] = str(path.relative_to(ROOT))
+        if not (path.is_relative_to(ROOT) or path.is_relative_to(APPROVED_ENV)):
+            raise RuntimeError(f"Imported module outside the approved project environment: {path}")
+        modules[name] = location(path)
     paths = [Path(p or os.getcwd()).resolve() for p in sys.path]
-    paths = [str(path.relative_to(ROOT)) for path in paths if path.exists()]
+    paths = [path for path in paths if path.exists()]
+    if any(not (path.is_relative_to(ROOT) or path.is_relative_to(APPROVED_ENV)) for path in paths):
+        raise RuntimeError("Python search path escapes the approved project environment")
+    paths = [location(path) for path in paths]
     external = set()
     for line in Path("/proc/self/maps").read_text().splitlines():
         path = Path(line.split()[-1])
         if path.is_relative_to(ROOT.parent) and not path.resolve().is_relative_to(ROOT):
             external.add(str(path))
-    record = {"snapshot": version, "python_prefix": str(Path(sys.prefix).resolve().relative_to(ROOT)),
+    record = {"snapshot": version, "python_prefix": location(Path(sys.prefix)),
               "gpu_initialized": torch.cuda.is_initialized(), "modules": modules, "sys_path": paths,
               "external_workspace_libraries": sorted(external)}
     if external or record["gpu_initialized"]:
@@ -91,8 +102,8 @@ def main():
         return inspect_worker(args.worker)
     REPORTS.mkdir(parents=True, exist_ok=True)
     python = (ROOT / args.python).resolve(strict=True)
-    if not python.is_relative_to(ROOT):
-        raise ValueError("Expected a project-local interpreter")
+    if not (python.is_relative_to(ROOT) or python.is_relative_to(APPROVED_ENV)):
+        raise ValueError("Expected a project-local or approved linked interpreter")
     result = {key: audit(python, key) for key in json.loads((ROOT / "configs/engine/sources.json").read_text())}
     (REPORTS / "import_validation.json").write_text(json.dumps({"passed": True, "snapshots": result}, indent=2) + "\n")
     print(json.dumps({k: len(v["modules"]) for k, v in result.items()}))
