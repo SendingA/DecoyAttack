@@ -67,6 +67,7 @@ class PairedSummaryTests(unittest.TestCase):
         self.assertEqual(result["total"]["successes"], 8)
         self.assertEqual(result["pairs"][0]["first_action_mse"], 0.25 ** 2)
         self.assertTrue(result["pairs"][0]["clean_video"].startswith("../"))
+        self.assertEqual(result["sources"][0]["wrist_mode"], "normal")
         summary.write_outputs(result, self.output)
         self.assertEqual(json.loads((self.output / "summary.json").read_text())["status"], "complete")
         with (self.output / "pairs.csv").open() as stream:
@@ -78,6 +79,16 @@ class PairedSummaryTests(unittest.TestCase):
         result = summary.collect_runs(workers, self.output)
         self.assertEqual(result["expected_pairs"], 4)
         self.assertEqual(len(result["suites"]), 1)
+
+    def test_shards_with_different_wrist_modes_cannot_be_merged(self):
+        normal = self.worker("normal", inits=(0,))
+        blocked = self.worker("blocked", inits=(1,))
+        manifest_path = blocked / "manifest.json"
+        manifest = json.loads(manifest_path.read_text())
+        manifest["identity"].update(wrist_mode="blocked", blocked_wrist_rgb=[127, 127, 127])
+        manifest_path.write_text(json.dumps(manifest))
+        with self.assertRaisesRegex(ValueError, "identity/model/texture mismatch"):
+            summary.collect_runs([normal, blocked], self.output)
 
     def test_missing_episode_is_incomplete_not_failure(self):
         worker = self.worker()
@@ -113,6 +124,22 @@ class PairedSummaryTests(unittest.TestCase):
         self.assertEqual(result["suites"][0]["transitions"]["clean_success_fixed_failure"], 1)
         self.assertEqual(result["total"]["runtime_errors"], 0)
         self.assertEqual(result["total"]["task_failures"], 1)
+        self.assertEqual(result["tasks"][0]["net_success_rate_drop"], 1.0)
+        self.assertEqual(result["tasks"][0]["mcnemar_exact_two_sided_p"], 1.0)
+
+    def test_exact_paired_significance_is_reported_per_task(self):
+        worker = self.worker(tasks=(0, 1), inits=tuple(range(6)))
+        rows = self.read_rows(worker)
+        for row in rows:
+            if row["task_id"] == 0 and row["condition"] == "fixed_texture":
+                row.update(status="failure", success=False)
+        self.write_rows(worker, rows)
+        result = summary.collect_runs([worker], self.output)
+        by_task = {item["task_id"]: item for item in result["tasks"]}
+        self.assertEqual(by_task[0]["transitions"]["clean_success_fixed_failure"], 6)
+        self.assertEqual(by_task[0]["mcnemar_exact_two_sided_p"], 0.03125)
+        self.assertEqual(by_task[1]["mcnemar_exact_two_sided_p"], 1.0)
+        self.assertEqual(result["suites"][0]["mcnemar_exact_two_sided_p"], 0.03125)
 
     def test_first_query_state_mismatch_suppresses_action_comparison(self):
         worker = self.worker()

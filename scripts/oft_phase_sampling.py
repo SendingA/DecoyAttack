@@ -126,6 +126,17 @@ def normalized_keyframe_weights(frames, keyframe_weight):
     return [weight * scale for weight in raw]
 
 
+def pool_keyframe_weights(frames, keyframe_weight, keyframe_fraction):
+    """Keep the key/non-key ratio across batches, including homogeneous batches."""
+    if keyframe_weight < 1 or not math.isfinite(keyframe_weight):
+        raise ValueError("Keyframe weight must be finite and at least 1")
+    if not 0 <= keyframe_fraction <= 1 or not math.isfinite(keyframe_fraction):
+        raise ValueError("Keyframe pool fraction must be between zero and one")
+    scale = 1 + (keyframe_weight - 1) * keyframe_fraction
+    return [(keyframe_weight if frame.get("keyframe", False) else 1.0) / scale
+            for frame in frames]
+
+
 class PhaseBalancedSchedule:
     """Cycle official states and phases before revisiting a phase in one state."""
 

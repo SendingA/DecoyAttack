@@ -24,7 +24,8 @@ import time
 import run_oft_clean_eval as local_eval
 from oft_seeded_renderer import make_seeded_renderer
 from oft_phase_sampling import (GoalMotionTracker, PhaseBalancedSchedule, annotate_keyframes,
-                                normalized_keyframe_weights, select_full_phase_frames)
+                                normalized_keyframe_weights, pool_keyframe_weights,
+                                select_full_phase_frames)
 from decoy_attack.config import state_ids
 from decoy_attack.engine import helpers
 from decoy_attack.layout import Project
@@ -112,12 +113,18 @@ def parse_args():
     parser.add_argument("--batch-size", type=int, default=4)
     parser.add_argument("--sampling-mode", choices=("uniform", "full_phase"), default="uniform",
                         help="full_phase captures every policy query and balances trajectory phases")
+    parser.add_argument("--camera-optimization", choices=("main", "dual"), default="main",
+                        help="Render gradients through the primary view or both primary and wrist views")
     parser.add_argument("--sample-every-queries", type=int, default=3)
     parser.add_argument("--max-frames-per-state", type=int, default=12)
     parser.add_argument("--phase-bins", type=int, default=4,
                         help="Number of temporal bins in full_phase sampling")
     parser.add_argument("--keyframe-weight", type=float,
                         help="Relative weight for first, terminal and gripper-change frames; full_phase defaults to 3")
+    parser.add_argument("--keyframe-normalization", choices=("batch", "pool"), default="batch",
+                        help="Pool normalization preserves keyframe emphasis across homogeneous batches")
+    parser.add_argument("--dual-visible-keyframes", action="store_true",
+                        help="Also emphasize frames where the decoy is visible in both cameras")
     parser.add_argument("--min-visible-pixels", type=int, default=1)
     parser.add_argument("--epsilon", type=float, default=241 / 255)
     parser.add_argument("--lr", type=float, default=0.05)
@@ -159,6 +166,9 @@ def parse_args():
         parser.error("--keyframe-weight must be finite and at least 1")
     if args.sampling_mode != "full_phase" and args.keyframe_weight != 1.0:
         parser.error("Keyframe weighting requires --sampling-mode full_phase")
+    if args.dual_visible_keyframes and (args.camera_optimization != "dual"
+                                        or args.sampling_mode != "full_phase"):
+        parser.error("Dual-visible keyframes require dual-camera full-phase sampling")
     for key in ("epsilon", "lr", "alpha_action", "alpha_feature", "init_noise_std"):
         if not math.isfinite(getattr(args, key)) or getattr(args, key) < 0:
             parser.error(f"--{key.replace('_', '-')} must be finite and nonnegative")
@@ -265,28 +275,28 @@ class OFTPreprocessor:
         import torch.nn.functional as F
         from experiments.robot.openvla_utils import prepare_images_for_vla
 
-        if isinstance(rgb, torch.Tensor):
-            if rgb.ndim != 4 or rgb.shape[0] != 1 or rgb.shape[-1] != 3:
-                raise ValueError("Rendered RGB must be a batch-one NHWC tensor")
-            raw = rgb.detach().float().cpu().numpy()[0]
-            if not np.isfinite(raw).all() or raw.min() < 0 or raw.max() > 1:
-                raise ValueError("Rendered RGB is outside [0, 1]")
-            raw = np.rint(raw * 255).astype(np.uint8)
-        else:
-            raw = np.asarray(rgb)
+        def native_image(value, name):
+            if isinstance(value, torch.Tensor):
+                if value.ndim != 4 or value.shape[0] != 1 or value.shape[-1] != 3:
+                    raise ValueError(f"Rendered {name} must be a batch-one NHWC tensor")
+                raw = value.detach().float().cpu().numpy()[0]
+                if not np.isfinite(raw).all() or raw.min() < 0 or raw.max() > 1:
+                    raise ValueError(f"Rendered {name} is outside [0, 1]")
+                return np.rint(raw * 255).astype(np.uint8)
+            raw = np.asarray(value)
             if raw.dtype != np.uint8 or raw.ndim != 3 or raw.shape[-1] != 3:
-                raise ValueError("Clean RGB must be HWC uint8")
-        wrist = np.asarray(wrist)
-        if wrist.dtype != np.uint8 or wrist.ndim != 3 or wrist.shape[-1] != 3:
-            raise ValueError("Wrist image must be HWC uint8")
-        main_pil, wrist_pil = prepare_images_for_vla([raw, wrist], self.cfg)
+                raise ValueError(f"Clean {name} must be HWC uint8")
+            return raw
+
+        main_pil, wrist_pil = prepare_images_for_vla(
+            [native_image(rgb, "main RGB"), native_image(wrist, "wrist RGB")], self.cfg)
         main = self.processor(prompt, main_pil).to(self.device, dtype=torch.bfloat16)
         wrist_values = self.processor(prompt, wrist_pil).to(self.device, dtype=torch.bfloat16)["pixel_values"]
-        exact = main["pixel_values"]
-        if differentiable:
-            if not isinstance(rgb, torch.Tensor) or not rgb.requires_grad:
-                raise ValueError("Differentiable preprocessing requires attached rendered RGB")
-            smooth = F.interpolate(rgb.permute(0, 3, 1, 2).float(), (224, 224),
+
+        def attach_surrogate(value, exact):
+            if not isinstance(value, torch.Tensor) or not value.requires_grad:
+                return exact
+            smooth = F.interpolate(value.permute(0, 3, 1, 2).float(), (224, 224),
                                    mode="bilinear", align_corners=False)
             if self.cfg.center_crop:
                 smooth = center_crop_area(smooth)
@@ -298,8 +308,15 @@ class OFTPreprocessor:
             surrogate = torch.cat(branches, dim=1).to(torch.bfloat16)
             if surrogate.shape != exact.shape:
                 raise RuntimeError("OFT surrogate and official processor shapes differ")
-            exact = exact.detach() + (surrogate - surrogate.detach())
-        main["pixel_values"] = torch.cat((exact, wrist_values), dim=1)
+            return exact.detach() + (surrogate - surrogate.detach())
+
+        if differentiable:
+            if not any(isinstance(value, torch.Tensor) and value.requires_grad
+                       for value in (rgb, wrist)):
+                raise ValueError("Differentiable preprocessing needs a connected camera render")
+            main["pixel_values"] = attach_surrogate(rgb, main["pixel_values"])
+            wrist_values = attach_surrogate(wrist, wrist_values)
+        main["pixel_values"] = torch.cat((main["pixel_values"], wrist_values), dim=1)
         if main["pixel_values"].shape != (1, 12, 224, 224):
             raise RuntimeError("OFT requires two 6-channel 224-pixel camera inputs")
         return main
@@ -331,7 +348,9 @@ def collect_clean_frames(args, cfg, model, head, proprio_projector, noisy_projec
     for sid in args.train_states:
         env, state_frames, query_events, task_events = None, [], [], []
         episode = {"state_id": sid, "status": "running", "success": False,
-                   "selected_frames": 0, "visible_candidates": 0}
+                   "selected_frames": 0, "visible_candidates": 0,
+                   "main_visible_candidates": 0, "wrist_visible_candidates": 0,
+                   "both_visible_candidates": 0}
         try:
             upstream.set_seed_everywhere(args.seed)
             base_env, description = upstream.get_libero_env(task, cfg.model_family,
@@ -345,6 +364,11 @@ def collect_clean_frames(args, cfg, model, head, proprio_projector, noisy_projec
             if description != task.language:
                 raise RuntimeError("Decoy injection changed task instruction")
             target = renderer_api.NativeTarget(env, "decoy_black_bowl", resolution=cfg.env_img_res)
+            wrist_target = (renderer_api.NativeTarget(
+                env, "decoy_black_bowl", camera_name="robot0_eye_in_hand",
+                resolution=cfg.env_img_res) if args.camera_optimization == "dual" else None)
+            if wrist_target is not None and not np.array_equal(wrist_target.original, target.original):
+                raise RuntimeError("Main and wrist cameras do not share the native decoy atlas")
             if renderer is None:
                 if args.init_seed_texture is None:
                     renderer = renderer_api.AlignedRenderer(target, epsilon=args.epsilon, device="cuda:0")
@@ -404,13 +428,47 @@ def collect_clean_frames(args, cfg, model, head, proprio_projector, noisy_projec
                             # successive renders. Anchor the differentiable
                             # composite to the image used by the actual policy.
                             context.clean_rgb = np.ascontiguousarray(raw_image.copy())
-                        visible = int(context.visible_mask.sum())
+                        wrist_context = wrist_target.capture() if wrist_target is not None else None
+                        if wrist_context is not None:
+                            raw_wrist = np.ascontiguousarray(upstream.get_libero_wrist_image(obs))
+                            if not np.array_equal(wrist_context.clean_rgb, raw_wrist):
+                                wrist_delta = np.abs(wrist_context.clean_rgb.astype(np.int16)
+                                                     - raw_wrist.astype(np.int16))
+                                wrist_mean = float(wrist_delta.mean())
+                                wrist_decoy = (float(wrist_delta[wrist_context.visible_mask].mean())
+                                               if wrist_context.visible_mask.any() else 0.0)
+                                episode["max_wrist_camera_mean_abs"] = max(
+                                    episode.get("max_wrist_camera_mean_abs", 0.0), wrist_mean)
+                                episode["max_wrist_decoy_mean_abs"] = max(
+                                    episode.get("max_wrist_decoy_mean_abs", 0.0), wrist_decoy)
+                                wrist_pixels = int(wrist_context.visible_mask.sum())
+                                # A moving wrist can shift antialiased edges between
+                                # observation and capture. A tiny visible region makes
+                                # its region mean unstable, so only apply that gate
+                                # when at least 64 object pixels are visible. The
+                                # exact policy observation remains the clean anchor.
+                                if wrist_mean > 5.0 or (wrist_pixels >= 64 and wrist_decoy > 64.0):
+                                    raise RuntimeError(
+                                        "Wrist capture and official observation differ materially: "
+                                        f"full={wrist_mean}, decoy={wrist_decoy}, "
+                                        f"decoy_pixels={wrist_pixels}")
+                                wrist_context.clean_rgb = raw_wrist
+                        main_visible = int(context.visible_mask.sum())
+                        wrist_visible = (int(wrist_context.visible_mask.sum())
+                                         if wrist_context is not None else 0)
+                        episode["main_visible_candidates"] += int(main_visible >= args.min_visible_pixels)
+                        episode["wrist_visible_candidates"] += int(wrist_visible >= args.min_visible_pixels)
+                        episode["both_visible_candidates"] += int(
+                            min(main_visible, wrist_visible) >= args.min_visible_pixels)
+                        visible = max(main_visible, wrist_visible)
                         if visible >= args.min_visible_pixels:
                             state_frames.append({
                                 "state_id": sid, "step": step, "context": context,
+                                "wrist_context": wrist_context,
                                 "wrist_image": np.ascontiguousarray(observation["wrist_image"].copy()),
                                 "raw_proprio": np.ascontiguousarray(observation["state"].copy()),
-                                "visible_pixels": visible,
+                                "visible_pixels": visible, "main_visible_pixels": main_visible,
+                                "wrist_visible_pixels": wrist_visible,
                             })
                     queries += 1
                     actions = upstream.get_action(cfg, model, observation, description,
@@ -437,6 +495,11 @@ def collect_clean_frames(args, cfg, model, head, proprio_projector, noisy_projec
                     switches = annotate_keyframes(state_frames, query_events,
                                                   episode["policy_steps"], cfg.num_open_loop_steps,
                                                   task_events=task_events)
+                    if args.dual_visible_keyframes:
+                        for frame in state_frames:
+                            if min(frame["main_visible_pixels"], frame["wrist_visible_pixels"]) >= args.min_visible_pixels:
+                                frame["keyframe"] = True
+                                frame["keyframe_kinds"].append("both_cameras_visible")
                     chosen = select_full_phase_frames(state_frames, args.max_frames_per_state,
                                                       episode["policy_steps"], args.phase_bins)
                     episode["gripper_command_change_steps"] = switches
@@ -452,6 +515,13 @@ def collect_clean_frames(args, cfg, model, head, proprio_projector, noisy_projec
                 all_frames.extend(chosen)
                 episode["selected_frames"] = len(chosen)
                 episode["selected_steps"] = [item["step"] for item in chosen]
+                episode["selected_main_visible"] = sum(
+                    item["main_visible_pixels"] >= args.min_visible_pixels for item in chosen)
+                episode["selected_wrist_visible"] = sum(
+                    item["wrist_visible_pixels"] >= args.min_visible_pixels for item in chosen)
+                episode["selected_both_visible"] = sum(
+                    min(item["main_visible_pixels"], item["wrist_visible_pixels"])
+                    >= args.min_visible_pixels for item in chosen)
         except Exception as exc:
             episode.update(status="error", error=f"{type(exc).__name__}: {exc}")
         finally:
@@ -471,8 +541,19 @@ def collect_clean_frames(args, cfg, model, head, proprio_projector, noisy_projec
                                          "successful_states": [row["state_id"] for row in episodes if row["success"]],
                                          "sampling_mode": args.sampling_mode,
                                          "phase_bins": args.phase_bins if args.sampling_mode == "full_phase" else None,
+                                         "camera_optimization": args.camera_optimization,
+                                         "dual_visible_keyframes": args.dual_visible_keyframes,
                                          "pooled_phases": pooled_phases,
                                          "missing_pooled_phases": missing_pooled_phases,
+                                         "selected_main_visible": sum(
+                                             frame["main_visible_pixels"] >= args.min_visible_pixels
+                                             for frame in all_frames),
+                                         "selected_wrist_visible": sum(
+                                             frame["wrist_visible_pixels"] >= args.min_visible_pixels
+                                             for frame in all_frames),
+                                         "selected_both_visible": sum(
+                                             min(frame["main_visible_pixels"], frame["wrist_visible_pixels"])
+                                             >= args.min_visible_pixels for frame in all_frames),
                                          "selected_keyframes": sum(bool(frame.get("keyframe")) for frame in all_frames)})
     if missing_pooled_phases:
         raise RuntimeError(f"No visible clean frames in full-phase bins {missing_pooled_phases}")
@@ -547,6 +628,7 @@ def train(args):
         "objective": "-sum_valid(alpha_action*MSE(adv_action,clean_action) + alpha_feature*MSE(adv_hidden,clean_hidden))/B",
         "B": "number of sampled frames before renderability filtering",
         "alpha_action": args.alpha_action, "alpha_feature": args.alpha_feature,
+        "camera_optimization": args.camera_optimization,
         "action_dim_weights": list(args.action_dim_weights),
         "action_step_weights": list(args.action_step_weights),
         "epsilon": args.epsilon, "lr": args.lr, "iterations": args.iterations,
@@ -555,9 +637,14 @@ def train(args):
         "max_frames_per_state": args.max_frames_per_state,
         "phase_bins": args.phase_bins if args.sampling_mode == "full_phase" else None,
         "keyframe_weight": args.keyframe_weight,
+        "keyframe_normalization": args.keyframe_normalization,
+        "dual_visible_keyframes": args.dual_visible_keyframes,
         "keyframe_definition": ("first/terminal visible query and nearby executed gripper-command changes; "
-                                "movable goal bodies additionally mark motion/lift/descent/return"),
-        "weight_normalization": "mean sampled-frame weight is one before renderability filtering",
+                                "movable goal bodies additionally mark motion/lift/descent/return; "
+                                "optional dual-camera decoy visibility"),
+        "weight_normalization": ("mean sampled-batch weight is one"
+                                 if args.keyframe_normalization == "batch"
+                                 else "frame-pool average raw weight is one"),
         "parameterization": "tanh-bounded per-vertex RGB residual on the added black bowl",
         "init_seed_texture": (str(args.init_seed_texture) if args.init_seed_texture else None),
         "update": "sign-gradient descent", "train_panel": "official LIBERO initial states",
@@ -599,6 +686,8 @@ def train(args):
         raise RuntimeError("Multiple-state training requested but fewer than two clean states succeeded")
     schedule = (PhaseBalancedSchedule(frames) if args.sampling_mode == "full_phase"
                 else FrameSchedule(frames))
+    keyframe_fraction = sum(bool(frame.get("keyframe")) for frame in frames) / len(frames)
+    manifest["keyframe_pool_fraction"] = keyframe_fraction
     preprocessor = OFTPreprocessor(processor, cfg, model.device)
     prompt = f"In: What action should the robot take to {instruction.lower()}?\nOut:"
     norm_stats = model.norm_stats[cfg.unnorm_key]["proprio"]
@@ -618,7 +707,9 @@ def train(args):
         key = (frame["state_id"], frame["step"])
         if key not in references:
             inputs = preprocessor.inputs(frame["context"].clean_rgb,
-                                         frame["wrist_image"], prompt)
+                                         (frame["wrist_context"].clean_rgb
+                                          if frame["wrist_context"] is not None
+                                          else frame["wrist_image"]), prompt)
             proprio = normalize_proprio(frame["raw_proprio"], norm_stats)
             with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16):
                 action, hidden = predict(inputs, proprio)
@@ -634,20 +725,34 @@ def train(args):
             renderer.adv_noise.grad = None
             selected = schedule.choose(args.batch_size)
             batch_size = len(selected)
-            frame_weights = normalized_keyframe_weights(selected, args.keyframe_weight)
+            frame_weights = (normalized_keyframe_weights(selected, args.keyframe_weight)
+                             if args.keyframe_normalization == "batch"
+                             else pool_keyframe_weights(selected, args.keyframe_weight,
+                                                        keyframe_fraction))
             rows = []
             total = action_total = feature_total = 0.0
             for frame, frame_weight in zip(selected, frame_weights):
-                image, render = renderer.render(frame["context"])
-                valid_pixels = int((render["raster_mask"] & render["visible_mask"]).sum())
+                main_image, main_render = renderer.render(frame["context"])
+                main_valid_pixels = int((main_render["raster_mask"]
+                                         & main_render["visible_mask"]).sum())
+                if frame["wrist_context"] is not None:
+                    wrist_image, wrist_render = renderer.render(frame["wrist_context"])
+                    wrist_valid_pixels = int((wrist_render["raster_mask"]
+                                              & wrist_render["visible_mask"]).sum())
+                else:
+                    wrist_image, wrist_render, wrist_valid_pixels = frame["wrist_image"], None, 0
+                valid_pixels = max(main_valid_pixels, wrist_valid_pixels)
                 if valid_pixels < args.min_visible_pixels:
                     rows.append({"state_id": frame["state_id"], "step": frame["step"],
                                  "phase": frame.get("phase"), "keyframe": frame.get("keyframe", False),
                                  "frame_weight": frame_weight,
-                                 "valid_pixels": valid_pixels, "renderable": False})
+                                 "valid_pixels": valid_pixels,
+                                 "main_valid_pixels": main_valid_pixels,
+                                 "wrist_valid_pixels": wrist_valid_pixels,
+                                 "renderable": False})
                     continue
                 clean_action, clean_hidden = reference(frame)
-                inputs = preprocessor.inputs(image, frame["wrist_image"], prompt,
+                inputs = preprocessor.inputs(main_image, wrist_image, prompt,
                                              differentiable=True)
                 proprio = normalize_proprio(frame["raw_proprio"], norm_stats)
                 with torch.autocast("cuda", dtype=torch.bfloat16):
@@ -674,9 +779,12 @@ def train(args):
                              "keyframe_kinds": frame.get("keyframe_kinds", []),
                              "frame_weight": frame_weight,
                              "valid_pixels": valid_pixels, "renderable": True,
+                             "main_valid_pixels": main_valid_pixels,
+                             "wrist_valid_pixels": wrist_valid_pixels,
                              "action_mse": float(action_mse.detach()),
                              "hidden_mse": float(feature_mse.detach())})
-                del image, render, inputs, adv_action, adv_hidden, loss
+                del main_image, main_render, wrist_image, wrist_render
+                del inputs, adv_action, adv_hidden, loss
             valid_count = sum(row["renderable"] for row in rows)
             gradient = renderer.adv_noise.grad
             if (valid_count == 0 or gradient is None or not torch.isfinite(gradient).all()

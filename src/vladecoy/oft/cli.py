@@ -48,6 +48,8 @@ def add_parser(commands):
         parser.add_argument("--allow-shared-gpu", action="store_true",
                             help="Use a selected GPU with at least 32 GiB free despite other processes")
         parser.add_argument("--seed", type=int, default=7)
+        parser.add_argument("--wrist-mode", choices=("normal", "blocked"), default="normal",
+                            help="Use the wrist image or replace it with uniform mid-gray at policy input")
         parser.add_argument("--checkpoint", help="Override a single suite's local checkpoint")
         if name == "paired":
             parser.add_argument("--fixed-texture", help="Opaque PNG, defaults to a neutral checkerboard")
@@ -162,7 +164,7 @@ def _plan(args, project):
         base = f"outputs/runs/{args.name}"
         project.new_output(base)
         common += ["--task-ids", ",".join(map(str, tasks)), "--init-indices", ",".join(map(str, states)),
-                   "--seed", str(args.seed)]
+                   "--seed", str(args.seed), "--wrist-mode", args.wrist_mode]
         if args.gpu is not None:
             common += ["--gpu", str(args.gpu)]
         if args.checkpoint:
@@ -182,7 +184,8 @@ def _plan(args, project):
                  "--output", f"{base}/{suite}", *common] for suite in args.suite]
         count = len(tasks) * len(states) * len(args.suite) * (2 if paired else 1)
     return {"status": "planned", "model": "OpenVLA-OFT", "operation": args.oft_action,
-            "suites": args.suite, "expected_episodes": count, "output": base, "commands": jobs}
+            "wrist_mode": getattr(args, "wrist_mode", None), "suites": args.suite,
+            "expected_episodes": count, "output": base, "commands": jobs}
 
 
 def _summarize(project, runs, output):

@@ -3,7 +3,8 @@
 import unittest
 
 from scripts.oft_phase_sampling import (GoalMotionTracker, PhaseBalancedSchedule, annotate_keyframes,
-                                        normalized_keyframe_weights, select_full_phase_frames)
+                                        normalized_keyframe_weights, pool_keyframe_weights,
+                                        select_full_phase_frames)
 
 
 class OFTFullPhaseSamplingTests(unittest.TestCase):
@@ -27,6 +28,12 @@ class OFTFullPhaseSamplingTests(unittest.TestCase):
         self.assertAlmostEqual(sum(weights), len(frames))
         self.assertAlmostEqual(weights[1] / weights[0], 3.0)
         self.assertEqual(normalized_keyframe_weights(frames, 1.0), [1.0] * 4)
+
+    def test_pool_weight_preserves_emphasis_in_homogeneous_batches(self):
+        key = pool_keyframe_weights([{"keyframe": True}] * 4, 5.0, 0.5)
+        plain = pool_keyframe_weights([{"keyframe": False}] * 4, 5.0, 0.5)
+        self.assertAlmostEqual(key[0] / plain[0], 5.0)
+        self.assertAlmostEqual((key[0] + plain[0]) / 2, 1.0)
 
     def test_schedule_visits_every_phase_per_state_before_repeating(self):
         frames = [{"state_id": state, "phase": phase, "step": phase * 10}

@@ -22,6 +22,8 @@ import traceback
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+WRIST_MODES = ("normal", "blocked")
+BLOCKED_WRIST_RGB = (127, 127, 127)
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
 from vladecoy.oft.suites import get_suite, normalize_suite
 from vladecoy.oft.recording import (
@@ -178,9 +180,12 @@ class EpisodeLog:
 
 
 class ActionAudit:
-    def __init__(self, function, output, rows, columns):
+    def __init__(self, function, output, rows, columns, wrist_mode="normal"):
+        if wrist_mode not in WRIST_MODES:
+            raise ValueError(f"Unknown wrist mode: {wrist_mode}")
         self.function, self.output = function, output
         self.rows, self.columns = rows, columns
+        self.wrist_mode = wrist_mode
         self.calls = 0
         self.episode_calls = 0
         self.environment = None
@@ -195,15 +200,34 @@ class ActionAudit:
         # The upstream helper replaces observation['state'] in place. Capture
         # raw proprioception and images before calling it.
         observation = args[2] if len(args) > 2 else kwargs.get("obs")
-        query = {"query_index": self.episode_calls}
+        policy_args, policy_kwargs = args, kwargs
+        policy_observation = observation
+        if self.wrist_mode == "blocked":
+            import numpy as np
+
+            if observation is None or "wrist_image" not in observation:
+                raise ValueError("Blocked wrist mode requires a wrist_image observation")
+            wrist = np.asarray(observation["wrist_image"])
+            if wrist.dtype != np.uint8 or wrist.ndim != 3 or wrist.shape[-1] != 3:
+                raise ValueError("Wrist image must be HWC uint8 RGB before blocking")
+            policy_observation = dict(observation)
+            policy_observation["wrist_image"] = np.full(wrist.shape, BLOCKED_WRIST_RGB[0],
+                                                        dtype=np.uint8)
+            if len(args) > 2:
+                policy_args = (*args[:2], policy_observation, *args[3:])
+            else:
+                policy_kwargs = dict(kwargs, obs=policy_observation)
+        query = {"query_index": self.episode_calls, "wrist_mode": self.wrist_mode}
         if observation is not None:
             query["raw_proprio"] = [float(x) for x in observation["state"]]
-            query["image_sha256"] = {key: array_sha256(observation[key]) for key in
-                                      ("full_image", "wrist_image") if key in observation}
+            query["source_image_sha256"] = {key: array_sha256(observation[key]) for key in
+                                             ("full_image", "wrist_image") if key in observation}
+            query["image_sha256"] = {key: array_sha256(policy_observation[key]) for key in
+                                      ("full_image", "wrist_image") if key in policy_observation}
         if self.environment is not None:
             query["simulation_steps"] = self.environment.steps
             query["state_sha256"] = array_sha256(self.environment.get_sim_state())
-        actions = self.function(*args, **kwargs)
+        actions = self.function(*policy_args, **policy_kwargs)
         values = validate_action_chunk(actions, self.rows, self.columns)
         query["actions"] = values
         self.queries.append(query)
@@ -213,6 +237,8 @@ class ActionAudit:
             write_json(self.output / "inference_check.json", {
                 "status": "passed", "shape": [self.rows, self.columns], "finite": True,
                 "actions_before_environment_processing": values,
+                "wrist_mode": self.wrist_mode,
+                "blocked_wrist_rgb": list(BLOCKED_WRIST_RGB) if self.wrist_mode == "blocked" else None,
                 "observation_source": "First policy query during a real closed-loop episode",
             })
         return actions
@@ -271,6 +297,8 @@ def parse_args(argv=None):
     group.add_argument("--init-indices", type=parse_indices)
     group.add_argument("--trials-per-task", type=int, default=5)
     parser.add_argument("--seed", type=int, default=7)
+    parser.add_argument("--wrist-mode", choices=WRIST_MODES, default="normal",
+                        help="Policy wrist input: normal observation or constant RGB (127,127,127)")
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--paired-textures", action="store_true",
                         help="Compare the same added decoy with original and fixed textures")
@@ -328,6 +356,8 @@ def main(argv=None):
                 "seed": args.seed, "checkpoint": relative(checkpoint, output),
                 "oft_revision": git_revision(source), "libero_revision": git_revision(libero),
                 "evaluation_mode": "fixed_texture_pair" if args.paired_textures else "original_clean",
+                "wrist_mode": args.wrist_mode,
+                "blocked_wrist_rgb": list(BLOCKED_WRIST_RGB) if args.wrist_mode == "blocked" else None,
                 "fixed_texture_sha256": texture_info["snapshot_sha256"] if texture_info else None,
                 "decoy_position": args.decoy_position if args.paired_textures else None,
                 "decoy_clearance": args.decoy_clearance if args.paired_textures else None,
@@ -392,7 +422,8 @@ def main(argv=None):
                          "config": {**asdict(cfg), "pretrained_checkpoint": "checkpoint", "local_log_dir": "logs"}})
         write_json(manifest_path, manifest)
         original_get_action = upstream.get_action
-        audit = ActionAudit(original_get_action, output, NUM_ACTIONS_CHUNK, ACTION_DIM)
+        audit = ActionAudit(original_get_action, output, NUM_ACTIONS_CHUNK, ACTION_DIM,
+                            wrist_mode=args.wrist_mode)
         upstream.get_action = audit
         suite = upstream.benchmark.get_benchmark_dict()[args.suite]()
         resize_size = upstream.get_image_resize_size(cfg)

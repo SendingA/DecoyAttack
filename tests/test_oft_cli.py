@@ -36,6 +36,15 @@ class OFTCommands(unittest.TestCase):
             self.assertEqual(cmd[0], "environment/conda_envs/oft-local/bin/python")
             self.assertFalse(any(v.startswith("../") for v in cmd))
 
+    def test_wrist_mode_is_forwarded_for_clean_and_paired_evaluations(self):
+        for action in ("clean", "paired"):
+            with self.subTest(action=action):
+                report = self.invoke(action, "--suite", "spatial", "--tasks", "0",
+                                     "--states", "0", "--wrist-mode", "blocked")
+                self.assertEqual(report["wrist_mode"], "blocked")
+                command = report["commands"][0]
+                self.assertEqual(command[command.index("--wrist-mode") + 1], "blocked")
+
     def test_invalid_plans_fail_before_launch(self):
         for args in (("--tasks", "10"), ("--states", "50"), ("--name", "../escape"),
                      ("--suite", "long", "libero_10"), ("--checkpoint", "one-model"),

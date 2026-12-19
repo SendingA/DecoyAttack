@@ -196,6 +196,42 @@ class ResumeRecordTests(unittest.TestCase):
 
 @unittest.skipIf(np is None, "NumPy is required for observation and action checks")
 class ActionAuditTests(unittest.TestCase):
+    def test_blocked_wrist_reaches_policy_without_changing_scene_observation(self):
+        observation = {"state": np.arange(8, dtype=np.float64),
+                       "full_image": np.arange(8 * 9 * 3, dtype=np.uint8).reshape(8, 9, 3),
+                       "wrist_image": np.arange(7 * 8 * 3, dtype=np.uint8).reshape(7, 8, 3)}
+        original_wrist = observation["wrist_image"].copy()
+        original_main = observation["full_image"].copy()
+        seen = []
+
+        def policy(cfg, model, obs, task):
+            seen.append(obs)
+            self.assertTrue(np.array_equal(obs["full_image"], original_main))
+            self.assertTrue(np.all(obs["wrist_image"] == 127))
+            self.assertEqual(obs["wrist_image"].dtype, np.uint8)
+            obs["wrist_image"][:] = 0
+            return np.zeros((8, 7), dtype=np.float32)
+
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory)
+            audit = runner.ActionAudit(policy, output, 8, 7, wrist_mode="blocked")
+            audit.begin_episode(None)
+            audit(None, None, observation, "fixture task")
+            self.assertEqual(len(seen), 1)
+            self.assertIsNot(seen[0], observation)
+            self.assertTrue(np.array_equal(observation["wrist_image"], original_wrist))
+            self.assertTrue(np.array_equal(observation["full_image"], original_main))
+            query = audit.queries[0]
+            self.assertEqual(query["wrist_mode"], "blocked")
+            self.assertEqual(query["source_image_sha256"]["wrist_image"],
+                             recording.array_sha256(original_wrist))
+            self.assertEqual(query["image_sha256"]["wrist_image"],
+                             recording.array_sha256(np.full_like(original_wrist, 127)))
+            self.assertEqual(query["image_sha256"]["full_image"],
+                             recording.array_sha256(original_main))
+            self.assertEqual(json.loads((output / "inference_check.json").read_text())["wrist_mode"],
+                             "blocked")
+
     def test_raw_observation_is_snapshotted_before_upstream_mutates_it(self):
         observation = {"state": np.arange(8, dtype=np.float64),
                        "full_image": np.zeros((8, 9, 3), dtype=np.uint8),

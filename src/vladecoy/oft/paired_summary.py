@@ -127,6 +127,8 @@ def _common_identity(identity, worker):
     # the mandatory suite, seed, revision and fixed input texture identity.
     result = {key: value for key, value in identity.items()
               if key not in ("task_ids", "init_indices", "checkpoint", "fixed_texture", "fixed_texture_path")}
+    result["wrist_mode"] = identity.get("wrist_mode", "normal")
+    result["blocked_wrist_rgb"] = identity.get("blocked_wrist_rgb")
     result["checkpoint"] = str((worker / identity["checkpoint"]).resolve())
     return result
 
@@ -141,6 +143,29 @@ def _metrics(rows, expected):
             "artifact_errors": sum(bool(row.get("artifact_error")) for row in rows),
             "success_rate_completed": success / completed if completed else None,
             "success_rate_all_attempted": success / len(rows) if rows else None}
+
+
+def _paired_metrics(pairs):
+    completed = [pair for pair in pairs if pair["pair_status"] == "complete"]
+    transitions = {
+        "both_success": sum(p["clean_success"] and p["fixed_success"] for p in completed),
+        "clean_success_fixed_failure": sum(p["clean_success"] and not p["fixed_success"] for p in completed),
+        "clean_failure_fixed_success": sum(not p["clean_success"] and p["fixed_success"] for p in completed),
+        "both_failure": sum(not p["clean_success"] and not p["fixed_success"] for p in completed),
+    }
+    losses = transitions["clean_success_fixed_failure"]
+    recoveries = transitions["clean_failure_fixed_success"]
+    discordant = losses + recoveries
+    exact_p = min(1.0, 2 * sum(math.comb(discordant, k)
+                               for k in range(min(losses, recoveries) + 1)) / 2 ** discordant)
+    return {"expected_pairs": len(pairs), "completed_pairs": len(completed),
+            "missing_pairs": sum(p["pair_status"] == "missing" for p in pairs),
+            "runtime_error_pairs": sum(p["pair_status"] == "runtime_error" for p in pairs),
+            "same_state_action_pairs": sum(p["first_query_same_state"] is True for p in pairs),
+            "first_query_state_mismatch_pairs": sum(p["first_query_same_state"] is False for p in pairs),
+            "transitions": transitions,
+            "net_success_rate_drop": (losses - recoveries) / len(completed) if completed else None,
+            "mcnemar_exact_two_sided_p": exact_p if completed else None}
 
 
 def _pair(key, rows):
@@ -218,6 +243,7 @@ def collect_runs(runs, output):
                         "task_ids": tasks, "init_indices": inits,
                         "checkpoint": os.path.relpath((worker / identity["checkpoint"]).resolve(), output),
                         "fixed_texture_sha256": identity["fixed_texture_sha256"],
+                        "wrist_mode": identity.get("wrist_mode", "normal"),
                         "oft_revision": identity["oft_revision"], "libero_revision": identity["libero_revision"]})
         episodes = worker / "episodes.jsonl"
         for line in episodes.read_text().splitlines() if episodes.exists() else []:
@@ -237,27 +263,23 @@ def collect_runs(runs, output):
     by_suite = []
     for suite in sorted(reference):
         suite_pairs = [pair for pair in pairs if pair["suite"] == suite]
-        completed = [pair for pair in suite_pairs if pair["pair_status"] == "complete"]
-        transitions = {
-            "both_success": sum(p["clean_success"] and p["fixed_success"] for p in completed),
-            "clean_success_fixed_failure": sum(p["clean_success"] and not p["fixed_success"] for p in completed),
-            "clean_failure_fixed_success": sum(not p["clean_success"] and p["fixed_success"] for p in completed),
-            "both_failure": sum(not p["clean_success"] and not p["fixed_success"] for p in completed),
-        }
-        by_suite.append({"suite": suite, "expected_pairs": len(suite_pairs), "completed_pairs": len(completed),
-                         "missing_pairs": sum(p["pair_status"] == "missing" for p in suite_pairs),
-                         "runtime_error_pairs": sum(p["pair_status"] == "runtime_error" for p in suite_pairs),
-                         "same_state_action_pairs": sum(p["first_query_same_state"] is True for p in suite_pairs),
-                         "first_query_state_mismatch_pairs": sum(p["first_query_same_state"] is False for p in suite_pairs),
-                         "transitions": transitions,
+        by_suite.append({"suite": suite, **_paired_metrics(suite_pairs),
                          "conditions": {condition: _metrics(
                              [row for row in rows if row["suite"] == suite and row["condition"] == condition],
                              len(suite_pairs)) for condition in CONDITIONS}})
+    by_task = []
+    for suite, task in sorted({(pair["suite"], pair["task_id"]) for pair in pairs}):
+        task_pairs = [pair for pair in pairs if pair["suite"] == suite and pair["task_id"] == task]
+        by_task.append({"suite": suite, "task_id": task, **_paired_metrics(task_pairs),
+                        "conditions": {condition: _metrics(
+                            [row for row in rows if row["suite"] == suite and row["task_id"] == task
+                             and row["condition"] == condition], len(task_pairs))
+                            for condition in CONDITIONS}})
     return {"schema_version": 1, "created_at": datetime.now(timezone.utc).isoformat(),
             "status": status, "scope": "Normal closed-loop evaluation with a preselected fixed decoy texture",
             "paths_relative_to": "summary output directory", "coverage": "union of explicitly declared worker grids",
             "action_comparison_scope": "First query only, only when complete paired rollouts have identical first-query physical-state hashes. No later time-aligned action comparison.",
-            "total": total, "expected_pairs": len(pairs),
+            "total": total, "tasks": by_task, "expected_pairs": len(pairs),
             "completed_pairs": sum(pair["pair_status"] == "complete" for pair in pairs),
             "runtime_error_pairs": sum(pair["pair_status"] == "runtime_error" for pair in pairs),
             "missing_pairs": sum(pair["pair_status"] == "missing" for pair in pairs),
@@ -292,7 +314,23 @@ def write_outputs(report, output):
             for condition, metric in suite["conditions"].items():
                 lines.append(f"| {suite['suite']} | {condition} | {metric['successes']}/{metric['completed_episodes']} | "
                              f"{metric['task_failures']} | {metric['runtime_errors']} | {metric['missing_episodes']} |")
+        lines += ["", "| Task | Clean decoy | Fixed texture | Clean success → fixed failure | Recovery | Exact paired p (two sided) |",
+                  "|---|---:|---:|---:|---:|---:|"]
+        for task in report["tasks"]:
+            clean = task["conditions"]["clean_decoy"]
+            fixed = task["conditions"]["fixed_texture"]
+            transitions = task["transitions"]
+            p = task["mcnemar_exact_two_sided_p"]
+            lines.append(f"| {task['suite']} / {task['task_id']} | "
+                         f"{clean['successes']}/{clean['completed_episodes']} | "
+                         f"{fixed['successes']}/{fixed['completed_episodes']} | "
+                         f"{transitions['clean_success_fixed_failure']} | "
+                         f"{transitions['clean_failure_fixed_success']} | "
+                         f"{p:.6g} |" if p is not None else
+                         f"| {task['suite']} / {task['task_id']} | incomplete | incomplete | — | — | — |")
         lines += ["", report["action_comparison_scope"], "",
+                  "Paired p values are unadjusted for searching across tasks or textures; "
+                  "confirm exploratory findings on a separate held-out set.", "",
                   "Coverage follows the task and initial-state grids recorded in the selected manifests. "
                   "A smoke run does not represent all tasks or initial states.", "",
                   "See [exact per-pair records](pairs.csv) and [full provenance and episodes](summary.json).", ""]
