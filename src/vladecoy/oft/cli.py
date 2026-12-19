@@ -45,6 +45,8 @@ def add_parser(commands):
         parser.add_argument("--tasks", "--task-ids", default="0-9", help="IDs from 0 to 9")
         parser.add_argument("--states", "--init-indices", default="0-4", help="IDs from 0 to 49")
         parser.add_argument("--gpu", type=int, help="Idle physical GPU for sequential execution")
+        parser.add_argument("--allow-shared-gpu", action="store_true",
+                            help="Use a selected GPU with at least 32 GiB free despite other processes")
         parser.add_argument("--seed", type=int, default=7)
         parser.add_argument("--checkpoint", help="Override a single suite's local checkpoint")
         if name == "paired":
@@ -117,7 +119,11 @@ def location(name):
     if spec is None:
         return None
     path = Path(spec.origin or next(iter(spec.submodule_search_locations))).resolve()
-    return str(path.relative_to(Path.cwd())) if path.is_relative_to(Path.cwd()) else None
+    root = Path.cwd()
+    base = (root / 'environment/conda_envs/openvla-local').resolve()
+    if path.is_relative_to(root):
+        return str(path.relative_to(root))
+    return str(path) if path.is_relative_to(base) else None
 print(json.dumps({'python': sys.version.split()[0], 'modules': {m: location(m) for m in mods}}))
 """
         proc = subprocess.run([python, "-B", "-c", probe], cwd=project.root, env=_runtime_env(),
@@ -219,7 +225,10 @@ def invoke(args, project=None):
             from decoy_attack.engine import helpers
             helpers(project)
             import decoy_gpu_admission
-            decoy_gpu_admission.admit_gpu(args.gpu)
+            if args.allow_shared_gpu:
+                decoy_gpu_admission.admit_gpu(args.gpu, allow_shared=True)
+            else:
+                decoy_gpu_admission.admit_gpu(args.gpu)
         proc = subprocess.run(command, cwd=project.root, env=_runtime_env(), stdout=sys.stderr)
         if proc.returncode != 0:
             raise RuntimeError(f"{suite} exited with {proc.returncode}. See {project.relative(worker)}")

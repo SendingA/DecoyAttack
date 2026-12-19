@@ -7,6 +7,9 @@
 | OpenVLA | `./vladecoy replay` | [离线结果](outputs/results/index.html) · [复现指南](docs/replay.md) |
 | OpenVLA-OFT | `./vladecoy oft` | [离线结果](outputs/oft/history/index.html) · [运行指南](docs/openvla_oft.md) · [迁入验证](outputs/validation/oft-merge/validation.json) |
 
+OpenVLA 到 OpenVLA-OFT 的新增碗纹理迁移训练与原生闭环评估见[优化实验说明](docs/oft_decoy_optimization.md)和[本机复现记录](docs/reproduction_20261217.md)。
+Spatial Suite 的新一轮实验与进度见[Spatial 复现记录](docs/spatial_full_reproduction_20261217.md)；已完成的 task 0 三组 50 初态闭环实验有[精简结果、逐例表与最终纹理](results/spatial_task0_oft_transfer_20261218/README.md)，完成范围及后续工作见[交接摘要](docs/handoff_spatial_oft_20261219.md)。
+
 ## OpenVLA-OFT
 
 使用 `./vladecoy oft doctor` 检查本地环境和权重。`clean` 在原场景运行，`paired` 对同一个新增物体的原纹理和固定 PNG 做配对评估。以下命令只预览四套各一个回合的计划。

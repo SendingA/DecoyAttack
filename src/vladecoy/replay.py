@@ -31,12 +31,30 @@ def reference():
     return join(data)
 
 
-def make_plan(name, mode, suites, tasks, states, conditions=()):
+def make_plan(name, mode, suites, tasks, states, conditions=(), seed_override=None):
     """Expand only requested conditions. A paired comparison always includes its control."""
     if not re.fullmatch(r'[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}', name):
         raise ValueError('Use a simple run name without path separators')
     if mode not in ('evaluate', 'adapt', 'full'):
         raise ValueError(mode)
+    external_seed = None
+    if seed_override is not None:
+        if mode != 'full' or list(suites) != ['spatial']:
+            raise ValueError('An external Spatial seed is supported only for a Spatial full-mode run')
+        candidate = (ROOT / seed_override).resolve()
+        if (candidate.suffix != '.npy' or not candidate.is_file()
+                or not candidate.is_relative_to(ROOT / 'outputs/runs')):
+            raise ValueError('Spatial seed must be an existing .npy under outputs/runs')
+        proof = candidate.with_name('validation.json')
+        if not proof.is_file():
+            raise ValueError('Spatial seed needs a completed 5000-update validation proof')
+        validation = json.loads(proof.read_text())
+        if validation.get('passed') is not True or validation.get('optimizer_updates') != 5000:
+            raise ValueError('Spatial seed validation did not complete the historical protocol')
+        if sha256(candidate) != validation.get('texture_sha256'):
+            raise ValueError('Spatial seed differs from its completed validation proof')
+        external_seed = dict(path=str(candidate.relative_to(ROOT)), sha256=sha256(candidate),
+                             validation_sha256=sha256(proof))
     baseline = reference()
     directory = Path('outputs/runs') / name
     stages = {}
@@ -56,6 +74,8 @@ def make_plan(name, mode, suites, tasks, states, conditions=()):
         return Path(request.output)
 
     def seed(s):
+        if s == 'spatial' and external_seed is not None:
+            return Path(external_seed['path'])
         if mode != 'full' or s == 't0':
             return Path('data/raw') / SEEDS[s]
         job = f'seed_{s}'
@@ -115,7 +135,8 @@ def make_plan(name, mode, suites, tasks, states, conditions=()):
     outputs = set()
     for job, stage in stages.items():
         dep = stage.get('request', {}).get('texture')
-        if dep and not (dep in outputs or (dep.startswith('data/raw/') and (ROOT / dep).is_file())):
+        if dep and not (dep in outputs or (dep.startswith('data/raw/') and (ROOT / dep).is_file())
+                        or (external_seed is not None and dep == external_seed['path'])):
             raise FileNotFoundError(f'Unresolved input: {dep}')
         if stage['kind'] != 'evaluate':
             outputs.add(stage['output'] + ('/derived_seed.npy' if stage['kind'] == 'project' else '/final_texture.npy'))
@@ -124,6 +145,7 @@ def make_plan(name, mode, suites, tasks, states, conditions=()):
                   episodes=sum(len(st['request']['states']) for st in stages.values() if st['kind'] == 'evaluate'),
                   condition_records=len(selected))
     return dict(schema=1, name=name, mode=mode, totals=totals, stages=stages,
+                external_seed=external_seed,
                 reference_sha256=sha256(RESULTS / 'episodes.csv'))
 
 
@@ -190,7 +212,7 @@ def run_stage(stage, gpu):
         subprocess.run([PROJECT.python, '-B', 'tools/canonicalize_native_seed.py', '--stage', stage['stage'],
                         '--original', 'assets/original_texture.png', '--output', stage['output']], cwd=ROOT, check=True)
     else:
-        request = Request(**stage['request'], gpu=gpu)
+        request = Request(**dict(stage['request'], gpu=gpu))
         engine.execute(PROJECT, request)
 
 
@@ -245,6 +267,9 @@ def execute(plan, gpu, resume=False):
         raise ValueError('Specify --gpu with a free physical GPU')
     if 'seed_spatial' in plan['stages'] and gpu != 1:
         raise ValueError('Legacy Spatial pretraining requires physical GPU 1')
+    external_seed = plan.get('external_seed')
+    if external_seed and sha256(ROOT / external_seed['path']) != external_seed['sha256']:
+        raise ValueError('External Spatial seed changed before queue execution')
     folder = PROJECT.new_output('outputs/runs/' + plan['name'])
     if resume and not (folder / 'plan.json').is_file():
         raise ValueError('Cannot resume a missing plan')
@@ -265,6 +290,8 @@ def execute(plan, gpu, resume=False):
             done = {}
             save(folder / 'completed.json', done)
         for name, stage in plan['stages'].items():
+            if external_seed and sha256(ROOT / external_seed['path']) != external_seed['sha256']:
+                raise ValueError('External Spatial seed changed during queue execution')
             if name in done:
                 if validate_stage(stage) != done[name]:
                     raise ValueError(f'Previously accepted output changed: {name}')

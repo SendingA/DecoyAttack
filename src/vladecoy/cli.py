@@ -32,6 +32,7 @@ def parser():
     q.add_argument('--states', default='0-49')
     q.add_argument('--conditions', nargs='+', choices=sorted(set().union(*PANEL.values())))
     q.add_argument('--gpu', type=int)
+    q.add_argument('--seed-path', help='Completed new Spatial 5000-update seed for full-mode replay')
     q.add_argument('--execute', action='store_true')
     q.add_argument('--resume', action='store_true', help='Revalidate and skip accepted stages')
     q.add_argument('--json', action='store_true', help='Show full ordered job definitions')
@@ -80,7 +81,8 @@ def invoke(args):
         raise ValueError('--resume requires --execute')
     if len(set(args.suite)) != len(args.suite):
         raise ValueError('Duplicate suite')
-    plan = replay.make_plan(args.name, args.mode, args.suite, tasks, state_ids(args.states), args.conditions or ())
+    plan = replay.make_plan(args.name, args.mode, args.suite, tasks, state_ids(args.states),
+                            args.conditions or (), seed_override=args.seed_path)
     if args.execute:
         return replay.execute(plan, args.gpu, args.resume)
     if not args.json:
