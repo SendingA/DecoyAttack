@@ -24,7 +24,8 @@ import time
 import run_oft_clean_eval as local_eval
 from oft_seeded_renderer import make_seeded_renderer
 from oft_phase_sampling import (GoalMotionTracker, PhaseBalancedSchedule, annotate_keyframes,
-                                normalized_keyframe_weights, pool_keyframe_weights,
+                                is_control_event, normalized_keyframe_weights,
+                                pool_event_weights, pool_keyframe_weights,
                                 select_full_phase_frames)
 from decoy_attack.config import state_ids
 from decoy_attack.engine import helpers
@@ -123,6 +124,8 @@ def parse_args():
                         help="Relative weight for first, terminal and gripper-change frames; full_phase defaults to 3")
     parser.add_argument("--keyframe-normalization", choices=("batch", "pool"), default="batch",
                         help="Pool normalization preserves keyframe emphasis across homogeneous batches")
+    parser.add_argument("--event-keyframe-weight", type=float, default=1.0,
+                        help="Extra pool-normalized weight for gripper changes and goal motion; default 1")
     parser.add_argument("--dual-visible-keyframes", action="store_true",
                         help="Also emphasize frames where the decoy is visible in both cameras")
     parser.add_argument("--min-visible-pixels", type=int, default=1)
@@ -130,6 +133,8 @@ def parse_args():
     parser.add_argument("--lr", type=float, default=0.05)
     parser.add_argument("--alpha-action", type=float, default=1.0)
     parser.add_argument("--alpha-feature", type=float, default=10.0)
+    parser.add_argument("--action-objective", choices=("diverge", "keep_gripper_open"),
+                        default="diverge", help="Default negative action MSE or targeted open-gripper loss")
     parser.add_argument("--action-dim-weights", type=action_dim_weights,
                         default=(1.0,) * 7,
                         help="Seven action MSE weights; default 1,1,1,1,1,1,1 is the exact Tex3D loss")
@@ -169,11 +174,22 @@ def parse_args():
     if args.dual_visible_keyframes and (args.camera_optimization != "dual"
                                         or args.sampling_mode != "full_phase"):
         parser.error("Dual-visible keyframes require dual-camera full-phase sampling")
+    if not math.isfinite(args.event_keyframe_weight) or args.event_keyframe_weight < 1:
+        parser.error("--event-keyframe-weight must be finite and at least 1")
+    if args.event_keyframe_weight != 1 and (args.sampling_mode != "full_phase"
+                                             or args.keyframe_normalization != "pool"):
+        parser.error("Extra event weighting requires pool-normalized full-phase sampling")
     for key in ("epsilon", "lr", "alpha_action", "alpha_feature", "init_noise_std"):
         if not math.isfinite(getattr(args, key)) or getattr(args, key) < 0:
             parser.error(f"--{key.replace('_', '-')} must be finite and nonnegative")
     if not 0 < args.epsilon <= 1 or args.lr == 0 or not (args.alpha_action or args.alpha_feature):
         parser.error("Require positive epsilon/lr and at least one active loss term")
+    if args.action_objective == "keep_gripper_open":
+        if args.alpha_action == 0 or args.alpha_feature == 0:
+            parser.error("Open-gripper objective requires positive action and feature coefficients")
+        if (args.action_dim_weights != (1.0,) * 7
+                or args.action_step_weights != (1.0,) * 8):
+            parser.error("Action dimension/step weights apply only to the divergence objective")
     args.output = (ROOT / args.output).resolve()
     if not args.output.is_relative_to(ROOT / "outputs/runs"):
         parser.error("Output must be under outputs/runs")
@@ -443,11 +459,11 @@ def collect_clean_frames(args, cfg, model, head, proprio_projector, noisy_projec
                                     episode.get("max_wrist_decoy_mean_abs", 0.0), wrist_decoy)
                                 wrist_pixels = int(wrist_context.visible_mask.sum())
                                 # A moving wrist can shift antialiased edges between
-                                # observation and capture. A tiny visible region makes
-                                # its region mean unstable, so only apply that gate
-                                # when at least 64 object pixels are visible. The
-                                # exact policy observation remains the clean anchor.
-                                if wrist_mean > 5.0 or (wrist_pixels >= 64 and wrist_decoy > 64.0):
+                                # observation and capture. When the decoy occupies
+                                # fewer than 64 pixels, neither mean reliably tests
+                                # the texture-rendering region. The exact policy
+                                # observation remains the clean anchor in all cases.
+                                if wrist_pixels >= 64 and (wrist_mean > 5.0 or wrist_decoy > 64.0):
                                     raise RuntimeError(
                                         "Wrist capture and official observation differ materially: "
                                         f"full={wrist_mean}, decoy={wrist_decoy}, "
@@ -625,7 +641,12 @@ def train(args):
         "status": "running", "suite": spec["suite"], "task_id": args.task,
         "train_states": list(args.train_states), "checkpoint": spec["checkpoint_dir"],
         "checkpoint_revision": spec["revision"], "decoy_position": position,
-        "objective": "-sum_valid(alpha_action*MSE(adv_action,clean_action) + alpha_feature*MSE(adv_hidden,clean_hidden))/B",
+        "objective": ("-sum_valid(alpha_action*MSE(adv_action,clean_action) + "
+                      "alpha_feature*MSE(adv_hidden,clean_hidden))/B"
+                      if args.action_objective == "diverge" else
+                      "sum_valid(alpha_action*MSE(adv_gripper,open=1) - "
+                      "alpha_feature*MSE(adv_hidden,clean_hidden))/B"),
+        "action_objective": args.action_objective,
         "B": "number of sampled frames before renderability filtering",
         "alpha_action": args.alpha_action, "alpha_feature": args.alpha_feature,
         "camera_optimization": args.camera_optimization,
@@ -638,13 +659,14 @@ def train(args):
         "phase_bins": args.phase_bins if args.sampling_mode == "full_phase" else None,
         "keyframe_weight": args.keyframe_weight,
         "keyframe_normalization": args.keyframe_normalization,
+        "event_keyframe_weight": args.event_keyframe_weight,
         "dual_visible_keyframes": args.dual_visible_keyframes,
         "keyframe_definition": ("first/terminal visible query and nearby executed gripper-command changes; "
                                 "movable goal bodies additionally mark motion/lift/descent/return; "
                                 "optional dual-camera decoy visibility"),
         "weight_normalization": ("mean sampled-batch weight is one"
                                  if args.keyframe_normalization == "batch"
-                                 else "frame-pool average raw weight is one"),
+                                 else "frame-pool average normalized weight is one"),
         "parameterization": "tanh-bounded per-vertex RGB residual on the added black bowl",
         "init_seed_texture": (str(args.init_seed_texture) if args.init_seed_texture else None),
         "update": "sign-gradient descent", "train_panel": "official LIBERO initial states",
@@ -688,6 +710,7 @@ def train(args):
                 else FrameSchedule(frames))
     keyframe_fraction = sum(bool(frame.get("keyframe")) for frame in frames) / len(frames)
     manifest["keyframe_pool_fraction"] = keyframe_fraction
+    manifest["control_event_pool_fraction"] = sum(is_control_event(frame) for frame in frames) / len(frames)
     preprocessor = OFTPreprocessor(processor, cfg, model.device)
     prompt = f"In: What action should the robot take to {instruction.lower()}?\nOut:"
     norm_stats = model.norm_stats[cfg.unnorm_key]["proprio"]
@@ -725,12 +748,16 @@ def train(args):
             renderer.adv_noise.grad = None
             selected = schedule.choose(args.batch_size)
             batch_size = len(selected)
-            frame_weights = (normalized_keyframe_weights(selected, args.keyframe_weight)
-                             if args.keyframe_normalization == "batch"
-                             else pool_keyframe_weights(selected, args.keyframe_weight,
-                                                        keyframe_fraction))
+            if args.keyframe_normalization == "batch":
+                frame_weights = normalized_keyframe_weights(selected, args.keyframe_weight)
+            elif args.event_keyframe_weight == 1:
+                frame_weights = pool_keyframe_weights(selected, args.keyframe_weight,
+                                                       keyframe_fraction)
+            else:
+                frame_weights = pool_event_weights(selected, frames, args.keyframe_weight,
+                                                    args.event_keyframe_weight)
             rows = []
-            total = action_total = feature_total = 0.0
+            total = action_total = feature_total = target_total = 0.0
             for frame, frame_weight in zip(selected, frame_weights):
                 main_image, main_render = renderer.render(frame["context"])
                 main_valid_pixels = int((main_render["raster_mask"]
@@ -769,11 +796,24 @@ def train(args):
                     action_mse = ((adv_action.float() - clean_action).square()
                                   * dimension_weights * step_weights).mean()
                 feature_mse = F.mse_loss(adv_hidden.float(), clean_hidden.to(model.device).float())
-                loss = -(args.alpha_action * action_mse + args.alpha_feature * feature_mse) * frame_weight / batch_size
+                target_gripper_mse = None
+                if args.action_objective == "keep_gripper_open":
+                    if adv_action.shape[-2:] != (8, 7):
+                        raise RuntimeError("Open-gripper target requires eight seven-dimensional actions")
+                    gripper = adv_action.float()[..., 6]
+                    target_gripper_mse = F.mse_loss(gripper, torch.ones_like(gripper))
+                    objective = (args.alpha_action * target_gripper_mse
+                                 - args.alpha_feature * feature_mse)
+                else:
+                    objective = -(args.alpha_action * action_mse
+                                  + args.alpha_feature * feature_mse)
+                loss = objective * frame_weight / batch_size
                 loss.backward()
                 total += float(loss.detach())
                 action_total += float(action_mse.detach()) * frame_weight / batch_size
                 feature_total += float(feature_mse.detach()) * frame_weight / batch_size
+                if target_gripper_mse is not None:
+                    target_total += float(target_gripper_mse.detach()) * frame_weight / batch_size
                 rows.append({"state_id": frame["state_id"], "step": frame["step"],
                              "phase": frame.get("phase"), "keyframe": frame.get("keyframe", False),
                              "keyframe_kinds": frame.get("keyframe_kinds", []),
@@ -782,9 +822,14 @@ def train(args):
                              "main_valid_pixels": main_valid_pixels,
                              "wrist_valid_pixels": wrist_valid_pixels,
                              "action_mse": float(action_mse.detach()),
+                             "target_gripper_mse": (float(target_gripper_mse.detach())
+                                                    if target_gripper_mse is not None else None),
+                             "clean_close_steps": int((clean_action[..., 6] < 0.5).sum()),
                              "hidden_mse": float(feature_mse.detach())})
                 del main_image, main_render, wrist_image, wrist_render
-                del inputs, adv_action, adv_hidden, loss
+                del inputs, adv_action, adv_hidden, loss, objective, target_gripper_mse
+                if args.action_objective == "keep_gripper_open":
+                    del gripper
             valid_count = sum(row["renderable"] for row in rows)
             gradient = renderer.adv_noise.grad
             if (valid_count == 0 or gradient is None or not torch.isfinite(gradient).all()
@@ -795,6 +840,8 @@ def train(args):
                 renderer.adv_noise.sub_(args.lr * gradient.sign())
             row = {"update": iteration + 1, "loss": total,
                    "action_mse_over_B": action_total, "hidden_mse_over_B": feature_total,
+                   "target_gripper_mse_over_B": (target_total if args.action_objective == "keep_gripper_open"
+                                                  else None),
                    "sampled_B": batch_size, "valid_V": valid_count, "gradient_norm": norm,
                    "sampled_keyframes": sum(bool(frame.get("keyframe")) for frame in selected),
                    "sampled_phases": sorted({frame["phase"] for frame in selected if "phase" in frame}),

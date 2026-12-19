@@ -137,6 +137,33 @@ def pool_keyframe_weights(frames, keyframe_weight, keyframe_fraction):
             for frame in frames]
 
 
+MOTION_EVENT_KINDS = {"motion_started", "lift_started", "descent_started",
+                      "returned_low_after_lift"}
+
+
+def is_control_event(frame):
+    """True for grasp-command or goal-motion events, excluding mere visibility."""
+    return any(kind == "gripper_command_change"
+               or kind.rsplit(":", 1)[-1] in MOTION_EVENT_KINDS
+               for kind in frame.get("keyframe_kinds", ()))
+
+
+def pool_event_weights(frames, pool, keyframe_weight, event_weight):
+    """Preserve keyframe and grasp-event ratios across homogeneous minibatches."""
+    if not pool:
+        raise ValueError("A nonempty frame pool is required")
+    if any(not math.isfinite(weight) or weight < 1
+           for weight in (keyframe_weight, event_weight)):
+        raise ValueError("Frame weights must be finite and at least one")
+
+    def raw(frame):
+        return ((keyframe_weight if frame.get("keyframe", False) else 1.0)
+                * (event_weight if is_control_event(frame) else 1.0))
+
+    mean = sum(raw(frame) for frame in pool) / len(pool)
+    return [raw(frame) / mean for frame in frames]
+
+
 class PhaseBalancedSchedule:
     """Cycle official states and phases before revisiting a phase in one state."""
 

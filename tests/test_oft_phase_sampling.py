@@ -3,7 +3,8 @@
 import unittest
 
 from scripts.oft_phase_sampling import (GoalMotionTracker, PhaseBalancedSchedule, annotate_keyframes,
-                                        normalized_keyframe_weights, pool_keyframe_weights,
+                                        is_control_event, normalized_keyframe_weights,
+                                        pool_event_weights, pool_keyframe_weights,
                                         select_full_phase_frames)
 
 
@@ -34,6 +35,21 @@ class OFTFullPhaseSamplingTests(unittest.TestCase):
         plain = pool_keyframe_weights([{"keyframe": False}] * 4, 5.0, 0.5)
         self.assertAlmostEqual(key[0] / plain[0], 5.0)
         self.assertAlmostEqual((key[0] + plain[0]) / 2, 1.0)
+
+    def test_pool_event_weight_keeps_grasp_emphasis_across_batches(self):
+        pool = [{"keyframe": False, "keyframe_kinds": []},
+                {"keyframe": True, "keyframe_kinds": ["both_cameras_visible"]},
+                {"keyframe": True, "keyframe_kinds": ["gripper_command_change"]},
+                {"keyframe": True, "keyframe_kinds": ["bowl:lift_started"]}]
+        self.assertFalse(is_control_event(pool[1]))
+        self.assertTrue(is_control_event(pool[2]))
+        self.assertTrue(is_control_event(pool[3]))
+        weights = pool_event_weights(pool, pool, 5.0, 4.0)
+        self.assertAlmostEqual(sum(weights) / len(weights), 1.0)
+        self.assertAlmostEqual(weights[1] / weights[0], 5.0)
+        self.assertAlmostEqual(weights[2] / weights[1], 4.0)
+        self.assertEqual(pool_event_weights([pool[2]] * 2, pool, 5.0, 4.0),
+                         [weights[2]] * 2)
 
     def test_schedule_visits_every_phase_per_state_before_repeating(self):
         frames = [{"state_id": state, "phase": phase, "step": phase * 10}
